@@ -3,335 +3,706 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iHadis — Homepage &amp; Seasonal Variants Index</title>
+  <title>iHadis — Homepage &amp; Seasonal Variants</title>
   <style>
 :root {
-  --p: #428038;
-  --p-dark: #2f6127;
-  --p-bg: rgba(66, 128, 56, 0.08);
-  --p-bd: rgba(66, 128, 56, 0.22);
-  --bg: #f6faf6;
-  --card: #ffffff;
-  --shade: #f4f7f4;
-  --bd: #e2ebe2;
-  --txt: #1e281f;
-  --sub: #546657;
-  --shadow: 0 2px 10px rgba(24, 52, 20, 0.05);
+  --p: #3a7531;
+  --p-hover: #2d5e26;
+  --p-soft: #eef6ed;
+  --p-ring: rgba(58, 117, 49, 0.16);
+  --bg: #f8faf8;
+  --surface: #ffffff;
+  --surface-hover: #f6faf5;
+  --subtle: #f2f5f2;
+  --bd: #e5ece5;
+  --bd-strong: #d3dfd3;
+  --txt: #162017;
+  --txt-2: #4c5c4f;
+  --txt-3: #6c7d70;
+  --up-bg: #f3f9f2;
+  --up-bd: #d5e8d3;
+  --up-txt: #295722;
 }
 [data-theme="dark"] {
-  --p: #65c458;
-  --p-dark: #4ea843;
-  --p-bg: rgba(101, 196, 88, 0.12);
-  --p-bd: rgba(101, 196, 88, 0.28);
-  --bg: #111612;
-  --card: #19201a;
-  --shade: #212a22;
-  --bd: #2a352c;
-  --txt: #e9f2ea;
-  --sub: #9cb09f;
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --p: #68c95b;
+  --p-hover: #54b247;
+  --p-soft: rgba(104, 201, 91, 0.12);
+  --p-ring: rgba(104, 201, 91, 0.24);
+  --bg: #0f1410;
+  --surface: #171e18;
+  --surface-hover: #1d261e;
+  --subtle: #202921;
+  --bd: #273228;
+  --bd-strong: #344436;
+  --txt: #edf4ee;
+  --txt-2: #a5b7a8;
+  --txt-3: #7e9282;
+  --up-bg: rgba(104, 201, 91, 0.08);
+  --up-bd: rgba(104, 201, 91, 0.24);
+  --up-txt: #9ae090;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font: 15px/1.55 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 15px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--txt);
   -webkit-font-smoothing: antialiased;
 }
-.top-bar {
-  background: var(--card);
-  border-bottom: 1px solid var(--bd);
+a { color: inherit; }
+
+/* Sticky Minimal Topbar */
+.topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bd);
 }
-.wrap {
-  max-width: 1120px;
+.topbar-inner {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
-}
-.top-inner {
+  padding: 10px 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 62px;
-  flex-wrap: wrap;
-  padding: 8px 0;
+  gap: 16px;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--txt);
-  font-weight: 800;
-  font-size: 17px;
-}
-.brand img { height: 32px; width: 32px; border-radius: 8px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.nav-links a, .theme-btn {
-  text-decoration: none;
-  color: var(--sub);
-  font: 600 13px/1.2 inherit;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-}
-.nav-links a:hover, .nav-links a.active, .theme-btn:hover {
-  color: var(--p);
-  background: var(--p-bg);
-  border-color: var(--p-bd);
-}
-.hero {
-  background: radial-gradient(65% 120% at 50% 0%, var(--p-bg), transparent 75%);
-  padding: 34px 0 24px;
-  border-bottom: 1px solid var(--bd);
-}
-.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.02em; }
-.hero p { margin: 0 0 18px; color: var(--sub); max-width: 760px; font-size: 15.5px; }
-.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.stat {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 8px 14px;
-  font-size: 13px;
-  color: var(--sub);
-  box-shadow: var(--shadow);
-}
-.stat b { color: var(--p); font-size: 15px; margin-right: 4px; }
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-.search {
-  flex: 1 1 260px;
-  border: 1px solid var(--bd);
-  background: var(--card);
-  color: var(--txt);
-  border-radius: 11px;
-  padding: 10px 14px;
-  font: 14.5px inherit;
-  outline: none;
-}
-.search:focus { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-bg); }
-.tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-.tab {
-  appearance: none;
-  border: 1px solid var(--bd);
-  background: var(--card);
-  color: var(--sub);
-  font: 600 13px/1.2 inherit;
-  padding: 8px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.tab:hover { border-color: var(--p); color: var(--p); }
-.tab.active { background: var(--p); border-color: var(--p); color: #fff; }
-main { padding: 26px 0 56px; }
-.sec { margin-bottom: 32px; }
-.sec-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
-.sec-head a { color: var(--p); font-size: 13px; font-weight: 600; text-decoration: none; }
-.sec-head a:hover { text-decoration: underline; }
-.sec-sub { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 14px;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 14px;
-  padding: 16px 18px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.card:hover { border-color: var(--p-bd); transform: translateY(-1px); }
-.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
-.route {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11.5px;
-  color: var(--sub);
-  background: var(--shade);
-  border: 1px solid var(--bd);
-  padding: 2px 7px;
-  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
-.card p { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
-.up-note {
-  font-size: 12.5px;
-  color: var(--p);
-  background: var(--p-bg);
-  border: 1px solid var(--p-bd);
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.brand-sub {
+  font-weight: 500;
+  color: var(--txt-3);
+  font-size: 13px;
+  padding-left: 8px;
+  border-left: 1px solid var(--bd);
+}
+.search-wrap {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+  margin-left: auto;
+}
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 42px 0 36px;
+  border: 1px solid var(--bd-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--txt);
+  font: 14px inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.search-input:focus {
+  background: var(--surface);
+  border-color: var(--p);
+  box-shadow: 0 0 0 3px var(--p-ring);
+}
+.search-ico {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--txt-3);
+  pointer-events: none;
+}
+.search-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--txt-3);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  height: 36px;
+  padding: 0 12px;
   border-radius: 9px;
-  padding: 7px 10px;
-  line-height: 1.45;
+  border: 1px solid var(--bd);
+  background: var(--surface);
+  color: var(--txt-2);
+  font: 600 13px/1 inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--p); color: var(--p); background: var(--p-soft); }
+
+/* Two-Column Workspace Layout */
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sticky Left Sidebar */
+.sidebar {
+  position: sticky;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.sb-group { display: flex; flex-direction: column; gap: 3px; }
+.sb-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--txt-3);
+  padding: 0 10px 6px;
+}
+.sb-btn {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--txt-2);
+  font: 500 14px/1.35 inherit;
+  padding: 8px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+.sb-btn:hover { background: var(--subtle); color: var(--txt); }
+.sb-btn.active {
+  background: var(--p-soft);
+  color: var(--p);
+  font-weight: 600;
+}
+.sb-cnt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--txt-3);
+  background: var(--subtle);
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.sb-btn.active .sb-cnt {
+  background: var(--surface);
+  color: var(--p);
+}
+.sb-pref {
+  padding: 12px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  font-size: 13px;
+  color: var(--txt-2);
+}
+.sb-pref label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
   font-weight: 500;
 }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
-.pill {
+.sb-pref input { accent-color: var(--p); width: 15px; height: 15px; }
+.sb-pref small { display: block; color: var(--txt-3); font-size: 12px; margin-top: 4px; line-height: 1.4; }
+
+/* Mobile Horizontal Filter Strip (hidden on desktop) */
+.mobile-nav { display: none; }
+
+/* Main Column */
+.intro {
+  margin-bottom: 24px;
+}
+.intro h1 {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.intro p {
+  margin: 0 0 16px;
+  color: var(--txt-2);
+  font-size: 15px;
+  max-width: 680px;
+}
+.quick-starts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.qs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font: 600 13.5px/1.2 inherit;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--bd-strong);
+  background: var(--surface);
+  color: var(--txt);
+  transition: all 0.14s ease;
+}
+.qs-btn:hover { border-color: var(--p); color: var(--p); background: var(--p-soft); }
+.qs-btn.primary {
+  background: var(--p);
+  border-color: var(--p);
+  color: #fff;
+}
+.qs-btn.primary:hover { background: var(--p-hover); color: #fff; }
+
+/* Section Panel */
+.sec-panel {
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.sec-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--bd);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.sec-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sec-header h2 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sec-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--txt-3);
+  background: var(--subtle);
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+.sec-sub {
+  width: 100%;
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--txt-2);
+}
+.sec-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sec-link:hover { text-decoration: underline; }
+
+/* Scannable Page Rows */
+.row-list { display: flex; flex-direction: column; }
+.page-row {
+  padding: 16px 22px;
+  border-top: 1px solid var(--bd);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  transition: background 0.12s ease;
+}
+.page-row:first-child { border-top: 0; }
+.page-row:hover { background: var(--surface-hover); }
+.row-main { flex: 1; min-width: 0; }
+.row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 4px;
+}
+.row-title {
+  font-size: 15.5px;
+  font-weight: 650;
+  color: var(--txt);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.row-title:hover { color: var(--p); text-decoration: underline; }
+.route-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--txt-3);
+  background: var(--subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.row-desc {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--txt-2);
+  line-height: 1.55;
+  max-width: 620px;
+}
+.up-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--up-bg);
+  border: 1px solid var(--up-bd);
+  color: var(--up-txt);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.up-pill b { font-weight: 700; white-space: nowrap; }
+
+/* Action Pills on Right */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 280px;
+  padding-top: 2px;
+}
+.lang-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 700;
+  font: 600 12.5px/1 inherit;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--bd-strong);
+  background: var(--surface);
+  color: var(--txt);
+  transition: all 0.13s ease;
+  white-space: nowrap;
+}
+.lang-pill:hover {
+  background: var(--p);
+  border-color: var(--p);
+  color: #fff;
+}
+.lang-pill.primary {
+  background: var(--p-soft);
+  border-color: var(--up-bd);
   color: var(--p);
-  background: var(--p-bg);
-  border: 1px solid var(--p-bd);
-  padding: 5px 11px;
-  border-radius: 999px;
-  transition: all 0.15s ease;
 }
-.pill:hover { background: var(--p); border-color: var(--p); color: #fff; }
-.pill.primary { background: var(--p); border-color: var(--p); color: #fff; }
-.pill.primary:hover { background: var(--p-dark); }
-.footer {
-  border-top: 1px solid var(--bd);
-  padding: 22px 0 36px;
-  color: var(--sub);
+.lang-pill.primary:hover {
+  background: var(--p);
+  border-color: var(--p);
+  color: #fff;
+}
+
+/* Compact Location Grid Row (for 8 cities & 12 countries) */
+.page-row.stacked {
+  flex-direction: column;
+  gap: 12px;
+}
+.loc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.loc-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--txt);
   font-size: 13px;
-  text-align: center;
+  font-weight: 500;
+  transition: all 0.13s ease;
 }
-.empty {
+.loc-chip:hover {
+  border-color: var(--p);
+  background: var(--p-soft);
+  color: var(--p);
+}
+.loc-chip .lc-lang {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--txt-3);
+  background: var(--surface);
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.loc-chip:hover .lc-lang {
+  color: var(--p);
+  border-color: var(--up-bd);
+}
+
+.empty-box {
   text-align: center;
-  padding: 36px 16px;
-  color: var(--sub);
-  background: var(--card);
-  border: 1px dashed var(--bd);
-  border-radius: 14px;
+  padding: 44px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--bd-strong);
+  border-radius: 16px;
+  color: var(--txt-2);
+}
+.empty-box button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--p);
+  background: var(--p);
+  color: #fff;
+  font: 600 13px inherit;
+  cursor: pointer;
+}
+.site-footer {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bd);
+  font-size: 13px;
+  color: var(--txt-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .brand-sub, .search-kbd { display: none; }
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 18px 16px 48px;
+    gap: 16px;
+  }
+  .sidebar { display: none; }
+  .mobile-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-nav .m-tab {
+    flex-shrink: 0;
+    border: 1px solid var(--bd-strong);
+    background: var(--surface);
+    color: var(--txt-2);
+    font: 600 13px/1 inherit;
+    padding: 8px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .mobile-nav .m-tab.active {
+    background: var(--p);
+    border-color: var(--p);
+    color: #fff;
+  }
+  .page-row {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 16px;
+  }
+  .row-actions {
+    justify-content: flex-start;
+    max-width: 100%;
+    padding-top: 0;
+  }
+  .sec-header { padding: 15px 16px 12px; }
 }
 </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="wrap top-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a class="brand" href="../index.html">
-        <img src="../hadith/assets/logo-alhadith.png" alt="iHadis Logo">
-        <span>iHadis UI Static Preview</span>
+        <img src="../hadith/assets/logo-alhadith.png" alt="iHadis">
+        <span>iHadis UI Preview</span>
+        <span class="brand-sub">8 static pages</span>
       </a>
-      <nav class="nav-links" aria-label="Suite Navigation">
-        <a href="../index.html" class="">All Pages</a>
-        <a href="../hadith/index.html" class="">Hadith Core (8)</a>
-        <a href="../homepage/index.html" class="active">Homepage</a>
-        <a href="../ramadan/index.html" class="">Ramadan 2027</a>
-        <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
-      </nav>
+
+      <div class="search-wrap">
+        <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="q" class="search-input" placeholder="Filter by page, route (/bukhari, /eid), city, or feature..." oninput="applyFilter()" aria-label="Search static pages">
+        <span class="search-kbd">/</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle color theme">🌙 Dark</button>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap">
-      <h1>Homepage &amp; Seasonal UI Variants</h1>
-      <p>Final localized homepages across 5 languages (BN, EN, AR, UR, ID), plus Pre-Ramadan &amp; Ramadan seasonal variants and working plan.</p>
-      <div class="stats">
-        <div class="stat"><b>8</b> Static HTML Pages</div>
-        <div class="stat"><b>1</b> UI-Upgraded Templates</div>
-        <div class="stat"><b>7</b> Languages (BN · EN · AR · UR · ID · MS · TR)</div>
-        <div class="stat"><b>#428038</b> Live iHadis Design System</div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Page Suites">
+      <div class="sb-group">
+        <div class="sb-label">Views</div>
+        <button type="button" class="sb-btn active" data-tab="all" onclick="ihTab('all',this)">
+          <span>All Pages</span><span class="sb-cnt">8</span>
+        </button>
+        <button type="button" class="sb-btn" data-tab="upgraded" onclick="ihTab('upgraded',this)"><span>✨ UI Upgraded</span><span class="sb-cnt">1</span></button>
       </div>
-      <div class="controls">
-        <input type="search" id="q" class="search" placeholder="Search by page name, route (/bukhari, /ramadan, /eid), or UI feature..." oninput="applyFilter()">
-        
-      </div>
-    </div>
-  </section>
 
-  <main class="wrap">
-    
-    <section class="sec" data-section-wrap="homepage" id="homepage">
-      <div class="sec-head">
-        <h2>Homepage &amp; Seasonal Variants</h2>
-        
+      <div class="sb-group">
+        <div class="sb-label">Page Suites</div>
+        <button type="button" class="sb-btn" data-tab="homepage" onclick="ihTab('homepage',this)"><span>Homepage &amp; Seasons</span><span class="sb-cnt">8</span></button>
       </div>
-      <p class="sec-sub">Localized final homepages across 5 languages with interactive season switcher (All year, Pre-Ramadan, Ramadan, Last 10, Eid).</p>
-      <div class="grid">
-        <article class="card" data-sec="homepage" data-up="1" data-q="ihadis homepage (final — 5 languages) / · /en · /ar · /ur · /id full responsive homepage with shared navigation, light/dark/sepia themes, books grid, daily hadith, topics, and app showcase. bn &amp; en: added mood quick-finder strip, hanafi/shafi&#x27;i asr + bangla triple calendar toggle &amp; daily hadith png card (ihadis-audit.md) homepage &amp; seasonal variants">
-          <div class="card-top">
-            <h3>iHadis Homepage (Final — 5 Languages)</h3>
-            <span class="route">/ · /en · /ar · /ur · /id</span>
-          </div>
-          <p>Full responsive homepage with shared navigation, Light/Dark/Sepia themes, books grid, daily hadith, topics, and app showcase.</p>
-          <div class="up-note">✨ BN &amp; EN: Added Mood Quick-Finder Strip, Hanafi/Shafi&#x27;i Asr + Bangla Triple Calendar Toggle &amp; Daily Hadith PNG Card (ihadis-audit.md)</div>
-          <div class="pills"><a class="pill" href="homepage-final-bn.html">BN ↗</a><a class="pill" href="homepage-final-en.html">EN ↗</a><a class="pill" href="homepage-final-ar.html">AR ↗</a><a class="pill" href="homepage-final-ur.html">UR ↗</a><a class="pill" href="homepage-final-id.html">ID ↗</a></div>
-        </article>
-        <article class="card" data-sec="homepage" data-up="0" data-q="seasonal homepage — pre-ramadan mode / (pre-ramadan) dedicated pre-ramadan hero countdown and timetable discovery variant.  homepage &amp; seasonal variants">
-          <div class="card-top">
-            <h3>Seasonal Homepage — Pre-Ramadan Mode</h3>
-            <span class="route">/ (Pre-Ramadan)</span>
-          </div>
-          <p>Dedicated pre-Ramadan hero countdown and timetable discovery variant.</p>
-          
-          <div class="pills"><a class="pill primary" href="seasons/season-pre-ramadan.html">Preview ↗</a></div>
-        </article>
-        <article class="card" data-sec="homepage" data-up="0" data-q="seasonal homepage — active ramadan mode / (ramadan) active ramadan homepage mode highlighting daily sehri/iftar and fasting resources.  homepage &amp; seasonal variants">
-          <div class="card-top">
-            <h3>Seasonal Homepage — Active Ramadan Mode</h3>
-            <span class="route">/ (Ramadan)</span>
-          </div>
-          <p>Active Ramadan homepage mode highlighting daily Sehri/Iftar and fasting resources.</p>
-          
-          <div class="pills"><a class="pill primary" href="seasons/season-ramadan.html">Preview ↗</a></div>
-        </article>
-        <article class="card" data-sec="homepage" data-up="0" data-q="homepage working plan &amp; checklist design plan annotated homepage planning sheet tracking layout sections and status.  homepage &amp; seasonal variants">
-          <div class="card-top">
-            <h3>Homepage Working Plan &amp; Checklist</h3>
-            <span class="route">Design Plan</span>
-          </div>
-          <p>Annotated homepage planning sheet tracking layout sections and status.</p>
-          
-          <div class="pills"><a class="pill primary" href="homepage-working-plan.html">View Plan ↗</a></div>
-        </article>
-      </div>
-    </section>
-    <div class="empty" id="emptyState" hidden>No matching static pages found. Try clearing your search filter.</div>
-  </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      iHadis.com Static UI Preview Index · Built from latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code> + curated high-merit UI improvements from <code>improvements/</code>.
-    </div>
-  </footer>
+      <div class="sb-group">
+        <div class="sb-label">Section Indexes</div>
+        <a class="sb-btn " href="../index.html"><span>Master Index</span></a>
+        <a class="sb-btn " href="../hadith/index.html"><span>Hadith Core (8)</span></a>
+        <a class="sb-btn active" href="../homepage/index.html"><span>Homepage (8)</span></a>
+        <a class="sb-btn " href="../ramadan/index.html"><span>Ramadan 2027 (62)</span></a>
+      </div>
+
+      <div class="sb-pref">
+        <label>
+          <input type="checkbox" id="newTabToggle" checked onchange="syncTargetPref()">
+          Open pages in new tab
+        </label>
+        <small>Keeps this index open while comparing mockups side by side.</small>
+      </div>
+    </aside>
+
+    <main>
+      <div class="intro">
+        <h1>Homepage &amp; Seasonal UI Variants</h1>
+        <p>Final localized homepages across 5 languages (BN, EN, AR, UR, ID), plus Pre-Ramadan, Ramadan, and working plan mockups.</p>
+        
+        <div class="quick-starts">
+          <a class="qs-btn" href="../index.html">← Back to All 78 Pages</a>
+        </div>
+      </div>
+
+      <div class="mobile-nav" role="tablist" aria-label="Filter suites">
+        <button type="button" class="m-tab active" data-tab="all" onclick="ihTab('all',this)">All (8)</button><button type="button" class="m-tab" data-tab="upgraded" onclick="ihTab('upgraded',this)">✨ Upgraded (1)</button>
+      </div>
+
+      
+      <section class="sec-panel" data-section-wrap="homepage" id="homepage">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <h2>Homepage &amp; Seasonal Variants</h2>
+            <span class="sec-badge">8 pages · 5 Languages + Seasonal States</span>
+          </div>
+          
+          <p class="sec-sub">Localized final homepages with shared navigation, Light/Dark/Sepia themes, and seasonal mode previews.</p>
+        </div>
+        <div class="row-list">
+          <div class="page-row" data-sec="homepage" data-up="1" data-q="ihadis homepage (final) / · /en · /ar · /ur · /id full responsive homepage with books grid, daily hadith, prayer times, topics, and interactive season preview switcher. bn &amp; en: added mood quick-finder, hanafi/shafi&#x27;i asr + bangla triple calendar toggle, and daily hadith png card homepage &amp; seasonal variants bn en ar ur id">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage-final-bn.html">iHadis Homepage (Final)</a>
+                <span class="route-code">/ · /en · /ar · /ur · /id</span>
+              </div>
+              <p class="row-desc">Full responsive homepage with books grid, daily hadith, prayer times, topics, and interactive season Preview switcher.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (ihadis-audit.md):</b> <span>BN &amp; EN: Added mood quick-finder, Hanafi/Shafi&#x27;i Asr + Bangla triple calendar toggle, and daily hadith PNG card</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage-final-bn.html">BN</a><a class="lang-pill preview-link" href="homepage-final-en.html">EN</a><a class="lang-pill preview-link" href="homepage-final-ar.html">AR</a><a class="lang-pill preview-link" href="homepage-final-ur.html">UR</a><a class="lang-pill preview-link" href="homepage-final-id.html">ID</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="seasonal variant — pre-ramadan / (pre-ramadan) pre-ramadan homepage state featuring countdown hero and timetable discovery.  homepage &amp; seasonal variants preview">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="seasons/season-pre-ramadan.html">Seasonal Variant — Pre-Ramadan</a>
+                <span class="route-code">/ (Pre-Ramadan)</span>
+              </div>
+              <p class="row-desc">Pre-Ramadan homepage state featuring countdown hero and timetable discovery.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="seasons/season-pre-ramadan.html">Preview →</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="seasonal variant — active ramadan / (ramadan) active ramadan homepage state spotlighting daily sehri/iftar times and fasting guides.  homepage &amp; seasonal variants preview">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="seasons/season-ramadan.html">Seasonal Variant — Active Ramadan</a>
+                <span class="route-code">/ (Ramadan)</span>
+              </div>
+              <p class="row-desc">Active Ramadan homepage state spotlighting daily Sehri/Iftar times and fasting guides.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="seasons/season-ramadan.html">Preview →</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="homepage working plan planning sheet annotated working plan tracking completed homepage sections and checklist items.  homepage &amp; seasonal variants view plan">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage-working-plan.html">Homepage Working Plan</a>
+                <span class="route-code">Planning Sheet</span>
+              </div>
+              <p class="row-desc">Annotated working plan tracking completed homepage sections and checklist items.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage-working-plan.html">View Plan →</a></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="empty-box" id="emptyState" hidden>
+        <div>No matching pages found for your search or filter.</div>
+        <button type="button" onclick="resetFilters()">Clear filters</button>
+      </div>
+
+      <footer class="site-footer">
+        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code></span>
+        <span>Press <code>/</code> to search · <code>Esc</code> to clear</span>
+      </footer>
+    </main>
+  </div>
 
   <script>
     var activeTab = 'all';
     function ihTab(tab, btn) {
       activeTab = tab;
-      document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('[data-tab]').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
       applyFilter();
     }
     function applyFilter() {
       var q = (document.getElementById('q').value || '').trim().toLowerCase();
       var totalVisible = 0;
-      document.querySelectorAll('[data-section-wrap]').forEach(function(sec){
+      document.querySelectorAll('[data-section-wrap]').forEach(function(sec) {
         var visibleInSec = 0;
-        sec.querySelectorAll('.card').forEach(function(card){
-          var matchTab = (activeTab === 'all') || (activeTab === 'upgraded' && card.dataset.up === '1') || (card.dataset.sec === activeTab);
-          var matchQ = !q || card.dataset.q.indexOf(q) !== -1;
+        sec.querySelectorAll('.page-row').forEach(function(row) {
+          var matchTab = (activeTab === 'all') ||
+                         (activeTab === 'upgraded' && row.dataset.up === '1') ||
+                         (row.dataset.sec === activeTab);
+          var matchQ = !q || row.dataset.q.indexOf(q) !== -1;
           var show = matchTab && matchQ;
-          card.style.display = show ? '' : 'none';
+          row.style.display = show ? '' : 'none';
           if (show) visibleInSec++;
         });
         sec.style.display = visibleInSec > 0 ? '' : 'none';
@@ -339,18 +710,42 @@ main { padding: 26px 0 56px; }
       });
       document.getElementById('emptyState').hidden = totalVisible > 0;
     }
+    function resetFilters() {
+      document.getElementById('q').value = '';
+      ihTab('all');
+    }
+    function syncTargetPref() {
+      var cb = document.getElementById('newTabToggle');
+      var openNew = cb ? cb.checked : true;
+      localStorage.setItem('ih_open_new_tab', openNew ? '1' : '0');
+      document.querySelectorAll('a.preview-link').forEach(function(a) {
+        if (openNew) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+        else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+      });
+    }
     function toggleTheme() {
       var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', cur);
       localStorage.setItem('ih_idx_theme', cur);
       document.getElementById('themeBtn').textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
     }
-    (function(){
-      var saved = localStorage.getItem('ih_idx_theme');
-      if (saved === 'dark') {
+    document.addEventListener('keydown', function(e) {
+      var q = document.getElementById('q');
+      if (e.key === '/' && document.activeElement !== q) {
+        e.preventDefault(); q.focus();
+      } else if (e.key === 'Escape' && document.activeElement === q) {
+        q.value = ''; applyFilter(); q.blur();
+      }
+    });
+    (function() {
+      if (localStorage.getItem('ih_idx_theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
         document.getElementById('themeBtn').textContent = '☀️ Light';
       }
+      var pref = localStorage.getItem('ih_open_new_tab');
+      var cb = document.getElementById('newTabToggle');
+      if (cb && pref === '0') cb.checked = false;
+      syncTargetPref();
     })();
   </script>
 </body>
