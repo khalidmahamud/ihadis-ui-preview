@@ -551,12 +551,12 @@ a { color: inherit; }
       <a class="brand" href="../index.html">
         <img src="../hadith/assets/logo-alhadith.png" alt="iHadis">
         <span>iHadis UI Preview</span>
-        <span class="brand-sub">8 static pages</span>
+        <span class="brand-sub">8 Hadith pages</span>
       </a>
 
       <div class="search-wrap">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="q" class="search-input" placeholder="Filter by page, route (/bukhari, /eid), city, or feature..." oninput="applyFilter()" aria-label="Search static pages">
+        <input type="search" id="q" class="search-input" placeholder="Filter by page name, route (/bukhari, /subjects), or feature..." oninput="applyFilter()" aria-label="Search static pages">
         <span class="search-kbd">/</span>
       </div>
 
@@ -567,26 +567,18 @@ a { color: inherit; }
   </header>
 
   <div class="shell">
-    <aside class="sidebar" aria-label="Page Suites">
+    <aside class="sidebar" aria-label="Hadith Pages">
       <div class="sb-group">
         <div class="sb-label">Views</div>
         <button type="button" class="sb-btn active" data-tab="all" onclick="ihTab('all',this)">
-          <span>All Pages</span><span class="sb-cnt">8</span>
+          <span>All Hadith Pages</span><span class="sb-cnt">8</span>
         </button>
         <button type="button" class="sb-btn" data-tab="upgraded" onclick="ihTab('upgraded',this)"><span>✨ UI Upgraded</span><span class="sb-cnt">5</span></button>
       </div>
 
       <div class="sb-group">
-        <div class="sb-label">Page Suites</div>
-        <button type="button" class="sb-btn" data-tab="hadith" onclick="ihTab('hadith',this)"><span>Hadith Core</span><span class="sb-cnt">8</span></button>
-      </div>
-
-      <div class="sb-group">
-        <div class="sb-label">Section Indexes</div>
-        <a class="sb-btn " href="../index.html"><span>Master Index</span></a>
-        <a class="sb-btn active" href="../hadith/index.html"><span>Hadith Core (8)</span></a>
-        <a class="sb-btn " href="../homepage/index.html"><span>Homepage (8)</span></a>
-        <a class="sb-btn " href="../ramadan/index.html"><span>Ramadan 2027 (62)</span></a>
+        <div class="sb-label">Jump to Page</div>
+        <a class="sb-btn preview-link" href="hadith-books.html"><span>Hadith Books Directory</span></a><a class="sb-btn preview-link" href="book-chapter-list.html"><span>Book Chapter List</span></a><a class="sb-btn preview-link" href="chapter-detail.html"><span>Chapter Detail</span></a><a class="sb-btn preview-link" href="hadith-detail.html"><span>Single Hadith Detail</span></a><a class="sb-btn preview-link" href="subjects.html"><span>Subjectwise Hadith Hub</span></a><a class="sb-btn preview-link" href="topics.html"><span>Subject Topic Hub</span></a><a class="sb-btn preview-link" href="topic-leaf.html"><span>Topic Leaf Page</span></a><a class="sb-btn preview-link" href="pdf-download.html"><span>Hadith Books PDF Download</span></a>
       </div>
 
       <div class="sb-pref">
@@ -604,7 +596,7 @@ a { color: inherit; }
         <p>Latest 8 Hadith UI mockups from hadith-pages-audit/mockups with Sihah Sittah comparison table, chapter jump/copy tools, reference crosswalk, PNG card studio, and topic/book filters.</p>
         
         <div class="quick-starts">
-          <a class="qs-btn" href="../index.html">← Back to All 78 Pages</a>
+          <a class="qs-btn" href="../index.html">← Back to Master Index</a>
         </div>
       </div>
 
@@ -720,7 +712,7 @@ a { color: inherit; }
       </div>
 
       <footer class="site-footer">
-        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code></span>
+        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> (Homepage &amp; Ramadan hidden for now)</span>
         <span>Press <code>/</code> to search · <code>Esc</code> to clear</span>
       </footer>
     </main>
