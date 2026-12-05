@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iHadis — Hadith Core 8 Static Pages Index</title>
+  <style>
+:root {
+  --p: #428038;
+  --p-dark: #2f6127;
+  --p-bg: rgba(66, 128, 56, 0.08);
+  --p-bd: rgba(66, 128, 56, 0.22);
+  --bg: #f6faf6;
+  --card: #ffffff;
+  --shade: #f4f7f4;
+  --bd: #e2ebe2;
+  --txt: #1e281f;
+  --sub: #546657;
+  --shadow: 0 2px 10px rgba(24, 52, 20, 0.05);
+}
+[data-theme="dark"] {
+  --p: #65c458;
+  --p-dark: #4ea843;
+  --p-bg: rgba(101, 196, 88, 0.12);
+  --p-bd: rgba(101, 196, 88, 0.28);
+  --bg: #111612;
+  --card: #19201a;
+  --shade: #212a22;
+  --bd: #2a352c;
+  --txt: #e9f2ea;
+  --sub: #9cb09f;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.55 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased;
+}
+.top-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--txt);
+  font-weight: 800;
+  font-size: 17px;
+}
+.brand img { height: 32px; width: 32px; border-radius: 8px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nav-links a, .theme-btn {
+  text-decoration: none;
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active, .theme-btn:hover {
+  color: var(--p);
+  background: var(--p-bg);
+  border-color: var(--p-bd);
+}
+.hero {
+  background: radial-gradient(65% 120% at 50% 0%, var(--p-bg), transparent 75%);
+  padding: 34px 0 24px;
+  border-bottom: 1px solid var(--bd);
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.02em; }
+.hero p { margin: 0 0 18px; color: var(--sub); max-width: 760px; font-size: 15.5px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--sub);
+  box-shadow: var(--shadow);
+}
+.stat b { color: var(--p); font-size: 15px; margin-right: 4px; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search {
+  flex: 1 1 260px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--txt);
+  border-radius: 11px;
+  padding: 10px 14px;
+  font: 14.5px inherit;
+  outline: none;
+}
+.search:focus { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-bg); }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.tab {
+  appearance: none;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab:hover { border-color: var(--p); color: var(--p); }
+.tab.active { background: var(--p); border-color: var(--p); color: #fff; }
+main { padding: 26px 0 56px; }
+.sec { margin-bottom: 32px; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.sec-head a { color: var(--p); font-size: 13px; font-weight: 600; text-decoration: none; }
+.sec-head a:hover { text-decoration: underline; }
+.sec-sub { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--p-bd); transform: translateY(-1px); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+.route {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--sub);
+  background: var(--shade);
+  border: 1px solid var(--bd);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.card p { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+.up-note {
+  font-size: 12.5px;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  border-radius: 9px;
+  padding: 7px 10px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.pill:hover { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary:hover { background: var(--p-dark); }
+.footer {
+  border-top: 1px solid var(--bd);
+  padding: 22px 0 36px;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: center;
+}
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--sub);
+  background: var(--card);
+  border: 1px dashed var(--bd);
+  border-radius: 14px;
+}
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../hadith/assets/logo-alhadith.png" alt="iHadis Logo">
+        <span>iHadis UI Static Preview</span>
+      </a>
+      <nav class="nav-links" aria-label="Suite Navigation">
+        <a href="../index.html" class="">All Pages</a>
+        <a href="../hadith/index.html" class="active">Hadith Core (8)</a>
+        <a href="../homepage/index.html" class="">Homepage</a>
+        <a href="../ramadan/index.html" class="">Ramadan 2027</a>
+        <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Hadith Core Pages (8 Templates)</h1>
+      <p>Latest 8 Hadith UI mockups from hadith-pages-audit/mockups with Sihah Sittah comparison table, chapter jump/copy bar, tri-scheme reference crosswalk, canvas PNG card studio, and topic/book filters.</p>
+      <div class="stats">
+        <div class="stat"><b>8</b> Static HTML Pages</div>
+        <div class="stat"><b>5</b> UI-Upgraded Templates</div>
+        <div class="stat"><b>7</b> Languages (BN · EN · AR · UR · ID · MS · TR)</div>
+        <div class="stat"><b>#428038</b> Live iHadis Design System</div>
+      </div>
+      <div class="controls">
+        <input type="search" id="q" class="search" placeholder="Search by page name, route (/bukhari, /ramadan, /eid), or UI feature..." oninput="applyFilter()">
+        
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    
+    <section class="sec" data-section-wrap="hadith" id="hadith">
+      <div class="sec-head">
+        <h2>Hadith Core Pages (Latest — hadith-pages-audit/mockups)</h2>
+        
+      </div>
+      <p class="sec-sub">8 core hadith templates built on the live iHadis design system with dev-handoff annotations and curated UI upgrades.</p>
+      <div class="grid">
+        <article class="card" data-sec="hadith" data-up="1" data-q="hadith books directory /hadith-books 25 bangla books grouped into 4 canonical tiers (sihah sittah, other primary, other collections, weak/fabricated notice), start here guide, faq. added 6-book sihah sittah comparison table (booklist.md) hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Hadith Books Directory</h3>
+            <span class="route">/hadith-books</span>
+          </div>
+          <p>25 Bangla books grouped into 4 canonical tiers (Sihah Sittah, Other Primary, Other Collections, Weak/Fabricated notice), Start Here guide, FAQ.</p>
+          <div class="up-note">✨ Added 6-Book Sihah Sittah Comparison Table (booklist.md)</div>
+          <div class="pills"><a class="pill primary" href="hadith-books.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="0" data-q="book chapter list (sahih bukhari) /bukhari all 97 chapters with live bangla/arabic search, book metadata, full description, and faq accordion.  hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Book Chapter List (Sahih Bukhari)</h3>
+            <span class="route">/bukhari</span>
+          </div>
+          <p>All 97 chapters with live Bangla/Arabic search, book metadata, full description, and FAQ accordion.</p>
+          
+          <div class="pills"><a class="pill primary" href="book-chapter-list.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="1" data-q="chapter detail (book of revelation) /bukhari/1 chapter hadiths reading stream with bab header, hadith cards, grading badges, and chapter navigation. added quick hadith #1–#7 jump bar &amp; modular copy toolbar (chapter-details.md) hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Chapter Detail (Book of Revelation)</h3>
+            <span class="route">/bukhari/1</span>
+          </div>
+          <p>Chapter hadiths reading stream with bab header, hadith cards, grading badges, and chapter navigation.</p>
+          <div class="up-note">✨ Added Quick Hadith #1–#7 Jump Bar &amp; Modular Copy Toolbar (chapter-details.md)</div>
+          <div class="pills"><a class="pill primary" href="chapter-detail.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="1" data-q="single hadith detail (bukhari #1) /bukhari/hadith/1 complete single hadith experience: summary, lessons, word-by-word, sanad, related hadiths &amp; verses, and faq. added tri-scheme reference crosswalk, 1080×1920/1:1 canvas png card studio &amp; embed code (single-hadith.md) hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Single Hadith Detail (Bukhari #1)</h3>
+            <span class="route">/bukhari/hadith/1</span>
+          </div>
+          <p>Complete single hadith experience: summary, lessons, word-by-word, sanad, related hadiths &amp; verses, and FAQ.</p>
+          <div class="up-note">✨ Added Tri-Scheme Reference Crosswalk, 1080×1920/1:1 Canvas PNG Card Studio &amp; Embed Code (single-hadith.md)</div>
+          <div class="pills"><a class="pill primary" href="hadith-detail.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="1" data-q="subjectwise hadith hub /subjectwise-hadith 42 curated islamic topics with live keyword search and sub-topic previews. added 6-pillar cluster tabs &amp; mood quick-finder filter pills (subjectwise-hadith.md) hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Subjectwise Hadith Hub</h3>
+            <span class="route">/subjectwise-hadith</span>
+          </div>
+          <p>42 curated Islamic topics with live keyword search and sub-topic previews.</p>
+          <div class="up-note">✨ Added 6-Pillar Cluster Tabs &amp; Mood Quick-Finder Filter Pills (subjectwise-hadith.md)</div>
+          <div class="pills"><a class="pill primary" href="subjects.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="0" data-q="subject topic hub (salah) /subjectwise-hadith/salah all sub-topics under salah, popular chapters, featured hadiths, and related blogs.  hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Subject Topic Hub (Salah)</h3>
+            <span class="route">/subjectwise-hadith/salah</span>
+          </div>
+          <p>All sub-topics under Salah, popular chapters, featured hadiths, and related blogs.</p>
+          
+          <div class="pills"><a class="pill primary" href="topics.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="1" data-q="topic leaf page (forbidden prayer times) /subjectwise-hadith/salah/16 31 authentic hadiths on forbidden times of salah with editorial intro, faq, and sibling topics. added interactive book &amp; grade filter bar with live count (subjectwise-hadith.md) hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Topic Leaf Page (Forbidden Prayer Times)</h3>
+            <span class="route">/subjectwise-hadith/salah/16</span>
+          </div>
+          <p>31 authentic hadiths on forbidden times of Salah with editorial intro, FAQ, and sibling topics.</p>
+          <div class="up-note">✨ Added Interactive Book &amp; Grade Filter Bar with live count (subjectwise-hadith.md)</div>
+          <div class="pills"><a class="pill primary" href="topic-leaf.html">BN ↗</a></div>
+        </article>
+        <article class="card" data-sec="hadith" data-up="0" data-q="hadith books pdf download /pdf-download direct volume-by-volume pdf download directory for major bangla hadith books plus offline app prompt.  hadith core pages (latest — hadith-pages-audit/mockups)">
+          <div class="card-top">
+            <h3>Hadith Books PDF Download</h3>
+            <span class="route">/pdf-download</span>
+          </div>
+          <p>Direct volume-by-volume PDF download directory for major Bangla hadith books plus offline app prompt.</p>
+          
+          <div class="pills"><a class="pill primary" href="pdf-download.html">BN ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <div class="empty" id="emptyState" hidden>No matching static pages found. Try clearing your search filter.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      iHadis.com Static UI Preview Index · Built from latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code> + curated high-merit UI improvements from <code>improvements/</code>.
+    </div>
+  </footer>
+
+  <script>
+    var activeTab = 'all';
+    function ihTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      var q = (document.getElementById('q').value || '').trim().toLowerCase();
+      var totalVisible = 0;
+      document.querySelectorAll('[data-section-wrap]').forEach(function(sec){
+        var visibleInSec = 0;
+        sec.querySelectorAll('.card').forEach(function(card){
+          var matchTab = (activeTab === 'all') || (activeTab === 'upgraded' && card.dataset.up === '1') || (card.dataset.sec === activeTab);
+          var matchQ = !q || card.dataset.q.indexOf(q) !== -1;
+          var show = matchTab && matchQ;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleInSec++;
+        });
+        sec.style.display = visibleInSec > 0 ? '' : 'none';
+        totalVisible += visibleInSec;
+      });
+      document.getElementById('emptyState').hidden = totalVisible > 0;
+    }
+    function toggleTheme() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('ih_idx_theme', cur);
+      document.getElementById('themeBtn').textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    (function(){
+      var saved = localStorage.getItem('ih_idx_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☀️ Light';
+      }
+    })();
+  </script>
+</body>
+</html>

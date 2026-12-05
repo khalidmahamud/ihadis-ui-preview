@@ -1,0 +1,689 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>iHadis Homepage Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap">
+<style>
+@font-face{font-family:kalpurush;src:url(../shared-assets/db5448c8ecd4.ttf) format("truetype");font-display:swap}
+@font-face{font-family:kfgq;src:url(../shared-assets/2edffd80d8c9.ttf) format("truetype");font-display:swap}
+/* Layout concept: a working document. Summary and timeline first, then one tabbed plan per team,
+   then a page map, then one framed mockup per improvement. Mockup frames always show the real site look
+   (light, site colours) in both themes, like screenshots; only the surrounding page follows the theme. */
+:root{
+  --bg:#f5f7f2;--surface:#ffffff;--fg:#1b2119;--muted:#5a6556;--line:#dde3d8;--soft:#eaf1e6;--accent:#2d6a29;--accent-ink:#ffffff;
+  --p1:#2d6a29;--p1bg:#e0efdc;--p2:#85560a;--p2bg:#f7ebcf;--p3:#1b5a8c;--p3bg:#dbebf7;--p4:#68408a;--p4bg:#eadff2;
+  --warn:#8a3a14;--warnbg:#fbe9df;
+  --ui:"IBM Plex Sans",kalpurush,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11150f;--surface:#192016;--fg:#e7ede3;--muted:#9aa793;--line:#2b3527;--soft:#1e2a1b;--accent:#86c97e;--accent-ink:#0f1a0d;
+  --p1:#8fd085;--p1bg:#1f3a1b;--p2:#e2b350;--p2bg:#3a2d10;--p3:#7fbbea;--p3bg:#16304a;--p4:#c7a0e3;--p4bg:#2e1f3d;
+  --warn:#f0a77c;--warnbg:#3b2417;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11150f;--surface:#192016;--fg:#e7ede3;--muted:#9aa793;--line:#2b3527;--soft:#1e2a1b;--accent:#86c97e;--accent-ink:#0f1a0d;
+  --p1:#8fd085;--p1bg:#1f3a1b;--p2:#e2b350;--p2bg:#3a2d10;--p3:#7fbbea;--p3bg:#16304a;--p4:#c7a0e3;--p4bg:#2e1f3d;
+  --warn:#f0a77c;--warnbg:#3b2417;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;line-height:1.6;
+  padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto}
+h1,h2,h3,h4{margin:0;line-height:1.25;text-wrap:balance}
+p{margin:0}
+.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+
+/* masthead */
+.mast{padding-block:44px 28px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mast h1{font-size:clamp(28px,5vw,44px);font-weight:600;margin-top:12px;letter-spacing:-.01em}
+.mast .lede{max-width:70ch;color:var(--muted);margin-top:12px;font-size:16.5px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+.nav a{white-space:nowrap;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;color:var(--muted)}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);color:var(--fg);outline:none}
+section{padding-top:56px}
+section>.w>h2{font-size:clamp(22px,3.4vw,28px);font-weight:600}
+.sub{color:var(--muted);margin-top:6px;max-width:72ch}
+
+/* summary */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.fact b{display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.fact span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.src{font:500 11.5px/1.4 var(--mono);color:var(--muted);margin-top:12px}
+
+/* timeline */
+.tl{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:0;border-top:2px solid var(--line)}
+.tl li{position:relative;padding:18px 14px 0 0}
+.tl li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.tl li.ph::before{background:var(--accent);border-color:var(--accent)}
+.tl b{display:block;font-size:14px}.tl small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+.tl .d{font:500 12px/1 var(--mono);color:var(--muted);display:block;margin-bottom:6px}
+
+/* chips */
+.ph1,.ph2,.ph3,.ph4,.tm{display:inline-block;font:500 11.5px/1 var(--mono);padding:4px 8px;border-radius:5px;white-space:nowrap}
+.ph1{background:var(--p1bg);color:var(--p1)}.ph2{background:var(--p2bg);color:var(--p2)}.ph3{background:var(--p3bg);color:var(--p3)}.ph4{background:var(--p4bg);color:var(--p4)}
+.tm{background:var(--soft);color:var(--muted)}
+
+/* tabs + plan */
+.tabs{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}
+.tabs button{font:500 14.5px var(--ui);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{margin-top:18px}
+.who{color:var(--muted);max-width:75ch;margin-bottom:6px}
+.grp{margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:600}
+.grp small{font-weight:400;color:var(--muted)}
+.tk{display:grid;grid-template-columns:44px 52px minmax(0,1.5fr) minmax(0,1fr);gap:4px 14px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:start}
+.tk .id{font:500 12px/1.9 var(--mono);color:var(--muted)}
+.tk .m{font:500 12px/1.9 var(--mono);color:var(--accent)}
+.tk .m a{text-decoration:none}.tk .m a:hover{text-decoration:underline}
+.tk .do{min-width:0}.tk .ok{min-width:0;color:var(--muted);font-size:13.5px}
+.tk .ok::before{content:"Done when: ";font-weight:600;color:var(--fg)}
+.guard{margin-top:22px;padding:14px 18px;border-radius:10px;background:var(--soft);font-size:14px}
+.guard b{display:block;margin-bottom:4px}
+.guard ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:760px){.t{grid-template-columns:40px 1fr}.tk .do,.tk .ok{grid-column:1/-1}.tk .m{grid-column:2}.tk .id{grid-column:1;grid-row:1}}
+
+/* page map */
+.map{margin-top:22px;display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.mrow .n{font:500 12px var(--mono);color:var(--muted)}
+.mrow.sticky{border-style:dashed}
+.mrow .tag{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mrow .tag a{font:500 11.5px var(--mono);padding:4px 8px;border-radius:5px;background:var(--p1bg);color:var(--p1);text-decoration:none}
+.mrow .tag span{font:500 11.5px var(--mono);padding:4px 8px;border-radius:5px;background:var(--soft);color:var(--muted)}
+@media (max-width:640px){.mrow{grid-template-columns:30px 1fr}.mrow .tag{grid-column:1/-1;justify-content:flex-start}}
+
+/* lists */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:22px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.box h3{font-size:16px;margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-left:20px}.box li{margin:5px 0}
+.box.warn{background:var(--warnbg);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp th,table.cmp td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto;margin-top:18px}
+
+/* ---------- mockup frames ---------- */
+.mock{margin-top:34px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.mock>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mock>header h3{font-size:16px;font-weight:600;margin-right:auto}
+.mock>header .mid{font:500 12px var(--mono);color:var(--accent)}
+.mock .what{padding:12px 16px 0;color:var(--muted);font-size:14px;max-width:80ch}
+.stage{margin:14px 16px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.mock .leg{margin:14px 16px 16px;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+.mock .leg li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.mock .leg b{color:var(--fg);font-weight:500}
+.tag-ex{display:inline-block;font:500 11px var(--mono);color:var(--p2);background:var(--p2bg);border-radius:4px;padding:2px 6px}
+
+/* ---------- site look (fixed light) ---------- */
+.site{--primary:hsl(112 39% 36%);--p7:hsl(112 39% 36% / .07);--p10:hsl(112 39% 36% / .1);--p15:hsl(112 39% 36% / .15);
+  --pure:hsl(100 2% 21%);--title:hsl(100 2% 15%);--sub:hsl(160 7% 40%);--sub2:hsl(154 9% 39%);--border:hsl(0 0% 90%);--band:hsl(120 25% 95%);
+  --card:radial-gradient(234.39% 122.83% at 14.63% 11.73%,#eef5ee 0%,#d9ebd9 100%);--hero:radial-gradient(51.41% 108.46% at 50% 45.6%,#fff 0%,#eef7ee 100%);
+  --lamp:url("../shared-assets/4a76e080f653.svg");--lampr:url("../shared-assets/3053c39cfda8.svg");--mosque:url("../shared-assets/e1a35396e422.svg");
+  font-family:kalpurush,Inter,"Shonar Bangla",sans-serif;font-size:15px;line-height:1.55;color:var(--pure);background:#fff;color-scheme:light;position:relative}
+.site *{box-sizing:border-box}
+.site h1,.site h2,.site h3,.site h4{color:var(--title);margin:0;font-weight:700}
+.site a{text-decoration:none;color:inherit}
+.site .i{width:1.2em;height:1.2em}
+.site .sec{padding:30px 22px}
+.site .band{background:var(--band)}
+.st{text-align:center;font-size:clamp(22px,3.4vw,30px);line-height:1.3}
+.st em{font-style:normal;color:var(--primary)}
+.ss{text-align:center;color:var(--sub);margin:6px auto 20px;font-size:14.5px;max-width:60ch}
+.mk{position:absolute;z-index:3;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:#c2410c;color:#fff;font:600 12px/22px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.rel{position:relative}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:99px;background:var(--primary);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.o{background:#fff;color:var(--primary);border:1px solid var(--p15)}
+.btn.s{height:32px;padding:0 12px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:var(--p10);color:var(--primary);font-size:13px;white-space:nowrap}
+.g{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.g.s{background:#dff0dc;color:#25641f}.g.h{background:#e2eef7;color:#1d5b8a}.g.d{background:#fbeccb;color:#8a5a00}.g.j{background:#f9dcdc;color:#a02b2b}
+.arab{font-family:kfgq,"Amiri",serif;direction:rtl;font-size:26px;line-height:1.9;color:var(--title)}
+.latin{font-family:Inter,sans-serif}
+
+/* hero */
+.shero{position:relative;background:var(--lamp) no-repeat 8% 0/52px 146px,var(--lampr) no-repeat 92% 0/52px 146px,var(--hero);padding:34px 20px 0;overflow:hidden}
+.shero::after{content:"";display:block;height:120px;background:var(--mosque) no-repeat center bottom/560px 134px;margin-top:-6px}
+.shero.nom::after{display:none}.shero.nom{padding-bottom:26px}
+.shero h1{text-align:center;font-size:clamp(34px,6vw,46px);line-height:1.2}
+.shero .tag{text-align:center;color:var(--sub);font-size:14.5px;margin-top:4px}
+.srch{max-width:560px;margin:18px auto 0;min-height:46px;border-radius:99px;background:rgb(255 255 255/.85);border:1px solid var(--p15);display:flex;align-items:center;gap:10px;padding:6px 10px 6px 16px;color:var(--sub);font-size:14px}
+.srch .t{flex:1;min-width:0}
+.srch kbd{font:12px Inter,sans-serif;background:var(--p10);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px;margin:12px auto 0}
+.chips a{padding:4px 16px;border-radius:99px;background:var(--p10);font-size:13.5px;color:var(--sub2)}
+.chips a.new{background:#fff;border:1px dashed var(--primary);color:var(--primary);font-weight:600}
+.cap{text-align:center;font-size:12.5px;color:var(--sub);margin-top:10px}
+
+/* generic site cards */
+.scard{border-radius:1rem;background:var(--card);padding:16px 18px;position:relative}
+.sgrid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ico{width:40px;height:40px;border-radius:.75rem;background:var(--p10);display:grid;place-items:center;color:var(--primary);flex:none}
+.sub2{color:var(--sub);font-size:13.5px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{margin-left:auto}
+.site .row>*{min-width:0}.site .pill,.site .btn{white-space:normal;text-align:left;height:auto;min-height:32px;line-height:1.35}.site .btn{padding-block:5px}.site .st,.site b{overflow-wrap:anywhere}
+.wr{flex-wrap:wrap}
+
+/* mockup popup */
+.pop{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;background:rgb(10 14 9/.6);overflow-y:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pop.on{display:flex}
+.pop-box{width:100%;max-width:1040px;margin:auto;background:var(--surface);border-radius:12px;box-shadow:0 20px 60px rgb(0 0 0/.35);position:relative}
+.pop-box .mock{margin:0;border:0;border-radius:12px}
+.pop-x{position:absolute;top:8px;right:8px;z-index:6;font:500 13px var(--ui);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.pop-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pop-box .mock>header{padding-right:84px}
+body.lock{overflow:hidden}
+.tk .m a,.mrow .tag a{cursor:zoom-in}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2.5 2.5 0 0 0 6.5 22H19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-1-5 1-8z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
+</defs></svg>
+<div class="w">
+<header class="mast">
+ <div class="eyebrow">ihadis.com · homepage only · 8 Nov 2026</div>
+ <h1>iHadis homepage working plan</h1>
+ <p class="lede">One plan for the dev, data and SEO teams, with a mockup for every change. It merges the four competitor reviews with our 12-month Search Console data, and it builds on the recommended homepage (books in four groups, curated lists, continue reading, season modes).</p>
+</header>
+</div>
+<nav class="nav" aria-label="Sections"><div class="w"><a href="#summary">Summary</a><a href="#plan">Plan by team</a><a href="#pagemap">Page map</a><a href="#mockups">Mockups</a><a href="#decide">Decisions</a><a href="#checks">Checks on the reviews</a></div></nav>
+
+<section id="summary"><div class="w">
+ <h2>Summary</h2>
+ <p class="sub">The reviews agree on four gaps: Latin-letter search terms are missing from the page, there is no short-hadith or hadith-number entry, nothing brings readers back daily, and Ramadan content goes live too late.</p>
+ <div class="facts">
+  <div class="fact"><b>60%</b><span>of Bangla-homepage clicks come from Latin-letter searches</span></div>
+  <div class="fact"><b>223,244</b><span>impressions sit at position 4–10 on the Bangla homepage, at 6.7% CTR</span></div>
+  <div class="fact"><b>7.4% vs 15.3%</b><span>/en CTR, mobile vs desktop, at a similar position</span></div>
+  <div class="fact"><b>+35%</b><span>clicks in Feb and Mar 2026 against the other months</span></div>
+ </div>
+ <p class="src">Source: Search Console, 6 Nov 2025 – 5 Nov 2026, homepage URLs only (see Homepage-GSC-12-Months.md).</p>
+ <ol class="tl" aria-label="Timeline">
+  <li><span class="d">8 NOV</span><b>Today</b><small>Plan agreed</small></li>
+  <li class="ph"><span class="d">30 NOV</span><b>P1 · Quick wins</b><small>Text, chips, search panel, labels, footer, prayer bar, trust strip</small></li>
+  <li class="ph"><span class="d">20 DEC</span><b>P2 · Pre-Ramadan</b><small>Season switch, events, ছোট হাদিস, weak-hadith hub</small></li>
+  <li><span class="d">19 JAN</span><b>City pages start</b><small>Impressions rise</small></li>
+  <li class="ph"><span class="d">31 JAN</span><b>P3 · Ramadan tools</b><small>Share and audio, live strip, 30-day tracker</small></li>
+  <li><span class="d">9 FEB</span><b>Ramadan starts</b><small>Expected, Bangladesh</small></li>
+  <li><span class="d">10–11 MAR</span><b>Eid</b><small>Expected</small></li>
+  <li class="ph"><span class="d">AFTER</span><b>P4 · Retention</b><small>Quiz, subscribe, Eid mode</small></li>
+ </ol>
+</div></section>
+
+<section id="plan"><div class="w">
+ <h2>Plan by team</h2>
+ <p class="sub">Each row names the mockup it builds. P1 has no design dependency and can start now. The IDs are for tickets.</p>
+ <div class="tabs" role="tablist" aria-label="Team">
+  <button role="tab" id="t-dev" aria-selected="true" aria-controls="p-dev">Dev <span class="tm" style="margin-left:6px">17 tasks</span></button>
+  <button role="tab" id="t-data" aria-selected="false" aria-controls="p-data">Database and content <span class="tm" style="margin-left:6px">13 tasks</span></button>
+  <button role="tab" id="t-seo" aria-selected="false" aria-controls="p-seo">SEO <span class="tm" style="margin-left:6px">10 tasks</span></button>
+ </div>
+ <div class="panel" id="p-dev" role="tabpanel" aria-labelledby="t-dev"><p class="who">Frontend and backend. Build to the mockups; copy and numbers in them are examples until the data team confirms them.</p><div class="grp"><span class="ph1">P1 · by 30 Nov</span><small>no design dependency</small></div><div class="tk"><span class="id">D1</span><span class="m"><a href="#m1">M1</a></span><span class="do">Hero: keep the H1 “আল হাদিস”. Add one visible subline with the Latin names (Bangla Hadith · Al Hadith) and the new chips: ছোট হাদিস, হাদিস নম্বর, ৪০ হাদিস, জাল হাদিস.</span><span class="ok">The subline and chips are in the server HTML (view-source). No layout shift.</span></div><div class="tk"><span class="id">D2</span><span class="m"><a href="#m2">M2</a></span><span class="do">Search panel under the search bar: book, hadith number, grade filter. Accept Latin input (“bukhari 1”, “hadis bangla”).</span><span class="ok">“bukhari 1”, “বুখারী ১” and “বুখারী হাদিস ১” open the same hadith. Grade filter works from the URL.</span></div><div class="tk"><span class="id">D3</span><span class="m"><a href="#m9">M9</a></span><span class="do">Book cards: add the Latin name line from a CMS field. Add the grading strip under the books.</span><span class="ok">Latin name is in the server HTML as link text.</span></div><div class="tk"><span class="id">D4</span><span class="m"><a href="#m11">M11</a></span><span class="do">Footer site map (4 columns of real links), the one-line brand sentence, app badges.</span><span class="ok">Every link is an &lt;a href&gt;. Nothing is JS-only.</span></div><div class="tk"><span class="id">D5</span><span class="m"><a href="#m3">M3</a></span><span class="do">Trust strip fed by one stats endpoint, cached 24 hours.</span><span class="ok">Numbers match the database. A missing value hides its pill.</span></div><div class="tk"><span class="id">D6</span><span class="m"><a href="#m4">M4</a></span><span class="do">Prayer bar: sticky top strip with next prayer, live countdown, remembered city. The full table moves to the prayer-times page; on mobile the Today card is collapsed.</span><span class="ok">On a 390 px phone the books are in the first scroll. The countdown ticks without re-rendering the page.</span></div><div class="tk"><span class="id">D7</span><span class="m">all</span><span class="do">Analytics events per module: chip click, finder submit, audio play, share, quiz answer, tracker tick, subscribe.</span><span class="ok">Each event carries the module name (M1–M15).</span></div><div class="grp"><span class="ph2">P2 · by 20 Dec</span><small>before pre-Ramadan mode goes live</small></div><div class="tk"><span class="id">D8</span><span class="m">M12–M15</span><span class="do">Season switch: a `homeSeason` value (normal, pre, ram, last10, eid) read from the dates table, with a manual override in the CMS. Server-rendered, cached per day.</span><span class="ok">Changing a date in the table changes the page with no deploy and no flash.</span></div><div class="tk"><span class="id">D9</span><span class="m"><a href="#m10">M10</a></span><span class="do">Events strip from the events table: next event large, four more small.</span><span class="ok">Day counts match the table.</span></div><div class="tk"><span class="id">D10</span><span class="m"><a href="#m7">M7</a></span><span class="do">Short-hadith grid from the `is_short` flag, with a link to the landing page.</span><span class="ok">12 cards, server-rendered, each linking to its hadith.</span></div><div class="tk"><span class="id">D11</span><span class="m"><a href="#m8">M8</a></span><span class="do">Weak and fabricated hadith card from reviewed CMS entries.</span><span class="ok">Only entries marked “reviewed” appear.</span></div><div class="grp"><span class="ph3">P3 · by 31 Jan</span><small>before the first fast (about 9 Feb)</small></div><div class="tk"><span class="id">D12</span><span class="m"><a href="#m5">M5</a></span><span class="do">Hadith-of-the-day card: audio (loads on tap), share-as-image (server image route, 1080×1350), copy with link, WhatsApp and Facebook.</span><span class="ok">The PNG shows correct Bangla and Arabic text. Audio is not fetched before a tap.</span></div><div class="tk"><span class="id">D13</span><span class="m"><a href="#m13">M13</a></span><span class="do">Live Ramadan strip: 64-district selector, countdown to iftar, calendar PDF link.</span><span class="ok">District choice is saved. Times equal Dhaka plus the district offset.</span></div><div class="tk"><span class="id">D14</span><span class="m"><a href="#m14">M14</a></span><span class="do">30-day tracker in localStorage (no login).</span><span class="ok">The streak survives a reload and a new day.</span></div><div class="grp"><span class="ph4">P4 · after Eid</span><small>retention and Eid</small></div><div class="tk"><span class="id">D15</span><span class="m"><a href="#m6">M6</a></span><span class="do">Daily quiz: today’s question from an API, instant answer feedback, link to the hadith, streak in localStorage.</span><span class="ok">Works with JS errors in other modules. Answer reveals the hadith link.</span></div><div class="tk"><span class="id">D16</span><span class="m"><a href="#m5">M5</a></span><span class="do">Daily hadith subscription (email or push). Double opt-in, unsubscribe link, consent text.</span><span class="ok">Only after Decision 3 is made.</span></div><div class="tk"><span class="id">D17</span><span class="m"><a href="#m15">M15</a></span><span class="do">Eid mode of the season switch.</span><span class="ok">Shows from the Eid day for three days, then the Shawwal block.</span></div><div class="guard"><b>Guardrails for every release</b><ul><li>Today the homepage ships about 701 KB of JavaScript (sunnah.com: 103 KB). Add no more than about 30 KB up front; lazy-load audio, quiz, tracker and the finder.</li><li>Keep mobile largest paint near 1.3 s (measured in throttled Chrome). Check each release.</li><li>All text that should rank (subline, chips, section titles, hadith text, footer links) must be in the server HTML.</li><li>Test at 390 px. No horizontal scroll.</li></ul></div></div>
+ <div class="panel" id="p-data" role="tabpanel" aria-labelledby="t-data" hidden><p class="who">CMS, database and editorial. Most of the P2–P4 work waits on this team, so the scholar reviewer should be named first (Decision 2).</p><div class="grp"><span class="ph1">P1 · by 30 Nov</span><small>no design dependency</small></div><div class="tk"><span class="id">C1</span><span class="m"><a href="#m3">M3</a></span><span class="do">Verified counts: books, hadith, languages, graded share. App rating and installs with store link and date.</span><span class="ok">Every number has a written source. Owner approves.</span></div><div class="tk"><span class="id">C2</span><span class="m"><a href="#m9">M9</a></span><span class="do">Latin and Arabic names for about 25 books, one spelling convention (Sahih al-Bukhari, Sunan an-Nasa’i).</span><span class="ok">Fields filled in the CMS.</span></div><div class="tk"><span class="id">C3</span><span class="m"><a href="#m2">M2</a>, <a href="#m5">M5</a>, <a href="#m7">M7</a></span><span class="do">Grade data: reconcile grades that differ between languages (example: Tirmidhi 3585). Add the grader’s name. Show grades in featured modules only when sourced.</span><span class="ok">No featured hadith has conflicting grades.</span></div><div class="tk"><span class="id">C4</span><span class="m"><a href="#m11">M11</a></span><span class="do">Footer link targets list: confirm each target page exists and has a title.</span><span class="ok">Every footer link returns 200.</span></div><div class="grp"><span class="ph2">P2 · by 20 Dec</span><small>before pre-Ramadan mode goes live</small></div><div class="tk"><span class="id">C5</span><span class="m"><a href="#m7">M7</a></span><span class="do">Short hadith: set the length rule, then curate 100. Fields: book, number, text, grade.</span><span class="ok">List signed off by the scholar reviewer.</span></div><div class="tk"><span class="id">C6</span><span class="m"><a href="#m10">M10</a>, M12–M15</span><span class="do">Events table 2027–2030: event, Hijri date, Bangladesh date, status (সম্ভাব্য / নিশ্চিত).</span><span class="ok">Shab-e-Barat, Ramadan, Laylatul Qadr, Eid, Eid al-Adha filled.</span></div><div class="tk"><span class="id">C7</span><span class="m"><a href="#m5">M5</a></span><span class="do">Hadith-of-the-day schedule: 365 rows (hadith, date, season tag), graded and short. Confirm which Arabic texts have audio.</span><span class="ok">Rows through March 2027 ready by 20 Dec.</span></div><div class="tk"><span class="id">C8</span><span class="m"><a href="#m8">M8</a></span><span class="do">Weak and fabricated hadith: 30–50 entries (popular claim, verdict, scholar reference, authentic alternative).</span><span class="ok">Scholar review signed.</span></div><div class="grp"><span class="ph3">P3 · by 31 Jan</span><small>before the first fast (about 9 Feb)</small></div><div class="tk"><span class="id">C9</span><span class="m"><a href="#m13">M13</a></span><span class="do">Sehri and iftar for 64 districts as offsets from Dhaka. Calendar PDF per district.</span><span class="ok">Spot-checked against the Islamic Foundation table.</span></div><div class="tk"><span class="id">C10</span><span class="m"><a href="#m14">M14</a></span><span class="do">Ramadan 30-day series: 30 hadith, 30 ayah, 30 sunnah deeds, each with a source link.</span><span class="ok">Reviewed and linked.</span></div><div class="tk"><span class="id">C11</span><span class="m">—</span><span class="do">Fill the Ramadan text for country pages so they stop returning 404 (empty section-2 text).</span><span class="ok">Zero empty entries.</span></div><div class="grp"><span class="ph4">P4 · after Eid</span><small>retention and Eid</small></div><div class="tk"><span class="id">C12</span><span class="m"><a href="#m6">M6</a></span><span class="do">Quiz bank: 90 questions (hadith id, 4 options, explanation).</span><span class="ok">Scholar-reviewed.</span></div><div class="tk"><span class="id">C13</span><span class="m"><a href="#m15">M15</a></span><span class="do">Eid prayer times by city (entered the day before), takbir text, fitra amount.</span><span class="ok">Entered by 9 Mar 2027.</span></div></div>
+ <div class="panel" id="p-seo" role="tabpanel" aria-labelledby="t-seo" hidden><p class="who">Titles, headings, landing pages, links and measurement.</p><div class="grp"><span class="ph1">P1 · by 30 Nov</span><small>no design dependency</small></div><div class="tk"><span class="id">S1</span><span class="m"><a href="#m1">M1</a></span><span class="do">Apply the approved homepage title and description (Title-Templates, Description-Templates). Use “hadis bangla”, “bangla hadith” and “al hadith” once each, in natural words.</span><span class="ok">Live in all five languages; Bangla first.</span></div><div class="tk"><span class="id">S2</span><span class="m"><a href="#m1">M1</a></span><span class="do">Heading plan: H1 unchanged, one subline, one H2 per section. Latin terms appear as ordinary text, not stuffed.</span><span class="ok">SEO signs off before release.</span></div><div class="tk"><span class="id">S3</span><span class="m">all</span><span class="do">Site-name data: `WebSite` name “iHadis” with alternateName Al Hadith, আল হাদিস, الحديث. Add Organization.</span><span class="ok">Rich Results Test passes.</span></div><div class="tk"><span class="id">S4</span><span class="m"><a href="#m7">M7</a>, <a href="#m8">M8</a>, <a href="#m10">M10</a>, <a href="#m12">M12</a></span><span class="do">Landing pages must exist before the homepage links to them: short hadith, weak hadith hub, event pages, Ramadan hub. Each with title, description, canonical, hreflang.</span><span class="ok">URLs return 200, are in the sitemap and inspected in Search Console.</span></div><div class="tk"><span class="id">S5</span><span class="m"><a href="#m11">M11</a></span><span class="do">Footer and internal links: list targets by search demand. Keep the grid to the pages that matter.</span><span class="ok">Link audit shows homepage → book, topic and Ramadan pages.</span></div><div class="tk"><span class="id">S6</span><span class="m">—</span><span class="do">Check canonical and hreflang between “/” and “/bn” (8 clicks in 12 months).</span><span class="ok">One canonical for Bangla.</span></div><div class="grp"><span class="ph2">P2 · by 20 Dec</span><small>before pre-Ramadan mode goes live</small></div><div class="tk"><span class="id">S7</span><span class="m"><a href="#m5">M5</a></span><span class="do">Open Graph image per page type; alt text on every non-decorative image.</span><span class="ok">Share preview shows the image and title.</span></div><div class="tk"><span class="id">S8</span><span class="m">M12–M15</span><span class="do">Seasonal calendar: Ramadan pages live six weeks before demand; request indexing; watch city pages from 19 Jan.</span><span class="ok">Go-live dates met.</span></div><div class="tk"><span class="id">S9</span><span class="m">all</span><span class="do">Baselines from the 12-month report; review at 2, 4 and 8 weeks. Note release dates in Search Console. Change title/description first, layout second.</span><span class="ok">Weekly sheet with the baselines below.</span></div><div class="tk"><span class="id">S10</span><span class="m">—</span><span class="do">BreadcrumbList on book, chapter and hadith pages. Not on the homepage.</span><span class="ok">Schema valid on a sample of each type.</span></div></div>
+ <div class="box" style="margin-top:22px"><h3>Baselines to compare against (12 months)</h3>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Query or page</th><th>Impressions</th><th>CTR</th><th>Position</th></tr></thead><tbody>
+  <tr><td>bangla hadith</td><td>21,602</td><td>4.3%</td><td>3.8</td></tr>
+  <tr><td>বাংলা হাদিস</td><td>12,507</td><td>5.0%</td><td>3.3</td></tr>
+  <tr><td>hadis (Bangla home)</td><td>42,563</td><td>16.6%</td><td>4.1</td></tr>
+  <tr><td>hadith (Bangla home)</td><td>9,845</td><td>13.0%</td><td>8.2</td></tr>
+  <tr><td>hadith (/en)</td><td>12,046</td><td>2.8%</td><td>8.7</td></tr>
+  <tr><td>/en on mobile</td><td>47,116</td><td>7.4%</td><td>5.6</td></tr>
+  </tbody></table></div></div>
+</div></section>
+
+<section id="pagemap"><div class="w">
+ <h2>Page map</h2>
+ <p class="sub">Where each mockup sits on the long homepage, top to bottom. Items marked “Designed earlier” are in the recommended homepage and do not change here.</p>
+ <div class="map"><div class="mrow sticky"><span class="n">0</span><span>Prayer bar (sticky, top)</span><span class="tag"><a href="#m4">M4</a></span></div><div class="mrow"><span class="n">1</span><span>Hero: H1, Latin subline, search, search panel, chips; season card in season</span><span class="tag"><a href="#m1">M1</a><a href="#m2">M2</a><a href="#m12">M12</a><a href="#m13">M13</a><a href="#m15">M15</a></span></div><div class="mrow"><span class="n">2</span><span>Trust strip</span><span class="tag"><a href="#m3">M3</a></span></div><div class="mrow"><span class="n">3</span><span>Continue reading</span><span class="tag"><span>Designed earlier</span></span></div><div class="mrow"><span class="n">4</span><span>Today: hadith of the day, quiz, compact prayer card</span><span class="tag"><a href="#m5">M5</a><a href="#m6">M6</a></span></div><div class="mrow"><span class="n">5</span><span>Season block: preparation, Ramadan, 30-day tracker, Eid</span><span class="tag"><a href="#m12">M12</a><a href="#m13">M13</a><a href="#m14">M14</a><a href="#m15">M15</a></span></div><div class="mrow"><span class="n">6</span><span>Books (Latin names) and grading strip</span><span class="tag"><a href="#m9">M9</a></span></div><div class="mrow"><span class="n">7</span><span>ছোট হাদিস</span><span class="tag"><a href="#m7">M7</a></span></div><div class="mrow"><span class="n">8</span><span>Weak and fabricated hadith hub</span><span class="tag"><a href="#m8">M8</a></span></div><div class="mrow"><span class="n">9</span><span>Topics, blog, About with scholars</span><span class="tag"><span>Designed earlier</span></span></div><div class="mrow"><span class="n">10</span><span>Upcoming Islamic days</span><span class="tag"><a href="#m10">M10</a></span></div><div class="mrow"><span class="n">11</span><span>Footer site map and brand sentence</span><span class="tag"><a href="#m11">M11</a></span></div></div>
+</div></section>
+
+<section id="mockups"><div class="w">
+ <h2>Mockups</h2>
+ <p class="sub">Drawn in the site’s own look: Kalpurush type, green cards, rounded shapes. Orange numbers mark what changed. Counts, times and hadith numbers are examples.</p>
+ <!-- M1 -->
+<article class="mock" id="m1">
+<header><span class="mid">M1</span><h3>Hero text, Latin subline and search chips</h3><span class="ph1">P1</span><span class="tm">Dev</span><span class="tm">SEO</span></header>
+<p class="what">The H1 stays “আল হাদিস” because the head terms rank at position 1–2. One visible subline adds the Latin names. New chips answer searches that have impressions and no landing section.</p>
+<div class="stage site">
+ <div class="shero">
+  <h1>আল হাদিস</h1>
+  <p class="tag rel" style="width:max-content;max-width:100%;margin:4px auto 0"><i class="mk">1</i>বাংলা হাদিস · <span class="latin">Bangla Hadith · Al Hadith</span> — সহীহ বুখারী, সহীহ মুসলিমসহ ২৫+ গ্রন্থ</p>
+  <div class="srch rel"><i class="mk">2</i><svg class="i"><use href="#i-search"/></svg><span class="t">হাদিস খুঁজুন — বাংলা, Banglish, আরবি বা নম্বর (যেমন: বুখারী ১)</span><kbd>Ctrl K</kbd></div>
+  <div class="chips"><a>সহীহ বুখারী</a><a>সহীহ মুসলিম</a><a>জামে তিরমিযী</a><a>সুনান আবু দাউদ</a></div>
+  <div class="chips rel"><i class="mk" style="left:-4px">3</i><a class="new">ছোট হাদিস</a><a class="new">হাদিস নম্বর</a><a class="new">৪০ হাদিস</a><a class="new">জাল হাদিস</a></div>
+ </div>
+</div>
+<ol class="leg">
+ <li><b>1</b><span>Subline is real text (not an image) with “Bangla Hadith · Al Hadith”. Covers the 60% of homepage clicks that come from Latin-letter searches. The number of books must match the database.</span></li>
+ <li><b>2</b><span>Placeholder teaches Banglish and number search.</span></li>
+ <li><b>3</b><span>Four dashed chips: ছোট হাদিস (231 impressions at position 1.1, no clicks), হাদিস নম্বর (171), ৪০ হাদিস, জাল হাদিস. Each links to a real page (S4).</span></li>
+</ol>
+</article>
+
+<!-- M2 -->
+<article class="mock" id="m2">
+<header><span class="mid">M2</span><h3>Search panel: jump by book and number, filter by grade</h3><span class="ph1">P1</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">Opens under the search bar. Typing “bukhari 1” or choosing a book and a number goes straight to the hadith. HadithBD offers number, narrator and grade filters.</p>
+<div class="stage site"><div class="sec" style="background:var(--hero)">
+ <div class="srch rel" style="margin-top:0"><svg class="i"><use href="#i-search"/></svg><span class="t latin" style="color:var(--title)">bukhari 1</span><kbd>Esc</kbd></div>
+ <div class="rel" style="max-width:560px;margin:8px auto 0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;box-shadow:0 6px 20px rgb(0 0 0/.07)">
+  <i class="mk">1</i>
+  <div class="row" style="padding:8px;border-radius:10px;background:var(--p7)"><svg class="i" style="color:var(--primary)"><use href="#i-hash"/></svg><div style="min-width:0"><b style="font-size:14.5px">সহীহ বুখারী · হাদিস ১</b><div class="sub2">সমস্ত কাজ নিয়তের উপর নির্ভরশীল…</div></div><span class="g s sp">সহীহ</span></div>
+  <div class="row" style="padding:8px"><svg class="i" style="color:var(--primary)"><use href="#i-book"/></svg><div><b style="font-size:14.5px">সহীহ বুখারী · অধ্যায় ১</b><div class="sub2">ওহীর সূচনা</div></div></div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:8px 0">
+  <div class="row wr rel" style="gap:8px;padding:4px"><i class="mk" style="top:-6px;left:-14px">2</i>
+   <span class="pill" style="background:#fff;border:1px solid var(--p15)">গ্রন্থ: সহীহ বুখারী <svg class="i s" style="width:.9em"><use href="#i-down"/></svg></span>
+   <span class="pill" style="background:#fff;border:1px solid var(--p15)">নম্বর: ১</span>
+   <span class="pill" style="background:#fff;border:1px solid var(--p15)">মান: সব <svg class="i" style="width:.9em"><use href="#i-down"/></svg></span>
+   <span class="pill rel" style="background:#fff;border:1px dashed var(--p15);color:var(--sub)"><i class="mk" style="top:-10px;left:-6px;background:#6b7280">3</i>রাবি (পরে)</span>
+   <span class="btn s sp">হাদিসে যান <svg class="i"><use href="#i-right"/></svg></span></div>
+ </div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Instant results: hadith first, chapter second, each with the grade. The grade shows only where it is sourced (C3).</span></li>
+ <li><b>2</b><span>Book + number + grade (সব, সহীহ, হাসান, যঈফ). Results link to normal hadith URLs.</span></li>
+ <li><b>3</b><span>Narrator filter is later: it needs the narrator index to be complete.</span></li>
+</ol>
+</article>
+
+<!-- M3 -->
+<article class="mock" id="m3">
+<header><span class="mid">M3</span><h3>Trust strip under the hero</h3><span class="ph1">P1</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">Four short facts near the top. Today the foundation and credibility sit at the very bottom of the page. <span class="tag-ex">Example figures</span> Use only numbers the database or the store pages confirm.</p>
+<div class="stage site"><div class="sec band rel" style="padding:18px 22px"><i class="mk" style="top:6px;left:6px">1</i>
+ <div class="sgrid g4">
+  <div class="row"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><div><b>২৫+</b><div class="sub2">হাদিস গ্রন্থ</div></div></div>
+  <div class="row"><span class="ico"><svg class="i"><use href="#i-hash"/></svg></span><div><b>৫০,০০০+</b><div class="sub2">বাংলা ও আরবি হাদিস</div></div></div>
+  <div class="row"><span class="ico"><svg class="i"><use href="#i-shield"/></svg></span><div><b>মানসহ</b><div class="sub2">সহীহ, হাসান, যঈফ চিহ্নিত</div></div></div>
+  <div class="row"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span><div><b>★ ৪.৮</b><div class="sub2">প্লে স্টোর রেটিং</div></div></div>
+ </div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>One row, same band colour as the other bands. Third pill says “মানসহ” only when most hadith really carry a sourced grade. Last pill needs the store figure and the date it was read.</span></li>
+</ol>
+</article>
+
+<!-- M4 -->
+<article class="mock" id="m4">
+<header><span class="mid">M4</span><h3>Prayer bar with live countdown</h3><span class="ph1">P1</span><span class="tm">Dev</span></header>
+<p class="what">A slim strip replaces the tall prayer table. 80% of Bangla clicks are on mobile, where the table pushes the books below the first scroll.</p>
+<div class="stage site">
+ <div class="rel" style="background:var(--primary);color:#fff;padding:9px 22px"><i class="mk" style="top:50%;margin-top:-11px;left:6px;background:#fff;color:#c2410c">1</i>
+  <div class="row wr" style="gap:8px 18px;font-size:14px;padding-left:18px">
+   <span class="row" style="gap:6px"><svg class="i"><use href="#i-moon"/></svg>পরবর্তী ওয়াক্ত: <b>আসর ০৩:২৫</b></span>
+   <span class="row" style="gap:6px"><svg class="i"><use href="#i-clock"/></svg>বাকি <b class="latin" style="font-variant-numeric:tabular-nums">00:52:31</b></span>
+   <span class="row" style="gap:6px"><svg class="i"><use href="#i-pin"/></svg>ঢাকা <svg class="i" style="width:.9em"><use href="#i-down"/></svg></span>
+   <span class="sp row" style="gap:16px"><span>সেহরি ও ইফতার</span><b>সকল সময়সূচি →</b></span></div>
+ </div>
+ <div class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;justify-items:center;background:var(--band)">
+  <div style="width:210px"><div class="cap" style="margin:0 0 6px;font-weight:600;color:var(--title)">Before (first screen, phone)</div>
+   <div style="border:6px solid #2a2d29;border-radius:24px;height:360px;background:#fff;overflow:hidden;position:relative;padding:8px">
+    <div style="height:46px;border-radius:10px;background:var(--hero);display:grid;place-items:center;font-size:13px">আল হাদিস · সার্চ</div>
+    <div style="margin-top:8px;height:92px;border-radius:10px;background:var(--card);padding:8px;font-size:11.5px">আজকের নামাজের সময়<br>ফজর … যোহর …</div>
+    <div style="margin-top:6px;height:92px;border-radius:10px;background:var(--card);padding:8px;font-size:11.5px">সেহরি ও ইফতার · পূর্ণ তালিকা</div>
+    <div style="margin-top:6px;height:70px;border-radius:10px;background:var(--card);padding:8px;font-size:11.5px">আজকের হাদিস</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:30px;background:#fff;border-top:2px dashed #c2410c;font-size:11px;padding:4px 8px;color:#c2410c">হাদিসের বইসমূহ — স্ক্রলের নিচে</div></div></div>
+  <div style="width:210px"><div class="cap" style="margin:0 0 6px;font-weight:600;color:var(--title)">After</div>
+   <div style="border:6px solid #2a2d29;border-radius:24px;height:360px;background:#fff;overflow:hidden;position:relative;padding:0 0 8px">
+    <div style="background:var(--primary);color:#fff;font-size:11px;padding:6px 8px">আসর ০৩:২৫ · বাকি ০০:৫২:৩১ · ঢাকা</div>
+    <div style="margin:8px;height:46px;border-radius:10px;background:var(--hero);display:grid;place-items:center;font-size:13px">আল হাদিস · সার্চ</div>
+    <div style="margin:0 8px;height:48px;border-radius:10px;background:var(--card);padding:8px;font-size:11.5px">আজকের হাদিস · শুনুন · শেয়ার</div>
+    <div style="margin:6px 8px;font-size:12px;font-weight:700">হাদিসের বইসমূহ</div>
+    <div style="margin:0 8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"><div style="height:44px;border-radius:10px;border:1px solid var(--border);font-size:11px;padding:6px">সহীহ বুখারী</div><div style="height:44px;border-radius:10px;border:1px solid var(--border);font-size:11px;padding:6px">সহীহ মুসলিম</div><div style="height:44px;border-radius:10px;border:1px solid var(--border);font-size:11px;padding:6px">আবু দাউদ</div><div style="height:44px;border-radius:10px;border:1px solid var(--border);font-size:11px;padding:6px">তিরমিযী</div></div></div></div>
+ </div>
+</div>
+<ol class="leg">
+ <li><b>1</b><span>Sticky strip: next prayer, ticking countdown, remembered city, links to sehri/iftar and the full page. The server renders a static value first so nothing jumps; the client then ticks once a second.</span></li>
+ <li><b>↓</b><span>On a phone the books appear in the first scroll instead of after the table. The full table lives on the prayer-times page and in a collapsed Today card.</span></li>
+</ol>
+</article>
+
+<!-- M5 -->
+<article class="mock" id="m5">
+<header><span class="mid">M5</span><h3>Hadith of the day: audio, share image, copy, subscribe</h3><span class="ph3">P3</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">Muslim Bangla’s daily card has audio and a one-tap share. Ours is static text. Tabs add the dua and the morning/evening dhikr that Muslim Bangla uses to bring people back several times a day.</p>
+<div class="stage site"><div class="sec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;align-items:start">
+ <div class="scard rel"><i class="mk">1</i>
+  <div class="row wr" style="gap:6px;margin-bottom:12px"><span class="btn s">আজকের হাদিস</span><span class="btn s o">আজকের দুআ</span><span class="btn s o">সকাল-সন্ধ্যার যিকর</span></div>
+  <div class="arab" style="font-size:24px">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</div>
+  <p style="margin-top:6px">নিশ্চয়ই সকল কাজ নিয়তের উপর নির্ভরশীল। আর প্রত্যেক ব্যক্তি তা-ই পাবে, যা সে নিয়ত করেছে।</p>
+  <div class="row wr" style="margin-top:10px;gap:8px"><a class="pill" style="text-decoration:underline">সহীহ বুখারী · হাদিস ১</a><span class="g s">সহীহ</span><span class="sub2">মুত্তাফাক আলাইহ</span></div>
+  <div class="row wr rel" style="margin-top:14px;gap:8px"><i class="mk" style="top:-14px">2</i>
+   <span class="btn s"><svg class="i"><use href="#i-play"/></svg>আরবি শুনুন <span class="latin">0:12</span></span>
+   <span class="btn s o"><svg class="i"><use href="#i-share"/></svg>ছবি হিসেবে শেয়ার</span>
+   <span class="btn s o"><svg class="i"><use href="#i-copy"/></svg>কপি</span>
+   <span class="btn s o">WhatsApp</span><span class="btn s o">Facebook</span></div>
+  <div class="row wr rel" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--p15);gap:8px"><i class="mk" style="top:2px;left:-14px">3</i>
+   <svg class="i" style="color:var(--primary)"><use href="#i-mail"/></svg><span style="font-size:14px">প্রতিদিন একটি হাদিস ইমেইলে পান</span>
+   <span class="srch" style="margin:0;min-height:34px;flex:1;min-width:150px;max-width:230px;padding:2px 12px">আপনার ইমেইল</span><span class="btn s">সাবস্ক্রাইব</span></div>
+ </div>
+ <div class="rel" style="max-width:250px;justify-self:center;width:100%"><i class="mk">4</i>
+  <div style="aspect-ratio:4/5;border-radius:14px;background:var(--card);border:1px solid var(--p15);padding:18px 16px;display:flex;flex-direction:column;text-align:center">
+   <img src="data:image/png;base64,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" width="30" height="30" alt="" style="margin:0 auto">
+   <div class="arab" style="font-size:19px;margin-top:14px;direction:rtl">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</div>
+   <p style="margin-top:8px;font-size:13px;line-height:1.6">সকল কাজ নিয়তের উপর নির্ভরশীল।</p>
+   <div class="sub2" style="margin-top:auto">সহীহ বুখারী · ১</div><div class="latin" style="font-size:11px;color:var(--primary);font-weight:600">ihadis.com</div></div>
+  <div class="cap">Generated 1080×1350 image</div></div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Three tabs instead of two. The hadith comes from the schedule (C7), graded and short enough for the card; the source name links to the hadith page.</span></li>
+ <li><b>2</b><span>Audio loads on tap. “Share as image” builds the card in 4 and shares it with a link back. Copy puts text and the hadith URL on the clipboard.</span></li>
+ <li><b>3</b><span>Subscribe is live only after Decision 3 (consent, provider).</span></li>
+ <li><b>4</b><span>The shareable image carries the logo and the domain. Arabic and Bangla fonts must be embedded in the image route.</span></li>
+</ol>
+</article>
+
+<!-- M6 -->
+<article class="mock" id="m6">
+<header><span class="mid">M6</span><h3>Daily one-question quiz</h3><span class="ph4">P4</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">HadithBD keeps people on the page with a quiz. One question a day, based on a graded hadith, with the answer linking to that hadith.</p>
+<div class="stage site"><div class="sec sgrid g2">
+ <div class="scard rel"><i class="mk">1</i>
+  <div class="row"><b>আজকের কুইজ</b><span class="pill sp"><svg class="i"><use href="#i-flame"/></svg>৩ দিন</span></div>
+  <p style="margin:10px 0">সহীহ বুখারীর প্রথম হাদিসে কোন বিষয়ের কথা বলা হয়েছে?</p>
+  <div class="sgrid" style="gap:8px"><span class="btn o" style="justify-content:flex-start;height:40px">ক) নিয়ত</span><span class="btn o" style="justify-content:flex-start;height:40px">খ) রোজা</span><span class="btn o" style="justify-content:flex-start;height:40px">গ) হজ</span><span class="btn o" style="justify-content:flex-start;height:40px">ঘ) যাকাত</span></div></div>
+ <div class="scard rel"><i class="mk">2</i>
+  <div class="row"><b>আজকের কুইজ</b><span class="g s sp">সঠিক</span></div>
+  <p style="margin:10px 0">সহীহ বুখারীর প্রথম হাদিসে কোন বিষয়ের কথা বলা হয়েছে?</p>
+  <div class="sgrid" style="gap:8px"><span class="btn" style="justify-content:flex-start;height:40px"><svg class="i"><use href="#i-check"/></svg>ক) নিয়ত</span><span class="btn o" style="justify-content:flex-start;height:40px;opacity:.55">খ) রোজা</span></div>
+  <p class="sub2" style="margin-top:10px">হাদিসে বলা হয়েছে, সকল কাজ নিয়তের উপর নির্ভরশীল।</p>
+  <a class="btn s" style="margin-top:10px">পুরো হাদিস পড়ুন <svg class="i"><use href="#i-right"/></svg></a></div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Question state: four options, streak chip (local, no login).</span></li>
+ <li><b>2</b><span>Answer state: result, one-line explanation, link to the hadith page. This is the internal pageview the quiz is meant to create.</span></li>
+</ol>
+</article>
+
+<!-- M7 -->
+<article class="mock" id="m7">
+<header><span class="mid">M7</span><h3>ছোট হাদিস section</h3><span class="ph2">P2</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">“বাংলা ছোট ছোট হাদিস” ranks at position 1.1 but has nowhere to send people. A grid of short, graded hadith plus a landing page fixes that. <span class="tag-ex">Example hadith and numbers</span></p>
+<div class="stage site"><div class="sec">
+ <h2 class="st rel"><i class="mk" style="left:20%">1</i>ছোট <em>হাদিস</em></h2>
+ <p class="ss">সহজে মুখস্থ করার মতো ছোট ও সহীহ হাদিস</p>
+ <div class="sgrid g3">
+  <div class="scard"><p>সহজ করো, কঠিন করো না।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ বুখারী · ৬৯</span><span class="g s sp">সহীহ</span></div></div>
+  <div class="scard"><p>লজ্জা ঈমানের অংশ।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ বুখারী · ২৪</span><span class="g s sp">সহীহ</span></div></div>
+  <div class="scard"><p>দ্বীন হলো কল্যাণকামনা।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ মুসলিম · ৫৫</span><span class="g s sp">সহীহ</span></div></div>
+  <div class="scard"><p>পবিত্রতা ঈমানের অর্ধেক।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ মুসলিম · ২২৩</span><span class="g s sp">সহীহ</span></div></div>
+  <div class="scard"><p>কোনো ভালো কাজকে তুচ্ছ মনে করো না।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ মুসলিম · ২৬২৬</span><span class="g s sp">সহীহ</span></div></div>
+  <div class="scard"><p>ভালো কথা বলো, নয়তো চুপ থাকো।</p><div class="row" style="margin-top:8px"><span class="sub2">সহীহ বুখারী · ৬০১৮</span><span class="g s sp">সহীহ</span></div></div>
+ </div>
+ <div class="row wr rel" style="justify-content:center;margin-top:18px;gap:10px"><i class="mk" style="left:25%">2</i><a class="btn">১০০টি ছোট হাদিস দেখুন <svg class="i"><use href="#i-right"/></svg></a><span class="pill">৪০ হাদিস</span><span class="pill">প্রতিদিনের সুন্নাহ</span></div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>12 cards in the build (6 shown). Rule for “short” and the final 100 come from C5. Numbers shown are examples: use the site’s own numbering.</span></li>
+ <li><b>2</b><span>Button and chips link to the landing pages (S4). The page must exist before this section goes live.</span></li>
+</ol>
+</article>
+
+<!-- M8 -->
+<article class="mock" id="m8">
+<header><span class="mid">M8</span><h3>Weak and fabricated hadith hub</h3><span class="ph2">P2</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">Dorar.net and HadithBD both give a place for widely shared weak and fabricated narrations, each with an authentic alternative. People share these on social media, so it brings visits. Needs scholar sign-off.</p>
+<div class="stage site"><div class="sec band">
+ <h2 class="st rel"><i class="mk" style="left:14%">1</i>প্রচলিত <em>জাল ও দুর্বল</em> হাদিস</h2>
+ <p class="ss">যা শুনেছেন, তা কি সহীহ? যাচাই করুন ও সহীহ বিকল্প পড়ুন।</p>
+ <div class="sgrid" style="max-width:820px;margin:0 auto">
+  <div class="scard row wr rel" style="gap:12px"><i class="mk">2</i><svg class="i" style="color:#a02b2b;width:1.5em;height:1.5em"><use href="#i-alert"/></svg><div style="flex:1;min-width:200px"><b>[প্রচলিত কথা — সংক্ষেপে]</b><div class="sub2">মান যাচাইকৃত · সূত্র: [গ্রন্থ ও আলেমের নাম]</div></div><span class="g j">জাল</span><a class="btn s o">সহীহ বিকল্প <svg class="i"><use href="#i-right"/></svg></a></div>
+  <div class="scard row wr" style="gap:12px"><svg class="i" style="color:#8a5a00;width:1.5em;height:1.5em"><use href="#i-alert"/></svg><div style="flex:1;min-width:200px"><b>[প্রচলিত কথা — সংক্ষেপে]</b><div class="sub2">মান যাচাইকৃত · সূত্র: [গ্রন্থ ও আলেমের নাম]</div></div><span class="g d">দুর্বল (যঈফ)</span><a class="btn s o">সহীহ বিকল্প <svg class="i"><use href="#i-right"/></svg></a></div>
+  <div class="row" style="justify-content:center"><a class="btn">সব তালিকা দেখুন <svg class="i"><use href="#i-right"/></svg></a></div>
+ </div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Section appears only once at least ten reviewed entries exist (C8). In Ramadan it leads with “রমজানের জাল ও দুর্বল হাদিস”.</span></li>
+ <li><b>2</b><span>Each row is a short summary of the popular claim, the verdict, who graded it, and a link to the authentic alternative. The text in brackets is a placeholder: the content team supplies reviewed entries; do not publish any verdict without a reference.</span></li>
+</ol>
+</article>
+
+<!-- M9 -->
+<article class="mock" id="m9">
+<header><span class="mid">M9</span><h3>Books with Latin names, and the grading strip</h3><span class="ph1">P1</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">Same book cards, one extra line of Latin text under each Arabic title. The strip below explains the grades so the “সহীহ / হাসান / যঈফ” labels mean something.</p>
+<div class="stage site"><div class="sec">
+ <h2 class="st">হাদিসের <em>বইসমূহ</em></h2><p class="ss">সিহাহ সিত্তাহ</p>
+ <div class="sgrid g3">
+  <div class="scard rel"><i class="mk">1</i><b>সহীহ বুখারী</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">صحيح البخاري</div><div class="latin sub2">Sahih al-Bukhari</div></div>
+  <div class="scard"><b>সহীহ মুসলিম</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">صحيح مسلم</div><div class="latin sub2">Sahih Muslim</div></div>
+  <div class="scard"><b>সুনান আবু দাউদ</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">سنن أبي داود</div><div class="latin sub2">Sunan Abi Dawud</div></div>
+  <div class="scard"><b>জামে আত-তিরমিযী</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">جامع الترمذي</div><div class="latin sub2">Jami at-Tirmidhi</div></div>
+  <div class="scard"><b>সুনান আন-নাসাঈ</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">سنن النسائي</div><div class="latin sub2">Sunan an-Nasa’i</div></div>
+  <div class="scard"><b>সুনান ইবনে মাজাহ</b><div class="arab" style="font-size:18px;direction:rtl;text-align:left;line-height:1.6">سنن ابن ماجه</div><div class="latin sub2">Sunan Ibn Majah</div></div>
+ </div>
+ <div class="rel" style="margin-top:20px;background:var(--band);border-radius:1rem;padding:16px 18px"><i class="mk">2</i>
+  <div class="row wr"><b>হাদিসের মান বুঝে পড়ুন</b><a class="sp" style="color:var(--primary);font-weight:600">মান নির্ণয়ের পদ্ধতি →</a></div>
+  <div class="sgrid g3" style="margin-top:10px">
+   <div class="row" style="align-items:flex-start"><span class="g s">সহীহ</span><span class="sub2">সনদ ও মতন নির্ভরযোগ্য</span></div>
+   <div class="row" style="align-items:flex-start"><span class="g h">হাসান</span><span class="sub2">গ্রহণযোগ্য, সহীহর চেয়ে কিছুটা কম</span></div>
+   <div class="row" style="align-items:flex-start"><span class="g d">যঈফ</span><span class="sub2">সনদে দুর্বলতা আছে</span></div>
+  </div></div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>The Latin line is link text, so “Sahih al-Bukhari” and “Sahih Muslim” are on the page for English-letter searches. Do not put the Bangla card text in an image.</span></li>
+ <li><b>2</b><span>The strip links to a methods page. Show “তাহকীককৃত” anywhere only after C3 is done: grades for the same hadith currently differ between languages.</span></li>
+</ol>
+</article>
+
+<!-- M10 -->
+<article class="mock" id="m10">
+<header><span class="mid">M10</span><h3>Upcoming Islamic days strip</h3><span class="ph2">P2</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">IslamicFinder keeps a permanent “Upcoming events” table that links to the event pages months ahead. Shown as on 8 Nov 2026. <span class="tag-ex">Dates are expected, not sighted</span></p>
+<div class="stage site"><div class="sec">
+ <h2 class="st">আসন্ন <em>ইসলামিক দিবস</em></h2><p class="ss">তারিখ চাঁদ দেখার উপর নির্ভর করে</p>
+ <div class="sgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch">
+  <div class="scard rel" style="background:var(--primary);color:#fff"><i class="mk">1</i>
+   <div style="font-size:13px;opacity:.9">সবচেয়ে কাছে</div><h3 style="color:#fff;margin:2px 0">শবে বরাত</h3><div>সম্ভাব্য ২৩ জানুয়ারি (রাত)</div>
+   <div class="row" style="margin-top:10px"><b style="font-size:26px;color:#fff">৭৬</b><span>দিন বাকি</span></div><a class="btn s" style="background:#fff;color:var(--primary);margin-top:8px">আমল ও হাদিস</a></div>
+  <div class="sgrid g2 rel" style="gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><i class="mk">2</i>
+   <div class="scard"><b>রমজান শুরু</b><div class="sub2">সম্ভাব্য ৯ ফেব্রুয়ারি · ৯৩ দিন</div></div>
+   <div class="scard"><b>লাইলাতুল কদর</b><div class="sub2">সম্ভাব্য ৬ মার্চ (২৭তম রাত) · ১১৮ দিন</div></div>
+   <div class="scard"><b>ঈদুল ফিতর</b><div class="sub2">সম্ভাব্য ১০–১১ মার্চ · ১২২ দিন</div></div>
+   <div class="scard"><b>ঈদুল আযহা</b><div class="sub2">সম্ভাব্য ১৭ মে · ১৯০ দিন</div></div>
+  </div>
+ </div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Nearest event large, with the day count worked out each day from the events table (C6).</span></li>
+ <li><b>2</b><span>Next four events as links to their pages. The word “সম্ভাব্য” stays until the moon is sighted, then the table is updated.</span></li>
+</ol>
+</article>
+
+<!-- M11 -->
+<article class="mock" id="m11">
+<header><span class="mid">M11</span><h3>Footer site map and brand sentence</h3><span class="ph1">P1</span><span class="tm">Dev</span><span class="tm">SEO</span></header>
+<p class="what">The footer today holds three small columns and 21 foreign-city prayer links. It becomes a link map to the pages that carry search demand.</p>
+<div class="stage site"><div class="sec band rel" style="padding-bottom:20px"><i class="mk" style="top:6px;left:6px">1</i>
+ <div class="sgrid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));font-size:14px">
+  <div><b>হাদিসের বই</b><div class="sub2" style="line-height:2">সহীহ বুখারী · Sahih al-Bukhari<br>সহীহ মুসলিম · Sahih Muslim<br>সুনান আবু দাউদ<br>জামে তিরমিযী<br>সুনান আন-নাসাঈ<br>সুনান ইবনে মাজাহ</div></div>
+  <div><b>বিষয়ভিত্তিক</b><div class="sub2" style="line-height:2">ঈমান ও আকীদা<br>সালাত ও পবিত্রতা<br>রমজান ও রোজা<br>যাকাত ও সদকা<br>জান্নাত ও জাহান্নাম<br>ছোট হাদিস</div></div>
+  <div><b>দোয়া ও আমল</b><div class="sub2" style="line-height:2">দৈনন্দিন দোয়া<br>সকাল-সন্ধ্যার যিকর<br>রুকইয়াহ<br>নামাজের সময়সূচি</div></div>
+  <div><b>রমজান ২০২৭</b><div class="sub2" style="line-height:2">সেহরি ও ইফতার<br>রোজার নিয়ত ও দোয়া<br>লাইলাতুল কদর<br>সদকাতুল ফিতর<br>ঈদের প্রস্তুতি</div></div>
+ </div>
+ <div class="rel" style="border-top:1px solid var(--p15);margin-top:16px;padding-top:14px;font-size:13.5px;color:var(--sub)"><i class="mk" style="top:6px;left:-8px">2</i>আল হাদিস (<span class="latin">iHadis / Al Hadith</span>) — বাংলা ভাষায় হাদিস পড়ার অনলাইন লাইব্রেরি। তৈরি করেছে ইসলামিক রিসার্চ ও ডেভেলপমেন্ট (আইআরডি) ফাউন্ডেশন।</div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Four columns of real links: books (Bangla + Latin), topics, duas and times, and a Ramadan column that stays all year. Every target must exist (C4).</span></li>
+ <li><b>2</b><span>A one-line description that includes both names. Check the foundation name and wording with the team; “তাহকীককৃত” is left out until the grade data is reconciled.</span></li>
+</ol>
+</article>
+
+<!-- M12 -->
+<article class="mock" id="m12">
+<header><span class="mid">M12</span><h3>Before Ramadan: banner, date cards, guides</h3><span class="ph2">P2</span><span class="tm">Dev</span><span class="tm">Data</span><span class="tm">SEO</span></header>
+<p class="what">Live from 20 Dec, so the Ramadan pages are crawled before demand starts. Shown as on 9 Jan 2027. The pasted plan said 10 Jan; city-page impressions start around 19 Jan, so earlier is safer.</p>
+<div class="stage site">
+ <div class="shero nom">
+  <h1>আল হাদিস</h1><p class="tag">বাংলা হাদিস · <span class="latin">Bangla Hadith · Al Hadith</span></p>
+  <div class="srch"><svg class="i"><use href="#i-search"/></svg><span class="t">হাদিস খুঁজুন — বাংলা, Banglish, আরবি বা নম্বর</span><kbd>Ctrl K</kbd></div>
+  <div class="chips rel"><i class="mk" style="left:-4px">1</i><a class="new">শবে বরাত</a><a class="new">রোজার নিয়ত</a><a class="new">রমজানের হাদিস</a><a class="new">রমজানের জাল হাদিস</a><a>ছোট হাদিস</a></div>
+  <div class="scard row rel" style="background:rgb(240 245 240/.92);max-width:620px;margin:18px auto 0"><i class="mk">2</i><span class="ico"><svg class="i"><use href="#i-moon"/></svg></span><div><b>রমজান ২০২৭ শুরু হতে পারে ৯ ফেব্রুয়ারি</b><div class="sub2"><b style="color:var(--primary)">৩১ দিন বাকি</b> · আপনার জেলার সেহরি-ইফতার</div></div><svg class="i sp" style="color:var(--primary)"><use href="#i-right"/></svg></div>
+ </div>
+ <div class="sec band">
+  <h2 class="st">রমজানের <em>প্রস্তুতি</em></h2>
+  <div class="sgrid g4 rel" style="margin-top:14px"><i class="mk" style="top:-22px">3</i>
+   <div class="scard" style="border:2px solid var(--primary)"><div class="sub2">পরের দিবস</div><b>শবে বরাত</b><div class="sub2">২৩ জানুয়ারি (রাত)</div></div>
+   <div class="scard"><div class="sub2">রমজান শুরু</div><b>৯ ফেব্রুয়ারি</b><div class="sub2">সম্ভাব্য</div></div>
+   <div class="scard"><div class="sub2">লাইলাতুল কদর</div><b>৬ মার্চ</b><div class="sub2">২৭তম রাত</div></div>
+   <div class="scard"><div class="sub2">ঈদুল ফিতর</div><b>১০–১১ মার্চ</b><div class="sub2">সম্ভাব্য</div></div>
+  </div>
+  <div class="row wr rel" style="gap:8px;margin-top:14px;justify-content:center"><i class="mk" style="left:12%">4</i><span class="pill">রোজার নিয়ত ও দোয়া</span><span class="pill">রোজা ভঙ্গের কারণ</span><span class="pill">তারাবীহর হাদিস</span><span class="pill">যাকাত ও ফিতরা</span><span class="pill" style="background:#f9dcdc;color:#a02b2b">রমজানের জাল ও দুর্বল হাদিস</span></div>
+ </div>
+</div>
+<ol class="leg">
+ <li><b>1</b><span>Chips swap to the month’s searches.</span></li>
+ <li><b>2</b><span>Hero card with start date and days left, linking to the visitor’s city calendar. The day count is worked out from the events table.</span></li>
+ <li><b>3</b><span>Four date cards, next one outlined (C6).</span></li>
+ <li><b>4</b><span>Five guide links to Ramadan pages (S4). The weak-hadith link goes to M8’s Ramadan list.</span></li>
+</ol>
+</article>
+
+<!-- M13 -->
+<article class="mock" id="m13">
+<header><span class="mid">M13</span><h3>During Ramadan: sehri and iftar strip</h3><span class="ph3">P3</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">Live from the first fast. District selector, live countdown, quick links to the intention and the dua, and the calendar PDF. Shown as on 13 Feb 2027, Dhaka. <span class="tag-ex">Example times</span></p>
+<div class="stage site">
+ <div class="shero nom" style="padding-top:22px">
+  <div class="scard rel" style="background:var(--primary);color:#fff;max-width:760px;margin:0 auto;padding:18px 22px"><i class="mk">1</i>
+   <div class="row wr" style="gap:10px 24px">
+    <div><div style="font-size:13px;opacity:.9">আজ</div><b style="font-size:24px;color:#fff">৫ম রোজা</b></div>
+    <div><div style="font-size:13px;opacity:.9">সেহরির শেষ</div><b style="font-size:22px;color:#fff">০৫:১৩</b></div>
+    <div><div style="font-size:13px;opacity:.9">ইফতার</div><b style="font-size:22px;color:#fff">০৫:৫২</b></div>
+    <div><div style="font-size:13px;opacity:.9">ইফতারে বাকি</div><b class="latin" style="font-size:22px;color:#fff;font-variant-numeric:tabular-nums">02:14:08</b></div>
+    <span class="sp row" style="gap:6px;background:rgb(255 255 255/.16);padding:6px 12px;border-radius:99px"><svg class="i"><use href="#i-pin"/></svg>ঢাকা <svg class="i" style="width:.9em"><use href="#i-down"/></svg></span></div>
+   <div class="row wr rel" style="gap:8px;margin-top:14px"><i class="mk" style="top:-6px;left:-20px;background:#fff;color:#c2410c">2</i><span class="btn s" style="background:#fff;color:var(--primary)">রোজার নিয়ত</span><span class="btn s" style="background:#fff;color:var(--primary)">ইফতারের দোয়া</span><span class="btn s" style="background:rgb(255 255 255/.16)"><svg class="i"><use href="#i-download"/></svg>ক্যালেন্ডার PDF</span></div>
+  </div>
+  <div class="srch" style="margin-top:16px"><svg class="i"><use href="#i-search"/></svg><span class="t">রোজা, তারাবীহ, ফিতরা বা হাদিস নম্বর দিয়ে খুঁজুন</span><kbd>Ctrl K</kbd></div>
+  <div class="chips rel"><i class="mk" style="left:-4px">3</i><a class="new">রোজা ভঙ্গের কারণ</a><a class="new">তারাবীহর হাদিস</a><a class="new">ইতিকাফের নিয়ম</a><a class="new">লাইলাতুল কদরের দোয়া</a><a class="new">যাকাত ও ফিতরা</a><a class="new">রমজানের জাল হাদিস</a></div>
+ </div>
+</div>
+<ol class="leg">
+ <li><b>1</b><span>Green card: fast number, sehri end, iftar, countdown, remembered district out of 64. After iftar the card shows the next sehri end.</span></li>
+ <li><b>2</b><span>Intention and dua links, calendar PDF for the district (C9).</span></li>
+ <li><b>3</b><span>Chips for the month’s fast-moving searches replace the normal set for the 30 days.</span></li>
+</ol>
+</article>
+
+<!-- M14 -->
+<article class="mock" id="m14">
+<header><span class="mid">M14</span><h3>30 days, 30 hadith and deeds tracker</h3><span class="ph3">P3</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">A reason to return every day. Each day unlocks a hadith, an ayah and a sunnah deed. A local tick builds a streak, with no login. Shown on day 5. <span class="tag-ex">Example content</span></p>
+<div class="stage site"><div class="sec">
+ <h2 class="st">৩০ দিনের <em>৩০ হাদিস ও আমল</em></h2>
+ <div class="row wr rel" style="gap:6px;justify-content:center;margin:16px 0"><i class="mk" style="left:8%">1</i>
+  <span class="pill" style="background:var(--primary);color:#fff">১ <svg class="i" style="width:.9em"><use href="#i-check"/></svg></span><span class="pill" style="background:var(--primary);color:#fff">২ <svg class="i" style="width:.9em"><use href="#i-check"/></svg></span><span class="pill" style="background:var(--primary);color:#fff">৩ <svg class="i" style="width:.9em"><use href="#i-check"/></svg></span><span class="pill" style="background:var(--primary);color:#fff">৪ <svg class="i" style="width:.9em"><use href="#i-check"/></svg></span>
+  <span class="pill" style="background:#fff;border:2px solid var(--primary);font-weight:700">৫</span><span class="pill" style="opacity:.5">৬</span><span class="pill" style="opacity:.5">৭</span><span class="pill" style="opacity:.5">৮</span><span class="pill" style="opacity:.5">…</span><span class="pill" style="opacity:.5">৩০</span></div>
+ <div class="sgrid g3">
+  <div class="scard rel"><i class="mk">2</i><div class="sub2">আজকের হাদিস</div><p style="margin-top:4px">যে ব্যক্তি ঈমান ও সওয়াবের আশায় রমজানে রোজা রাখে, তার পূর্বের গুনাহ ক্ষমা করা হয়।</p><div class="sub2" style="margin-top:6px">সহীহ বুখারী · ৩৮</div></div>
+  <div class="scard"><div class="sub2">আজকের আয়াত</div><p style="margin-top:4px">হে ঈমানদারগণ! তোমাদের উপর সিয়াম ফরজ করা হয়েছে।</p><div class="sub2" style="margin-top:6px">সূরা বাকারা · ২:১৮৩</div></div>
+  <div class="scard"><div class="sub2">আজকের সুন্নাহ আমল</div><p style="margin-top:4px">সেহরি খাও, কারণ সেহরিতে বরকত আছে।</p><div class="sub2" style="margin-top:6px">সহীহ বুখারী · ১৯২৩</div></div>
+ </div>
+ <div class="row wr rel" style="justify-content:center;gap:12px;margin-top:16px"><i class="mk" style="left:28%">3</i><span class="btn"><svg class="i"><use href="#i-check"/></svg>আজকের পড়া সম্পন্ন</span><span class="pill"><svg class="i"><use href="#i-flame"/></svg>৪ দিনের ধারা</span></div>
+</div></div>
+<ol class="leg">
+ <li><b>1</b><span>Swipeable 30-day row. Done days are green, today is outlined, future days are dimmed but still link to their hadith so Google can reach all 30.</span></li>
+ <li><b>2</b><span>Three cards from the series (C10). Each links to its source page.</span></li>
+ <li><b>3</b><span>The tick and the streak live in localStorage only. If cleared, they reset.</span></li>
+</ol>
+</article>
+
+<!-- M15 -->
+<article class="mock" id="m15">
+<header><span class="mid">M15</span><h3>Eid day and Shawwal</h3><span class="ph4">P4</span><span class="tm">Dev</span><span class="tm">Data</span></header>
+<p class="what">The 12-month data shows the lowest day of the year around Eid (21 Mar 2026: 125 clicks). The page changes to Eid searches that day, then to the six fasts of Shawwal. <span class="tag-ex">Example time</span></p>
+<div class="stage site">
+ <div class="shero nom" style="padding-top:22px">
+  <div class="scard rel" style="background:var(--primary);color:#fff;max-width:720px;margin:0 auto;padding:18px 22px"><i class="mk">1</i>
+   <div class="row wr" style="gap:10px 24px"><div><div style="font-size:13px;opacity:.9">ঈদ মোবারক</div><b style="font-size:22px;color:#fff">ঈদুল ফিতরের জামাত</b></div><div><div style="font-size:13px;opacity:.9">ঢাকা ঈদগাহ</div><b style="font-size:22px;color:#fff">সকাল ৮:০০</b></div><span class="sp row" style="gap:6px;background:rgb(255 255 255/.16);padding:6px 12px;border-radius:99px"><svg class="i"><use href="#i-pin"/></svg>শহর বদলান</span></div></div>
+ </div>
+ <div class="sec band">
+  <div class="sgrid g4 rel"><i class="mk" style="top:-22px">2</i>
+   <div class="scard"><b>ঈদের তাকবীর</b><div class="sub2">আরবি, উচ্চারণ ও অর্থ</div></div>
+   <div class="scard"><b>ঈদের নামাজের নিয়ম</b><div class="sub2">ধাপে ধাপে</div></div>
+   <div class="scard"><b>সদকাতুল ফিতর</b><div class="sub2">পরিমাণ ও সময়সীমা</div></div>
+   <div class="scard"><b>শাওয়ালের ৬ রোজা</b><div class="sub2">ফযীলত ও হাদিস</div></div>
+  </div>
+ </div>
+</div>
+<ol class="leg">
+ <li><b>1</b><span>Eid prayer time by city, entered by the team the day before (C13). Times are announced locally, so show them only when entered.</span></li>
+ <li><b>2</b><span>Four guides. After three days the card goes and the “শাওয়ালের ৬ রোজা” block stays until about 7 Shawwal.</span></li>
+</ol>
+</article>
+
+</div></section>
+
+<section id="decide"><div class="w">
+ <h2>Decisions needed</h2>
+ <div class="two">
+  <div class="box"><h3>1 · Which trust numbers can we show?</h3><p>The reviews quote “৫০ লক্ষ+ ব্যবহারকারী” and “★ ৪.৮”. Use only figures from the store pages or database, with the date read.</p></div>
+  <div class="box"><h3>2 · Who reviews grades, weak hadith and quiz?</h3><p>M5, M7, M8 and M6 all publish grades or verdicts. A named scholar must sign each list before it goes live.</p></div>
+  <div class="box"><h3>3 · Do we email or push a daily hadith?</h3><p>Needs a provider, consent wording and an unsubscribe route. If no, M5 ships without the subscribe row.</p></div>
+  <div class="box"><h3>4 · Do we have rights to the Arabic audio?</h3><p>The audio button needs files we may publish. Without them, M5 ships with share and copy only.</p></div>
+  <div class="box"><h3>5 · Out of scope</h3><p>Fatwa Q&amp;A and matrimony (Muslim Bangla). They need scholars and moderation, and they are not a hadith reference. Not in this plan.</p></div>
+  <div class="box"><h3>6 · Order of work</h3><p>Start P1 now. It has no design dependency, and the title and description changes should go first so their effect is readable.</p></div>
+ </div>
+</div></section>
+
+<section id="checks"><div class="w">
+ <h2>Checks on the reviews</h2>
+ <p class="sub">What I changed or left out when merging the pasted reviews, and why.</p>
+ <div class="two">
+  <div class="box warn"><h3>Changed</h3><ul>
+   <li>Calendar year: the paste says “২০২৬ রমজান ক্যালেন্ডার”. The next Ramadan is 2027 (expected 9 Feb).</li>
+   <li>Go-live: the paste says 10 Jan. Pre-Ramadan mode starts 20 Dec, because city-page impressions begin about 19 Jan.</li>
+   <li>Breadcrumbs: they belong on book, chapter and hadith pages (S10), not on the homepage.</li>
+   <li>“Impressions without clicks bounce”: they do not. They show unmet demand, which M1 and M7 answer.</li>
+  </ul></div>
+  <div class="box warn"><h3>Not verified by me</h3><ul>
+   <li>The details of Muslim Bangla, HadithBD and IslamicFinder come from the pasted reviews. I could not open HadithBD (it blocked automated access). Confirm on the live sites before copying anything.</li>
+   <li>“Latin terms move us up from position 4–8”: it helps relevance, but no ranking is promised. Review at 2, 4 and 8 weeks.</li>
+   <li>Competitor counts such as 33 books or 97,696 hadith are theirs, not ours.</li>
+  </ul></div>
+ </div>
+</div></section>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+ function show(id){tabs.forEach(function(t){var on=t.id==='t-'+id;t.setAttribute('aria-selected',on);document.getElementById('p-'+t.id.slice(2)).hidden=!on;});}
+ tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id.slice(2));});});
+ var h=(location.hash||'').slice(1);if(h==='dev'||h==='data'||h==='seo'){show(h);}
+})();
+
+(function(){
+ var pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Mockup');
+ pop.innerHTML='<div class="pop-box"><button type="button" class="pop-x" aria-label="Close mockup">Close ✕</button><div class="pop-body"></div></div>';
+ document.body.appendChild(pop);
+ var body=pop.querySelector('.pop-body'),x=pop.querySelector('.pop-x'),last=null;
+ function open(id,from){var src=document.getElementById(id);if(!src)return;var c=src.cloneNode(true);c.removeAttribute('id');body.innerHTML='';body.appendChild(c);last=from;pop.classList.add('on');document.body.classList.add('lock');pop.scrollTop=0;x.focus();}
+ function close(){pop.classList.remove('on');document.body.classList.remove('lock');body.innerHTML='';if(last&&last.focus)last.focus();}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.tk .m a,.mrow .tag a');if(!a)return;var h=a.getAttribute('href')||'';if(!/^#m\d+$/.test(h))return;e.preventDefault();open(h.slice(1),a);});
+ x.addEventListener('click',close);
+ pop.addEventListener('click',function(e){if(e.target===pop)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close();});
+})();
+</script>

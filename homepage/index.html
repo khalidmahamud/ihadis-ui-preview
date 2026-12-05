@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iHadis — Homepage &amp; Seasonal Variants Index</title>
+  <style>
+:root {
+  --p: #428038;
+  --p-dark: #2f6127;
+  --p-bg: rgba(66, 128, 56, 0.08);
+  --p-bd: rgba(66, 128, 56, 0.22);
+  --bg: #f6faf6;
+  --card: #ffffff;
+  --shade: #f4f7f4;
+  --bd: #e2ebe2;
+  --txt: #1e281f;
+  --sub: #546657;
+  --shadow: 0 2px 10px rgba(24, 52, 20, 0.05);
+}
+[data-theme="dark"] {
+  --p: #65c458;
+  --p-dark: #4ea843;
+  --p-bg: rgba(101, 196, 88, 0.12);
+  --p-bd: rgba(101, 196, 88, 0.28);
+  --bg: #111612;
+  --card: #19201a;
+  --shade: #212a22;
+  --bd: #2a352c;
+  --txt: #e9f2ea;
+  --sub: #9cb09f;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.55 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased;
+}
+.top-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--txt);
+  font-weight: 800;
+  font-size: 17px;
+}
+.brand img { height: 32px; width: 32px; border-radius: 8px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nav-links a, .theme-btn {
+  text-decoration: none;
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active, .theme-btn:hover {
+  color: var(--p);
+  background: var(--p-bg);
+  border-color: var(--p-bd);
+}
+.hero {
+  background: radial-gradient(65% 120% at 50% 0%, var(--p-bg), transparent 75%);
+  padding: 34px 0 24px;
+  border-bottom: 1px solid var(--bd);
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.02em; }
+.hero p { margin: 0 0 18px; color: var(--sub); max-width: 760px; font-size: 15.5px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--sub);
+  box-shadow: var(--shadow);
+}
+.stat b { color: var(--p); font-size: 15px; margin-right: 4px; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search {
+  flex: 1 1 260px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--txt);
+  border-radius: 11px;
+  padding: 10px 14px;
+  font: 14.5px inherit;
+  outline: none;
+}
+.search:focus { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-bg); }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.tab {
+  appearance: none;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab:hover { border-color: var(--p); color: var(--p); }
+.tab.active { background: var(--p); border-color: var(--p); color: #fff; }
+main { padding: 26px 0 56px; }
+.sec { margin-bottom: 32px; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.sec-head a { color: var(--p); font-size: 13px; font-weight: 600; text-decoration: none; }
+.sec-head a:hover { text-decoration: underline; }
+.sec-sub { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--p-bd); transform: translateY(-1px); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+.route {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--sub);
+  background: var(--shade);
+  border: 1px solid var(--bd);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.card p { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+.up-note {
+  font-size: 12.5px;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  border-radius: 9px;
+  padding: 7px 10px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.pill:hover { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary:hover { background: var(--p-dark); }
+.footer {
+  border-top: 1px solid var(--bd);
+  padding: 22px 0 36px;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: center;
+}
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--sub);
+  background: var(--card);
+  border: 1px dashed var(--bd);
+  border-radius: 14px;
+}
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../hadith/assets/logo-alhadith.png" alt="iHadis Logo">
+        <span>iHadis UI Static Preview</span>
+      </a>
+      <nav class="nav-links" aria-label="Suite Navigation">
+        <a href="../index.html" class="">All Pages</a>
+        <a href="../hadith/index.html" class="">Hadith Core (8)</a>
+        <a href="../homepage/index.html" class="active">Homepage</a>
+        <a href="../ramadan/index.html" class="">Ramadan 2027</a>
+        <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Homepage &amp; Seasonal UI Variants</h1>
+      <p>Final localized homepages across 5 languages (BN, EN, AR, UR, ID), plus Pre-Ramadan &amp; Ramadan seasonal variants and working plan.</p>
+      <div class="stats">
+        <div class="stat"><b>8</b> Static HTML Pages</div>
+        <div class="stat"><b>1</b> UI-Upgraded Templates</div>
+        <div class="stat"><b>7</b> Languages (BN · EN · AR · UR · ID · MS · TR)</div>
+        <div class="stat"><b>#428038</b> Live iHadis Design System</div>
+      </div>
+      <div class="controls">
+        <input type="search" id="q" class="search" placeholder="Search by page name, route (/bukhari, /ramadan, /eid), or UI feature..." oninput="applyFilter()">
+        
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    
+    <section class="sec" data-section-wrap="homepage" id="homepage">
+      <div class="sec-head">
+        <h2>Homepage &amp; Seasonal Variants</h2>
+        
+      </div>
+      <p class="sec-sub">Localized final homepages across 5 languages with interactive season switcher (All year, Pre-Ramadan, Ramadan, Last 10, Eid).</p>
+      <div class="grid">
+        <article class="card" data-sec="homepage" data-up="1" data-q="ihadis homepage (final — 5 languages) / · /en · /ar · /ur · /id full responsive homepage with shared navigation, light/dark/sepia themes, books grid, daily hadith, topics, and app showcase. bn &amp; en: added mood quick-finder strip, hanafi/shafi&#x27;i asr + bangla triple calendar toggle &amp; daily hadith png card (ihadis-audit.md) homepage &amp; seasonal variants">
+          <div class="card-top">
+            <h3>iHadis Homepage (Final — 5 Languages)</h3>
+            <span class="route">/ · /en · /ar · /ur · /id</span>
+          </div>
+          <p>Full responsive homepage with shared navigation, Light/Dark/Sepia themes, books grid, daily hadith, topics, and app showcase.</p>
+          <div class="up-note">✨ BN &amp; EN: Added Mood Quick-Finder Strip, Hanafi/Shafi&#x27;i Asr + Bangla Triple Calendar Toggle &amp; Daily Hadith PNG Card (ihadis-audit.md)</div>
+          <div class="pills"><a class="pill" href="homepage-final-bn.html">BN ↗</a><a class="pill" href="homepage-final-en.html">EN ↗</a><a class="pill" href="homepage-final-ar.html">AR ↗</a><a class="pill" href="homepage-final-ur.html">UR ↗</a><a class="pill" href="homepage-final-id.html">ID ↗</a></div>
+        </article>
+        <article class="card" data-sec="homepage" data-up="0" data-q="seasonal homepage — pre-ramadan mode / (pre-ramadan) dedicated pre-ramadan hero countdown and timetable discovery variant.  homepage &amp; seasonal variants">
+          <div class="card-top">
+            <h3>Seasonal Homepage — Pre-Ramadan Mode</h3>
+            <span class="route">/ (Pre-Ramadan)</span>
+          </div>
+          <p>Dedicated pre-Ramadan hero countdown and timetable discovery variant.</p>
+          
+          <div class="pills"><a class="pill primary" href="seasons/season-pre-ramadan.html">Preview ↗</a></div>
+        </article>
+        <article class="card" data-sec="homepage" data-up="0" data-q="seasonal homepage — active ramadan mode / (ramadan) active ramadan homepage mode highlighting daily sehri/iftar and fasting resources.  homepage &amp; seasonal variants">
+          <div class="card-top">
+            <h3>Seasonal Homepage — Active Ramadan Mode</h3>
+            <span class="route">/ (Ramadan)</span>
+          </div>
+          <p>Active Ramadan homepage mode highlighting daily Sehri/Iftar and fasting resources.</p>
+          
+          <div class="pills"><a class="pill primary" href="seasons/season-ramadan.html">Preview ↗</a></div>
+        </article>
+        <article class="card" data-sec="homepage" data-up="0" data-q="homepage working plan &amp; checklist design plan annotated homepage planning sheet tracking layout sections and status.  homepage &amp; seasonal variants">
+          <div class="card-top">
+            <h3>Homepage Working Plan &amp; Checklist</h3>
+            <span class="route">Design Plan</span>
+          </div>
+          <p>Annotated homepage planning sheet tracking layout sections and status.</p>
+          
+          <div class="pills"><a class="pill primary" href="homepage-working-plan.html">View Plan ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <div class="empty" id="emptyState" hidden>No matching static pages found. Try clearing your search filter.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      iHadis.com Static UI Preview Index · Built from latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code> + curated high-merit UI improvements from <code>improvements/</code>.
+    </div>
+  </footer>
+
+  <script>
+    var activeTab = 'all';
+    function ihTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      var q = (document.getElementById('q').value || '').trim().toLowerCase();
+      var totalVisible = 0;
+      document.querySelectorAll('[data-section-wrap]').forEach(function(sec){
+        var visibleInSec = 0;
+        sec.querySelectorAll('.card').forEach(function(card){
+          var matchTab = (activeTab === 'all') || (activeTab === 'upgraded' && card.dataset.up === '1') || (card.dataset.sec === activeTab);
+          var matchQ = !q || card.dataset.q.indexOf(q) !== -1;
+          var show = matchTab && matchQ;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleInSec++;
+        });
+        sec.style.display = visibleInSec > 0 ? '' : 'none';
+        totalVisible += visibleInSec;
+      });
+      document.getElementById('emptyState').hidden = totalVisible > 0;
+    }
+    function toggleTheme() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('ih_idx_theme', cur);
+      document.getElementById('themeBtn').textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    (function(){
+      var saved = localStorage.getItem('ih_idx_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☀️ Light';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iHadis — Ramadan 2027 Static Pages Index</title>
+  <style>
+:root {
+  --p: #428038;
+  --p-dark: #2f6127;
+  --p-bg: rgba(66, 128, 56, 0.08);
+  --p-bd: rgba(66, 128, 56, 0.22);
+  --bg: #f6faf6;
+  --card: #ffffff;
+  --shade: #f4f7f4;
+  --bd: #e2ebe2;
+  --txt: #1e281f;
+  --sub: #546657;
+  --shadow: 0 2px 10px rgba(24, 52, 20, 0.05);
+}
+[data-theme="dark"] {
+  --p: #65c458;
+  --p-dark: #4ea843;
+  --p-bg: rgba(101, 196, 88, 0.12);
+  --p-bd: rgba(101, 196, 88, 0.28);
+  --bg: #111612;
+  --card: #19201a;
+  --shade: #212a22;
+  --bd: #2a352c;
+  --txt: #e9f2ea;
+  --sub: #9cb09f;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.55 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased;
+}
+.top-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--txt);
+  font-weight: 800;
+  font-size: 17px;
+}
+.brand img { height: 32px; width: 32px; border-radius: 8px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nav-links a, .theme-btn {
+  text-decoration: none;
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active, .theme-btn:hover {
+  color: var(--p);
+  background: var(--p-bg);
+  border-color: var(--p-bd);
+}
+.hero {
+  background: radial-gradient(65% 120% at 50% 0%, var(--p-bg), transparent 75%);
+  padding: 34px 0 24px;
+  border-bottom: 1px solid var(--bd);
+}
+.hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.02em; }
+.hero p { margin: 0 0 18px; color: var(--sub); max-width: 760px; font-size: 15.5px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--sub);
+  box-shadow: var(--shadow);
+}
+.stat b { color: var(--p); font-size: 15px; margin-right: 4px; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.search {
+  flex: 1 1 260px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--txt);
+  border-radius: 11px;
+  padding: 10px 14px;
+  font: 14.5px inherit;
+  outline: none;
+}
+.search:focus { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-bg); }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.tab {
+  appearance: none;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--sub);
+  font: 600 13px/1.2 inherit;
+  padding: 8px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab:hover { border-color: var(--p); color: var(--p); }
+.tab.active { background: var(--p); border-color: var(--p); color: #fff; }
+main { padding: 26px 0 56px; }
+.sec { margin-bottom: 32px; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.sec-head a { color: var(--p); font-size: 13px; font-weight: 600; text-decoration: none; }
+.sec-head a:hover { text-decoration: underline; }
+.sec-sub { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover { border-color: var(--p-bd); transform: translateY(-1px); }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+.route {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--sub);
+  background: var(--shade);
+  border: 1px solid var(--bd);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.card p { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+.up-note {
+  font-size: 12.5px;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  border-radius: 9px;
+  padding: 7px 10px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--p);
+  background: var(--p-bg);
+  border: 1px solid var(--p-bd);
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+.pill:hover { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary { background: var(--p); border-color: var(--p); color: #fff; }
+.pill.primary:hover { background: var(--p-dark); }
+.footer {
+  border-top: 1px solid var(--bd);
+  padding: 22px 0 36px;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: center;
+}
+.empty {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--sub);
+  background: var(--card);
+  border: 1px dashed var(--bd);
+  border-radius: 14px;
+}
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../hadith/assets/logo-alhadith.png" alt="iHadis Logo">
+        <span>iHadis UI Static Preview</span>
+      </a>
+      <nav class="nav-links" aria-label="Suite Navigation">
+        <a href="../index.html" class="">All Pages</a>
+        <a href="../hadith/index.html" class="">Hadith Core (8)</a>
+        <a href="../homepage/index.html" class="">Homepage</a>
+        <a href="../ramadan/index.html" class="active">Ramadan 2027</a>
+        <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Ramadan 2027 Static UI Pages</h1>
+      <p>Complete Ramadan 2027 suite: Countdown Hub (7 languages), Today Tracker, Shab-e-Barat, 11 Evergreen Guides (BN &amp; EN), and 22 Country &amp; City Timetable Templates.</p>
+      <div class="stats">
+        <div class="stat"><b>62</b> Static HTML Pages</div>
+        <div class="stat"><b>4</b> UI-Upgraded Templates</div>
+        <div class="stat"><b>7</b> Languages (BN · EN · AR · UR · ID · MS · TR)</div>
+        <div class="stat"><b>#428038</b> Live iHadis Design System</div>
+      </div>
+      <div class="controls">
+        <input type="search" id="q" class="search" placeholder="Search by page name, route (/bukhari, /ramadan, /eid), or UI feature..." oninput="applyFilter()">
+        <div class="tabs"><button type="button" class="tab active" onclick="ihTab('all',this)">All Suites</button><button type="button" class="tab" onclick="ihTab('ramadan-core',this)">Ramadan core</button><button type="button" class="tab" onclick="ihTab('ramadan-guides',this)">Ramadan guides</button><button type="button" class="tab" onclick="ihTab('ramadan-locations',this)">Ramadan locations</button><button type="button" class="tab" onclick="ihTab('upgraded',this)">✨ UI Upgraded</button></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    
+    <section class="sec" data-section-wrap="ramadan-core" id="ramadan-core">
+      <div class="sec-head">
+        <h2>Ramadan 2027 Core Hub &amp; Key Pages</h2>
+        
+      </div>
+      <p class="sec-sub">Multilingual Ramadan countdown hub, daily Ramadan day tracker, Shab-e-Barat guide, and full 2027 page overview.</p>
+      <div class="grid">
+        <article class="card" data-sec="ramadan-core" data-up="1" data-q="ramadan 2027 countdown hub /ramadan live countdown hub with key dates, country selector, city timetables, and interactive season preview switcher. bn &amp; en: added moon-sighting (±1 day) adjuster &amp; 1-click .ics calendar download (ramadan-audit.md) ramadan 2027 core hub &amp; key pages">
+          <div class="card-top">
+            <h3>Ramadan 2027 Countdown Hub</h3>
+            <span class="route">/ramadan</span>
+          </div>
+          <p>Live countdown hub with key dates, country selector, city timetables, and interactive season Preview switcher.</p>
+          <div class="up-note">✨ BN &amp; EN: Added Moon-Sighting (±1 Day) Adjuster &amp; 1-Click .ics Calendar Download (ramadan-audit.md)</div>
+          <div class="pills"><a class="pill" href="countdown/ramadan-countdown-bn.html">BN ↗</a><a class="pill" href="countdown/ramadan-countdown-en.html">EN ↗</a><a class="pill" href="countdown/ramadan-countdown-ar.html">AR ↗</a><a class="pill" href="countdown/ramadan-countdown-ur.html">UR ↗</a><a class="pill" href="countdown/ramadan-countdown-id.html">ID ↗</a><a class="pill" href="countdown/ramadan-countdown-ms.html">MS ↗</a><a class="pill" href="countdown/ramadan-countdown-tr.html">TR ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-core" data-up="0" data-q="which day of ramadan is it today? /ramadan/today 30-day progress tracker, daily amal, tonight&#x27;s focus, and global country comparison with interactive day-state preview.  ramadan 2027 core hub &amp; key pages">
+          <div class="card-top">
+            <h3>Which Day of Ramadan Is It Today?</h3>
+            <span class="route">/ramadan/today</span>
+          </div>
+          <p>30-day progress tracker, daily amal, tonight&#x27;s focus, and global country comparison with interactive day-state preview.</p>
+          
+          <div class="pills"><a class="pill" href="today/ramadan-today-bn.html">BN ↗</a><a class="pill" href="today/ramadan-today-en.html">EN ↗</a><a class="pill" href="today/ramadan-today-ar.html">AR ↗</a><a class="pill" href="today/ramadan-today-ur.html">UR ↗</a><a class="pill" href="today/ramadan-today-id.html">ID ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-core" data-up="0" data-q="shab-e-barat 2027 (mid-sha&#x27;ban) /ramadan/shab-e-barat date by country, graded hadiths, what is established vs. unestablished, fasting guidance, and faq.  ramadan 2027 core hub &amp; key pages">
+          <div class="card-top">
+            <h3>Shab-e-Barat 2027 (Mid-Sha&#x27;ban)</h3>
+            <span class="route">/ramadan/shab-e-barat</span>
+          </div>
+          <p>Date by country, graded hadiths, what is established vs. unestablished, fasting guidance, and FAQ.</p>
+          
+          <div class="pills"><a class="pill" href="shab-e-barat/shab-e-barat-bn.html">BN ↗</a><a class="pill" href="shab-e-barat/shab-e-barat-en.html">EN ↗</a><a class="pill" href="shab-e-barat/shab-e-barat-ar.html">AR ↗</a><a class="pill" href="shab-e-barat/shab-e-barat-ur.html">UR ↗</a><a class="pill" href="shab-e-barat/shab-e-barat-id.html">ID ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-core" data-up="0" data-q="ramadan 2027 all-pages visual overview overview sheet side-by-side overview sheet of all ramadan 2027 page layouts and seasonal states.  ramadan 2027 core hub &amp; key pages">
+          <div class="card-top">
+            <h3>Ramadan 2027 All-Pages Visual Overview</h3>
+            <span class="route">Overview Sheet</span>
+          </div>
+          <p>Side-by-side overview sheet of all Ramadan 2027 page layouts and seasonal states.</p>
+          
+          <div class="pills"><a class="pill primary" href="ramadan-pages-2027.html">Overview ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="sec" data-section-wrap="ramadan-guides" id="ramadan-guides">
+      <div class="sec-head">
+        <h2>Ramadan 2027 Evergreen Guide Pages (11 Guides · BN &amp; EN)</h2>
+        
+      </div>
+      <p class="sec-sub">Complete 22 static pages covering fasting duas, Laylatul Qadr, Eid, Fitra, Taraweeh, rulings, and authentic Ramadan hadiths.</p>
+      <div class="grid">
+        <article class="card" data-sec="ramadan-guides" data-up="1" data-q="laylatul qadr (night of power) /ramadan/laylatul-qadr odd nights schedule, signs, last ten nights plan, authentic duas, and faq. added odd-nights (21–29) localstorage ibadah checklist, 33× dua tasbih counter &amp; myth fact-check (laylatul-qadr.md) ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Laylatul Qadr (Night of Power)</h3>
+            <span class="route">/ramadan/laylatul-qadr</span>
+          </div>
+          <p>Odd nights schedule, signs, last ten nights plan, authentic duas, and FAQ.</p>
+          <div class="up-note">✨ Added Odd-Nights (21–29) localStorage Ibadah Checklist, 33× Dua Tasbih Counter &amp; Myth Fact-Check (laylatul-qadr.md)</div>
+          <div class="pills"><a class="pill primary" href="guides/laylatul-qadr-bn.html">BN ↗</a><a class="pill" href="guides/laylatul-qadr-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="1" data-q="eid ul-fitr guide /eid expected dates by country, sunnah of eid morning, prayer method, zakat al-fitr, and greetings. added hanafi/shafi&#x27;i madhhab prayer switcher, 1-click eid card png maker &amp; 2026–2030 dates table (eid-pages.md) ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Eid ul-Fitr Guide</h3>
+            <span class="route">/eid</span>
+          </div>
+          <p>Expected dates by country, Sunnah of Eid morning, prayer method, Zakat al-Fitr, and greetings.</p>
+          <div class="up-note">✨ Added Hanafi/Shafi&#x27;i Madhhab Prayer Switcher, 1-Click Eid Card PNG Maker &amp; 2026–2030 Dates Table (eid-pages.md)</div>
+          <div class="pills"><a class="pill primary" href="guides/eid-bn.html">BN ↗</a><a class="pill" href="guides/eid-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="niyat &amp; duas for fasting (sehri &amp; iftar) /dua/roza authentic sehri &amp; iftar duas with arabic, pronunciation, translation, and copy controls.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Niyat &amp; Duas for Fasting (Sehri &amp; Iftar)</h3>
+            <span class="route">/dua/roza</span>
+          </div>
+          <p>Authentic Sehri &amp; Iftar duas with Arabic, pronunciation, translation, and copy controls.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/niyat-dua-bn.html">BN ↗</a><a class="pill" href="guides/niyat-dua-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="zakat al-fitr (fitra) &amp; calculator /zakat-al-fitr who pays, when to pay, amounts, and interactive fitra calculator.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Zakat al-Fitr (Fitra) &amp; Calculator</h3>
+            <span class="route">/zakat-al-fitr</span>
+          </div>
+          <p>Who pays, when to pay, amounts, and interactive Fitra calculator.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/zakat-al-fitr-bn.html">BN ↗</a><a class="pill" href="guides/zakat-al-fitr-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="taraweeh prayer guide /ramadan/taraweeh virtue, 8 vs. 20 rakat scholarly context, how to pray, and common mistakes.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Taraweeh Prayer Guide</h3>
+            <span class="route">/ramadan/taraweeh</span>
+          </div>
+          <p>Virtue, 8 vs. 20 rakat scholarly context, how to pray, and common mistakes.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/taraweeh-bn.html">BN ↗</a><a class="pill" href="guides/taraweeh-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="fasting rulings (what breaks the fast) /ramadan/fasting-rulings clear breakdown of what invalidates a fast, what does not, and medical/travel exemptions.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Fasting Rulings (What Breaks the Fast)</h3>
+            <span class="route">/ramadan/fasting-rulings</span>
+          </div>
+          <p>Clear breakdown of what invalidates a fast, what does not, and medical/travel exemptions.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/fasting-rulings-bn.html">BN ↗</a><a class="pill" href="guides/fasting-rulings-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="fidya &amp; kaffarah /ramadan/fidya-kaffarah distinction between missed fasts requiring qaza, fidya, or kaffarah with practical guidance.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Fidya &amp; Kaffarah</h3>
+            <span class="route">/ramadan/fidya-kaffarah</span>
+          </div>
+          <p>Distinction between missed fasts requiring Qaza, Fidya, or Kaffarah with practical guidance.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/fidya-kaffarah-bn.html">BN ↗</a><a class="pill" href="guides/fidya-kaffarah-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="i&#x27;tikaf guide /ramadan/itikaf rules, duration, what breaks i&#x27;tikaf, and practical preparation checklist.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>I&#x27;tikaf Guide</h3>
+            <span class="route">/ramadan/itikaf</span>
+          </div>
+          <p>Rules, duration, what breaks I&#x27;tikaf, and practical preparation checklist.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/itikaf-bn.html">BN ↗</a><a class="pill" href="guides/itikaf-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="moon sighting (hilal) /ramadan/moon-sighting why ramadan and eid start on different days across regions and how sighting works.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Moon Sighting (Hilal)</h3>
+            <span class="route">/ramadan/moon-sighting</span>
+          </div>
+          <p>Why Ramadan and Eid start on different days across regions and how sighting works.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/moon-sighting-bn.html">BN ↗</a><a class="pill" href="guides/moon-sighting-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="six fasts of shawwal /ramadan/shawwal-fasts authentic hadith, scholarly views on qaza order, and flexible fasting schedule.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Six Fasts of Shawwal</h3>
+            <span class="route">/ramadan/shawwal-fasts</span>
+          </div>
+          <p>Authentic hadith, scholarly views on Qaza order, and flexible fasting schedule.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/shawwal-fasts-bn.html">BN ↗</a><a class="pill" href="guides/shawwal-fasts-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-guides" data-up="0" data-q="ramadan hadith collection /ramadan/hadith curated authentic hadiths on fasting and ramadan with arabic text, translation, and grades.  ramadan 2027 evergreen guide pages (11 guides · bn &amp; en)">
+          <div class="card-top">
+            <h3>Ramadan Hadith Collection</h3>
+            <span class="route">/ramadan/hadith</span>
+          </div>
+          <p>Curated authentic hadiths on fasting and Ramadan with Arabic text, translation, and grades.</p>
+          
+          <div class="pills"><a class="pill primary" href="guides/ramadan-hadith-bn.html">BN ↗</a><a class="pill" href="guides/ramadan-hadith-en.html">EN ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="sec" data-section-wrap="ramadan-locations" id="ramadan-locations">
+      <div class="sec-head">
+        <h2>Ramadan Country &amp; City Timetable Templates (Key Markets)</h2>
+        
+      </div>
+      <p class="sec-sub">Representative country hubs (12) and city 30-day Sehri/Iftar timetable templates (10) across 6+ target markets.</p>
+      <div class="grid">
+        <article class="card" data-sec="ramadan-locations" data-up="1" data-q="dhaka — 30-day sehri &amp; iftar timetable /ramadan/bangladesh/ramadan-calendar-dhaka flagship city timetable with 30-day sehri, dhuhr, asr, iftar, and isha table plus nearby cities. added ashra filter tabs (1–10 / 11–20 / 21–30), live imsak (−10m) column toggle &amp; .ics export (ramadan-audit.md) ramadan country &amp; city timetable templates (key markets)">
+          <div class="card-top">
+            <h3>Dhaka — 30-Day Sehri &amp; Iftar Timetable</h3>
+            <span class="route">/ramadan/bangladesh/ramadan-calendar-dhaka</span>
+          </div>
+          <p>Flagship city timetable with 30-day Sehri, Dhuhr, Asr, Iftar, and Isha table plus nearby cities.</p>
+          <div class="up-note">✨ Added Ashra Filter Tabs (1–10 / 11–20 / 21–30), Live Imsak (−10m) Column Toggle &amp; .ics Export (ramadan-audit.md)</div>
+          <div class="pills"><a class="pill primary" href="locations/city-bangladesh-dhaka-bn.html">BN ↗</a><a class="pill" href="locations/city-bangladesh-dhaka-en.html">EN ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-locations" data-up="0" data-q="global major cities (timetable templates) /ramadan/{country}/ramadan-calendar-{city} localized city timetable pages across bangladesh, saudi arabia, uae, uk, usa, egypt, turkey, and pakistan.  ramadan country &amp; city timetable templates (key markets)">
+          <div class="card-top">
+            <h3>Global Major Cities (Timetable Templates)</h3>
+            <span class="route">/ramadan/{country}/ramadan-calendar-{city}</span>
+          </div>
+          <p>Localized city timetable pages across Bangladesh, Saudi Arabia, UAE, UK, USA, Egypt, Turkey, and Pakistan.</p>
+          
+          <div class="pills"><a class="pill" href="locations/city-bangladesh-chattogram-bn.html">Chattogram (BN) ↗</a><a class="pill" href="locations/city-saudi-arabia-riyadh-en.html">Riyadh (EN) ↗</a><a class="pill" href="locations/city-united-arab-emirates-dubai-en.html">Dubai (EN) ↗</a><a class="pill" href="locations/city-united-kingdom-london-en.html">London (EN) ↗</a><a class="pill" href="locations/city-united-states-new-york-en.html">New York (EN) ↗</a><a class="pill" href="locations/city-egypt-cairo-en.html">Cairo (EN) ↗</a><a class="pill" href="locations/city-turkey-istanbul-en.html">Istanbul (EN) ↗</a><a class="pill" href="locations/city-pakistan-islamabad-en.html">Islamabad (EN) ↗</a></div>
+        </article>
+        <article class="card" data-sec="ramadan-locations" data-up="0" data-q="country ramadan hubs (12 markets) /ramadan/{country} country-level ramadan 2027 pages featuring city directories, key dates, and localized authority context.  ramadan country &amp; city timetable templates (key markets)">
+          <div class="card-top">
+            <h3>Country Ramadan Hubs (12 Markets)</h3>
+            <span class="route">/ramadan/{country}</span>
+          </div>
+          <p>Country-level Ramadan 2027 pages featuring city directories, key dates, and localized authority context.</p>
+          
+          <div class="pills"><a class="pill" href="locations/country-bangladesh-bn.html">Bangladesh (BN) ↗</a><a class="pill" href="locations/country-bangladesh-en.html">Bangladesh (EN) ↗</a><a class="pill" href="locations/country-saudi-arabia-ar.html">Saudi Arabia (AR) ↗</a><a class="pill" href="locations/country-saudi-arabia-en.html">Saudi Arabia (EN) ↗</a><a class="pill" href="locations/country-india-bn.html">India (BN) ↗</a><a class="pill" href="locations/country-pakistan-en.html">Pakistan (EN) ↗</a><a class="pill" href="locations/country-indonesia-id.html">Indonesia (ID) ↗</a><a class="pill" href="locations/country-malaysia-ms.html">Malaysia (MS) ↗</a><a class="pill" href="locations/country-egypt-ar.html">Egypt (AR) ↗</a><a class="pill" href="locations/country-turkey-tr.html">Turkey (TR) ↗</a><a class="pill" href="locations/country-united-kingdom-en.html">UK (EN) ↗</a><a class="pill" href="locations/country-united-states-en.html">USA (EN) ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <div class="empty" id="emptyState" hidden>No matching static pages found. Try clearing your search filter.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      iHadis.com Static UI Preview Index · Built from latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code> + curated high-merit UI improvements from <code>improvements/</code>.
+    </div>
+  </footer>
+
+  <script>
+    var activeTab = 'all';
+    function ihTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      applyFilter();
+    }
+    function applyFilter() {
+      var q = (document.getElementById('q').value || '').trim().toLowerCase();
+      var totalVisible = 0;
+      document.querySelectorAll('[data-section-wrap]').forEach(function(sec){
+        var visibleInSec = 0;
+        sec.querySelectorAll('.card').forEach(function(card){
+          var matchTab = (activeTab === 'all') || (activeTab === 'upgraded' && card.dataset.up === '1') || (card.dataset.sec === activeTab);
+          var matchQ = !q || card.dataset.q.indexOf(q) !== -1;
+          var show = matchTab && matchQ;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleInSec++;
+        });
+        sec.style.display = visibleInSec > 0 ? '' : 'none';
+        totalVisible += visibleInSec;
+      });
+      document.getElementById('emptyState').hidden = totalVisible > 0;
+    }
+    function toggleTheme() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('ih_idx_theme', cur);
+      document.getElementById('themeBtn').textContent = cur === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    (function(){
+      var saved = localStorage.getItem('ih_idx_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☀️ Light';
+      }
+    })();
+  </script>
+</body>
+</html>
