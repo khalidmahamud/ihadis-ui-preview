@@ -544,6 +544,17 @@ a { color: inherit; }
   .sec-header { padding: 15px 16px 12px; }
 }
 </style>
+<style id="idx-compact">
+.intro .quick-starts { margin-top: 14px; }
+main { min-width: 0; }
+.mobile-nav { overflow-x: auto; max-width: 100%; }
+@media (min-width: 901px) {
+  .page-row { align-items: center; padding: 12px 22px; }
+  .row-top { margin-bottom: 0; }
+  .row-actions { padding-top: 0; }
+  .sec-header { padding-top: 14px; padding-bottom: 14px; }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -551,12 +562,11 @@ a { color: inherit; }
       <a class="brand" href="../index.html">
         <img src="../hadith/assets/logo-alhadith.png" alt="iHadis">
         <span>iHadis UI Preview</span>
-        <span class="brand-sub">8 static pages</span>
       </a>
 
       <div class="search-wrap">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="q" class="search-input" placeholder="Filter by page, route (/bukhari, /eid), city, or feature..." oninput="applyFilter()" aria-label="Search static pages">
+        <input type="search" id="q" class="search-input" placeholder="Search pages or routes" oninput="applyFilter()" aria-label="Search static pages">
         <span class="search-kbd">/</span>
       </div>
 
@@ -569,24 +579,17 @@ a { color: inherit; }
   <div class="shell">
     <aside class="sidebar" aria-label="Page Suites">
       <div class="sb-group">
-        <div class="sb-label">Views</div>
         <button type="button" class="sb-btn active" data-tab="all" onclick="ihTab('all',this)">
           <span>All Pages</span><span class="sb-cnt">8</span>
         </button>
-        <button type="button" class="sb-btn" data-tab="upgraded" onclick="ihTab('upgraded',this)"><span>✨ UI Upgraded</span><span class="sb-cnt">5</span></button>
-      </div>
-
-      <div class="sb-group">
-        <div class="sb-label">Page Suites</div>
-        <button type="button" class="sb-btn" data-tab="hadith" onclick="ihTab('hadith',this)"><span>Hadith Core</span><span class="sb-cnt">8</span></button>
       </div>
 
       <div class="sb-group">
         <div class="sb-label">Section Indexes</div>
         <a class="sb-btn " href="../index.html"><span>Master Index</span></a>
         <a class="sb-btn active" href="../hadith/index.html"><span>Hadith Core (8)</span></a>
-        <a class="sb-btn " href="../homepage/index.html"><span>Homepage (9)</span></a>
-        <a class="sb-btn " href="../ramadan/index.html"><span>Ramadan 2027 (65)</span></a>
+        <a class="sb-btn " href="../homepage/index.html"><span>Homepage (8)</span></a>
+        <a class="sb-btn " href="../ramadan/index.html"><span>Ramadan 2027 (70)</span></a>
       </div>
 
       <div class="sb-pref">
@@ -594,22 +597,16 @@ a { color: inherit; }
           <input type="checkbox" id="newTabToggle" checked onchange="syncTargetPref()">
           Open pages in new tab
         </label>
-        <small>Keeps this index open while comparing mockups side by side.</small>
       </div>
     </aside>
 
     <main>
       <div class="intro">
         <h1>Hadith Core Pages (8 Templates)</h1>
-        <p>Latest 8 Hadith UI mockups from hadith-pages-audit/mockups with Sihah Sittah comparison table, chapter jump/copy tools, reference crosswalk, PNG card studio, and topic/book filters.</p>
         
         <div class="quick-starts">
-          <a class="qs-btn" href="../index.html">← Back to All 82 Pages</a>
+          <a class="qs-btn" href="../index.html">← All pages</a>
         </div>
-      </div>
-
-      <div class="mobile-nav" role="tablist" aria-label="Filter suites">
-        <button type="button" class="m-tab active" data-tab="all" onclick="ihTab('all',this)">All (8)</button><button type="button" class="m-tab" data-tab="upgraded" onclick="ihTab('upgraded',this)">✨ Upgraded (5)</button>
       </div>
 
       
@@ -617,10 +614,7 @@ a { color: inherit; }
         <div class="sec-header">
           <div class="sec-title-wrap">
             <h2>Hadith Core Pages</h2>
-            <span class="sec-badge">8 pages · Latest · hadith-pages-audit/mockups</span>
           </div>
-          
-          <p class="sec-sub">The 8 updated core Hadith templates following the live iHadis design rules, enhanced with curated UI improvements.</p>
         </div>
         <div class="row-list">
           <div class="page-row" data-sec="hadith" data-up="1" data-q="hadith books directory /hadith-books 25 bangla books in 4 canonical tiers (sihah sittah, other primary, other collections, weak/fabricated notice) with start here guide and faq. added 6-book sihah sittah comparison table hadith core pages open bn">
@@ -629,8 +623,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="hadith-books.html">Hadith Books Directory</a>
                 <span class="route-code">/hadith-books</span>
               </div>
-              <p class="row-desc">25 Bangla books in 4 canonical tiers (Sihah Sittah, Other Primary, Other Collections, Weak/Fabricated notice) with Start Here guide and FAQ.</p>
-              <div class="up-pill"><b>✨ UI Upgraded (booklist.md):</b> <span>Added 6-Book Sihah Sittah comparison table</span></div>
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="hadith-books.html">Open BN →</a></div>
           </div>
@@ -640,19 +632,16 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="book-chapter-list.html">Book Chapter List (Sahih Bukhari)</a>
                 <span class="route-code">/bukhari</span>
               </div>
-              <p class="row-desc">All 97 chapters with live Bangla/Arabic search filter, book info metadata, full description, and FAQ accordion.</p>
               
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="book-chapter-list.html">Open BN →</a></div>
           </div>
-          <div class="page-row" data-sec="hadith" data-up="1" data-q="chapter detail (book of revelation) /bukhari/1 chapter reading stream with bab heading, hadith cards, grading badges, and chapter navigation. added quick hadith #1–#7 jump strip &amp; modular arabic/bangla/link copy toolbar hadith core pages open bn">
+          <div class="page-row" data-sec="hadith" data-up="0" data-q="chapter detail (book of revelation) /bukhari/1 chapter reading stream with bab heading, hadith cards, grading badges, and chapter navigation. hadith core pages open bn">
             <div class="row-main">
               <div class="row-top">
                 <a class="row-title preview-link" href="chapter-detail.html">Chapter Detail (Book of Revelation)</a>
                 <span class="route-code">/bukhari/1</span>
               </div>
-              <p class="row-desc">Chapter reading stream with bab heading, hadith cards, grading badges, and chapter navigation.</p>
-              <div class="up-pill"><b>✨ UI Upgraded (chapter-details.md):</b> <span>Added quick Hadith #1–#7 jump strip &amp; modular Arabic/Bangla/link copy toolbar</span></div>
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="chapter-detail.html">Open BN →</a></div>
           </div>
@@ -662,8 +651,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="hadith-detail.html">Single Hadith Detail (Bukhari #1)</a>
                 <span class="route-code">/bukhari/hadith/1</span>
               </div>
-              <p class="row-desc">Full single hadith view with summary, lessons, word-by-word analysis, sanad, related verses/hadiths, and FAQ.</p>
-              <div class="up-pill"><b>✨ UI Upgraded (single-hadith.md):</b> <span>Added tri-scheme reference crosswalk, 1080×1920 &amp; 1:1 PNG card studio (3 themes), and blog embed copy</span></div>
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="hadith-detail.html">Open BN →</a></div>
           </div>
@@ -673,8 +660,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="subjects.html">Subjectwise Hadith Hub</a>
                 <span class="route-code">/subjectwise-hadith</span>
               </div>
-              <p class="row-desc">42 curated Islamic topics with live keyword search and sub-topic previews.</p>
-              <div class="up-pill"><b>✨ UI Upgraded (subjectwise-hadith.md):</b> <span>Added 6-pillar cluster tabs &amp; life-situation quick-finder filter pills</span></div>
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="subjects.html">Open BN →</a></div>
           </div>
@@ -684,7 +669,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="topics.html">Subject Topic Hub (Salah)</a>
                 <span class="route-code">/subjectwise-hadith/salah</span>
               </div>
-              <p class="row-desc">Sub-topics under Salah, popular chapters, featured hadiths, and related blog articles.</p>
               
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="topics.html">Open BN →</a></div>
@@ -695,8 +679,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="topic-leaf.html">Topic Leaf Page (Forbidden Prayer Times)</a>
                 <span class="route-code">/subjectwise-hadith/salah/16</span>
               </div>
-              <p class="row-desc">31 authentic hadiths on forbidden times of Salah with intro, FAQ, and sibling topics.</p>
-              <div class="up-pill"><b>✨ UI Upgraded (subjectwise-hadith.md):</b> <span>Added interactive book &amp; grade filter bar with live result counter</span></div>
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="topic-leaf.html">Open BN →</a></div>
           </div>
@@ -706,7 +688,6 @@ a { color: inherit; }
                 <a class="row-title preview-link" href="pdf-download.html">Hadith Books PDF Download</a>
                 <span class="route-code">/pdf-download</span>
               </div>
-              <p class="row-desc">Volume-by-volume PDF download directory for major Bangla hadith books plus offline app prompt.</p>
               
             </div>
             <div class="row-actions"><a class="lang-pill primary preview-link" href="pdf-download.html">Open BN →</a></div>
@@ -718,11 +699,6 @@ a { color: inherit; }
         <div>No matching pages found for your search or filter.</div>
         <button type="button" onclick="resetFilters()">Clear filters</button>
       </div>
-
-      <footer class="site-footer">
-        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code></span>
-        <span>Press <code>/</code> to search · <code>Esc</code> to clear</span>
-      </footer>
     </main>
   </div>
 
