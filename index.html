@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iHadis — Updated Hadith UI Static Pages</title>
+  <title>iHadis — Updated UI Static Pages</title>
   <style>
 :root {
   --p: #3a7531;
@@ -551,12 +551,12 @@ a { color: inherit; }
       <a class="brand" href="index.html">
         <img src="hadith/assets/logo-alhadith.png" alt="iHadis">
         <span>iHadis UI Preview</span>
-        <span class="brand-sub">8 Hadith pages</span>
+        <span class="brand-sub">82 static pages</span>
       </a>
 
       <div class="search-wrap">
         <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="q" class="search-input" placeholder="Filter by page name, route (/bukhari, /subjects), or feature..." oninput="applyFilter()" aria-label="Search static pages">
+        <input type="search" id="q" class="search-input" placeholder="Filter by page, route (/bukhari, /eid), city, or feature..." oninput="applyFilter()" aria-label="Search static pages">
         <span class="search-kbd">/</span>
       </div>
 
@@ -567,18 +567,26 @@ a { color: inherit; }
   </header>
 
   <div class="shell">
-    <aside class="sidebar" aria-label="Hadith Pages">
+    <aside class="sidebar" aria-label="Page Suites">
       <div class="sb-group">
         <div class="sb-label">Views</div>
         <button type="button" class="sb-btn active" data-tab="all" onclick="ihTab('all',this)">
-          <span>All Hadith Pages</span><span class="sb-cnt">8</span>
+          <span>All Pages</span><span class="sb-cnt">82</span>
         </button>
-        <button type="button" class="sb-btn" data-tab="upgraded" onclick="ihTab('upgraded',this)"><span>✨ UI Upgraded</span><span class="sb-cnt">5</span></button>
+        <button type="button" class="sb-btn" data-tab="upgraded" onclick="ihTab('upgraded',this)"><span>✨ UI Upgraded</span><span class="sb-cnt">10</span></button>
       </div>
 
       <div class="sb-group">
-        <div class="sb-label">Jump to Page</div>
-        <a class="sb-btn preview-link" href="hadith/hadith-books.html"><span>Hadith Books Directory</span></a><a class="sb-btn preview-link" href="hadith/book-chapter-list.html"><span>Book Chapter List</span></a><a class="sb-btn preview-link" href="hadith/chapter-detail.html"><span>Chapter Detail</span></a><a class="sb-btn preview-link" href="hadith/hadith-detail.html"><span>Single Hadith Detail</span></a><a class="sb-btn preview-link" href="hadith/subjects.html"><span>Subjectwise Hadith Hub</span></a><a class="sb-btn preview-link" href="hadith/topics.html"><span>Subject Topic Hub</span></a><a class="sb-btn preview-link" href="hadith/topic-leaf.html"><span>Topic Leaf Page</span></a><a class="sb-btn preview-link" href="hadith/pdf-download.html"><span>Hadith Books PDF Download</span></a>
+        <div class="sb-label">Page Suites</div>
+        <button type="button" class="sb-btn" data-tab="hadith" onclick="ihTab('hadith',this)"><span>Hadith Core</span><span class="sb-cnt">8</span></button><button type="button" class="sb-btn" data-tab="homepage" onclick="ihTab('homepage',this)"><span>Homepage &amp; Seasons</span><span class="sb-cnt">9</span></button><button type="button" class="sb-btn" data-tab="ramadan-core" onclick="ihTab('ramadan-core',this)"><span>Ramadan Core</span><span class="sb-cnt">21</span></button><button type="button" class="sb-btn" data-tab="ramadan-guides" onclick="ihTab('ramadan-guides',this)"><span>Ramadan Guides</span><span class="sb-cnt">22</span></button><button type="button" class="sb-btn" data-tab="ramadan-locations" onclick="ihTab('ramadan-locations',this)"><span>Countries &amp; Cities</span><span class="sb-cnt">22</span></button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-label">Section Indexes</div>
+        <a class="sb-btn active" href="index.html"><span>Master Index</span></a>
+        <a class="sb-btn " href="hadith/index.html"><span>Hadith Core (8)</span></a>
+        <a class="sb-btn " href="homepage/index.html"><span>Homepage (9)</span></a>
+        <a class="sb-btn " href="ramadan/index.html"><span>Ramadan 2027 (65)</span></a>
       </div>
 
       <div class="sb-pref">
@@ -592,20 +600,20 @@ a { color: inherit; }
 
     <main>
       <div class="intro">
-        <h1>iHadis Updated Hadith UI Pages</h1>
-        <p>Browse and test the 8 updated Hadith core static HTML mockups from hadith-pages-audit/mockups, with curated UI improvements clearly marked.</p>
+        <h1>iHadis Updated UI Static Pages</h1>
+        <p>Browse and test all 78 updated static HTML mockups across Hadith Core, Homepage, and Ramadan 2027 — with curated UI improvements clearly marked.</p>
         
         <div class="quick-starts">
           <a class="qs-btn primary preview-link" href="hadith/hadith-books.html">Hadith Books Directory →</a>
-          <a class="qs-btn preview-link" href="hadith/book-chapter-list.html">Sahih Bukhari Chapters</a>
-          <a class="qs-btn preview-link" href="hadith/chapter-detail.html">Chapter Detail</a>
           <a class="qs-btn preview-link" href="hadith/hadith-detail.html">Bukhari #1 Detail</a>
-          <a class="qs-btn preview-link" href="hadith/subjects.html">Subjectwise Hub</a>
+          <a class="qs-btn preview-link" href="homepage/homepage-final-bn.html">Homepage (BN)</a>
+          <a class="qs-btn preview-link" href="ramadan/countdown/ramadan-countdown-bn.html">Ramadan 2027 Hub</a>
+          <a class="qs-btn preview-link" href="ramadan/guides/laylatul-qadr-bn.html">Laylatul Qadr</a>
         </div>
       </div>
 
       <div class="mobile-nav" role="tablist" aria-label="Filter suites">
-        <button type="button" class="m-tab active" data-tab="all" onclick="ihTab('all',this)">All (8)</button><button type="button" class="m-tab" data-tab="upgraded" onclick="ihTab('upgraded',this)">✨ Upgraded (5)</button>
+        <button type="button" class="m-tab active" data-tab="all" onclick="ihTab('all',this)">All (78)</button><button type="button" class="m-tab" data-tab="upgraded" onclick="ihTab('upgraded',this)">✨ Upgraded (10)</button><button type="button" class="m-tab" data-tab="hadith" onclick="ihTab('hadith',this)">Hadith Core</button><button type="button" class="m-tab" data-tab="homepage" onclick="ihTab('homepage',this)">Homepage &amp; Seasons</button><button type="button" class="m-tab" data-tab="ramadan-core" onclick="ihTab('ramadan-core',this)">Ramadan Core</button><button type="button" class="m-tab" data-tab="ramadan-guides" onclick="ihTab('ramadan-guides',this)">Ramadan Guides</button><button type="button" class="m-tab" data-tab="ramadan-locations" onclick="ihTab('ramadan-locations',this)">Countries &amp; Cities</button>
       </div>
 
       
@@ -615,7 +623,7 @@ a { color: inherit; }
             <h2>Hadith Core Pages</h2>
             <span class="sec-badge">8 pages · Latest · hadith-pages-audit/mockups</span>
           </div>
-          
+          <a class="sec-link" href="hadith/index.html">Section page →</a>
           <p class="sec-sub">The 8 updated core Hadith templates following the live iHadis design rules, enhanced with curated UI improvements.</p>
         </div>
         <div class="row-list">
@@ -709,6 +717,334 @@ a { color: inherit; }
           </div>
         </div>
       </section>
+      <section class="sec-panel" data-section-wrap="homepage" id="homepage">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <h2>Homepage &amp; Seasonal Variants</h2>
+            <span class="sec-badge">8 pages · 5 Languages + Seasonal States</span>
+          </div>
+          <a class="sec-link" href="homepage/index.html">Section page →</a>
+          <p class="sec-sub">Localized final homepages with shared navigation, Light/Dark/Sepia themes, and seasonal mode previews.</p>
+        </div>
+        <div class="row-list">
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="ihadis homepage live match / · /en · /ar · /id · /ur live structure with our content homepage bn en ar id ur">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage/live-match/homepage-live-bn.html">iHadis Homepage (Live Match)</a>
+                <span class="route-code">/ · /en · /ar · /id · /ur</span>
+              </div>
+              <p class="row-desc">Same structure and design as the live homepage (cloned 6 Dec 2026) with our content from content_related applied.</p>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage/live-match/homepage-live-bn.html">BN</a><a class="lang-pill preview-link" href="homepage/live-match/homepage-live-en.html">EN</a><a class="lang-pill preview-link" href="homepage/live-match/homepage-live-ar.html">AR</a><a class="lang-pill preview-link" href="homepage/live-match/homepage-live-id.html">ID</a><a class="lang-pill preview-link" href="homepage/live-match/homepage-live-ur.html">UR</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="1" data-q="ihadis homepage (final) / · /en · /ar · /ur · /id full responsive homepage with books grid, daily hadith, prayer times, topics, and interactive season preview switcher. bn &amp; en: added mood quick-finder, hanafi/shafi&#x27;i asr + bangla triple calendar toggle, and daily hadith png card homepage &amp; seasonal variants bn en ar ur id">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage/homepage-final-bn.html">iHadis Homepage (Final)</a>
+                <span class="route-code">/ · /en · /ar · /ur · /id</span>
+              </div>
+              <p class="row-desc">Full responsive homepage with books grid, daily hadith, prayer times, topics, and interactive season Preview switcher.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (ihadis-audit.md):</b> <span>BN &amp; EN: Added mood quick-finder, Hanafi/Shafi&#x27;i Asr + Bangla triple calendar toggle, and daily hadith PNG card</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage/homepage-final-bn.html">BN</a><a class="lang-pill preview-link" href="homepage/homepage-final-en.html">EN</a><a class="lang-pill preview-link" href="homepage/homepage-final-ar.html">AR</a><a class="lang-pill preview-link" href="homepage/homepage-final-ur.html">UR</a><a class="lang-pill preview-link" href="homepage/homepage-final-id.html">ID</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="seasonal variant — pre-ramadan / (pre-ramadan) pre-ramadan homepage state featuring countdown hero and timetable discovery.  homepage &amp; seasonal variants preview">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage/seasons/season-pre-ramadan.html">Seasonal Variant — Pre-Ramadan</a>
+                <span class="route-code">/ (Pre-Ramadan)</span>
+              </div>
+              <p class="row-desc">Pre-Ramadan homepage state featuring countdown hero and timetable discovery.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage/seasons/season-pre-ramadan.html">Preview →</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="seasonal variant — active ramadan / (ramadan) active ramadan homepage state spotlighting daily sehri/iftar times and fasting guides.  homepage &amp; seasonal variants preview">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage/seasons/season-ramadan.html">Seasonal Variant — Active Ramadan</a>
+                <span class="route-code">/ (Ramadan)</span>
+              </div>
+              <p class="row-desc">Active Ramadan homepage state spotlighting daily Sehri/Iftar times and fasting guides.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage/seasons/season-ramadan.html">Preview →</a></div>
+          </div>
+          <div class="page-row" data-sec="homepage" data-up="0" data-q="homepage working plan planning sheet annotated working plan tracking completed homepage sections and checklist items.  homepage &amp; seasonal variants view plan">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="homepage/homepage-working-plan.html">Homepage Working Plan</a>
+                <span class="route-code">Planning Sheet</span>
+              </div>
+              <p class="row-desc">Annotated working plan tracking completed homepage sections and checklist items.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="homepage/homepage-working-plan.html">View Plan →</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="sec-panel" data-section-wrap="ramadan-core" id="ramadan-core">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <h2>Ramadan 2027 Core Pages</h2>
+            <span class="sec-badge">18 pages · Multilingual · Up to 7 Languages</span>
+          </div>
+          <a class="sec-link" href="ramadan/index.html">Section page →</a>
+          <p class="sec-sub">Main Ramadan hub, daily Ramadan day tracker, Shab-e-Barat page, and full visual overview sheet.</p>
+        </div>
+        <div class="row-list">
+          <div class="page-row" data-sec="ramadan-core" data-up="1" data-q="ramadan 2027 countdown hub /ramadan live countdown hub with key dates, country &amp; city links, and interactive preview state switcher. bn &amp; en: added ±1 day moon-sighting adjuster &amp; 1-click .ics calendar download ramadan 2027 core pages bn en ar ur id ms tr">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/countdown/ramadan-countdown-bn.html">Ramadan 2027 Countdown Hub</a>
+                <span class="route-code">/ramadan</span>
+              </div>
+              <p class="row-desc">Live countdown hub with key dates, country &amp; city links, and interactive Preview state switcher.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (ramadan-audit.md):</b> <span>BN &amp; EN: Added ±1 day moon-sighting adjuster &amp; 1-click .ics calendar download</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/countdown/ramadan-countdown-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-ur.html">UR</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-id.html">ID</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-ms.html">MS</a><a class="lang-pill preview-link" href="ramadan/countdown/ramadan-countdown-tr.html">TR</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="which day of ramadan is it today? /ramadan/today 30-day progress tracker, daily deeds, tonight&#x27;s focus, and country comparison with day-state switcher.  ramadan 2027 core pages bn en ar ur id">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/today/ramadan-today-bn.html">Which Day of Ramadan Is It Today?</a>
+                <span class="route-code">/ramadan/today</span>
+              </div>
+              <p class="row-desc">30-day progress tracker, daily deeds, tonight&#x27;s focus, and country comparison with day-state switcher.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/today/ramadan-today-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/today/ramadan-today-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/today/ramadan-today-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/today/ramadan-today-ur.html">UR</a><a class="lang-pill preview-link" href="ramadan/today/ramadan-today-id.html">ID</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="shab-e-barat 2027 (mid-sha&#x27;ban) /ramadan/shab-e-barat dates by country, graded hadiths, what is established vs. unestablished, fasting notes, and faq.  ramadan 2027 core pages bn en ar ur id">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/shab-e-barat/shab-e-barat-bn.html">Shab-e-Barat 2027 (Mid-Sha&#x27;ban)</a>
+                <span class="route-code">/ramadan/shab-e-barat</span>
+              </div>
+              <p class="row-desc">Dates by country, graded hadiths, what is established vs. unestablished, fasting notes, and FAQ.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/shab-e-barat/shab-e-barat-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/shab-e-barat/shab-e-barat-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/shab-e-barat/shab-e-barat-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/shab-e-barat/shab-e-barat-ur.html">UR</a><a class="lang-pill preview-link" href="ramadan/shab-e-barat/shab-e-barat-id.html">ID</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="ramadan root hub live match /ramadan live structure with our content ramadan 2027 core pages">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/live-match/ramadan-hub-bn.html">Ramadan Root Hub (Live Match)</a>
+                <span class="route-code">/ramadan</span>
+              </div>
+              <p class="row-desc">Live Ramadan hub structure with our content applied.</p>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/live-match/ramadan-hub-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-hub-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-hub-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-hub-id.html">ID</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-hub-ur.html">UR</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="ramadan country hub live match /ramadan/country live structure with our content ramadan 2027 core pages">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/live-match/ramadan-country-bn.html">Ramadan Country Hub (Live Match)</a>
+                <span class="route-code">/ramadan/&lt;country&gt;</span>
+              </div>
+              <p class="row-desc">Live country page structure (Bangladesh, Saudi Arabia, Indonesia, Pakistan) with our content applied.</p>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/live-match/ramadan-country-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-country-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-country-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-country-id.html">ID</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-country-ur.html">UR</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="ramadan city calendar live match /ramadan/country/ramadan-calendar-city live structure with our content ramadan 2027 core pages">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/live-match/ramadan-city-bn.html">Ramadan City Calendar (Live Match)</a>
+                <span class="route-code">/ramadan/&lt;country&gt;/ramadan-calendar-&lt;city&gt;</span>
+              </div>
+              <p class="row-desc">Live city calendar structure (Dhaka, Hyderabad, Riyadh, Jakarta, Karachi) with our content applied.</p>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/live-match/ramadan-city-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-city-en.html">EN</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-city-ar.html">AR</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-city-id.html">ID</a><a class="lang-pill preview-link" href="ramadan/live-match/ramadan-city-ur.html">UR</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-core" data-up="0" data-q="ramadan 2027 all-pages visual overview overview sheet visual overview sheet of every ramadan 2027 page mode and template layout.  ramadan 2027 core pages open sheet">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/ramadan-pages-2027.html">Ramadan 2027 All-Pages Visual Overview</a>
+                <span class="route-code">Overview Sheet</span>
+              </div>
+              <p class="row-desc">Visual overview sheet of every Ramadan 2027 page mode and template layout.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/ramadan-pages-2027.html">Open Sheet →</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="sec-panel" data-section-wrap="ramadan-guides" id="ramadan-guides">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <h2>Ramadan 2027 Evergreen Guides</h2>
+            <span class="sec-badge">22 pages · 11 Guides · BN &amp; EN</span>
+          </div>
+          <a class="sec-link" href="ramadan/index.html#ramadan-guides">Section page →</a>
+          <p class="sec-sub">22 static guide pages covering Laylatul Qadr, Eid ul-Fitr, fasting duas, Zakat al-Fitr, Taraweeh, rulings, and authentic hadiths.</p>
+        </div>
+        <div class="row-list">
+          <div class="page-row" data-sec="ramadan-guides" data-up="1" data-q="laylatul qadr (night of power) /ramadan/laylatul-qadr odd nights schedule, signs, last ten nights plan, authentic duas, and faq. added 21st–29th odd-night localstorage ibadah checklist, 33× dua tasbih counter &amp; myth fact-check ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/laylatul-qadr-bn.html">Laylatul Qadr (Night of Power)</a>
+                <span class="route-code">/ramadan/laylatul-qadr</span>
+              </div>
+              <p class="row-desc">Odd nights schedule, signs, last ten nights plan, authentic duas, and FAQ.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (laylatul-qadr.md):</b> <span>Added 21st–29th odd-night localStorage Ibadah checklist, 33× dua tasbih counter &amp; myth fact-check</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/laylatul-qadr-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/laylatul-qadr-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="1" data-q="eid ul-fitr guide /eid dates by country, eid morning sunnah, prayer steps, fitra, and greetings. added hanafi/shafi&#x27;i takbir switcher, personalized eid png card maker &amp; 2026–2030 dates table ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/eid-bn.html">Eid ul-Fitr Guide</a>
+                <span class="route-code">/eid</span>
+              </div>
+              <p class="row-desc">Dates by country, Eid morning Sunnah, prayer steps, Fitra, and greetings.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (eid-pages.md):</b> <span>Added Hanafi/Shafi&#x27;i takbir switcher, personalized Eid PNG card maker &amp; 2026–2030 dates table</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/eid-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/eid-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="niyat &amp; duas for fasting /dua/roza sehri and iftar duas with arabic text, pronunciation, translation, and copy controls.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/niyat-dua-bn.html">Niyat &amp; Duas for Fasting</a>
+                <span class="route-code">/dua/roza</span>
+              </div>
+              <p class="row-desc">Sehri and Iftar duas with Arabic text, pronunciation, translation, and copy controls.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/niyat-dua-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/niyat-dua-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="zakat al-fitr (fitra) &amp; calculator /zakat-al-fitr eligibility, timing, staple amounts, and interactive fitra calculator.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/zakat-al-fitr-bn.html">Zakat al-Fitr (Fitra) &amp; Calculator</a>
+                <span class="route-code">/zakat-al-fitr</span>
+              </div>
+              <p class="row-desc">Eligibility, timing, staple amounts, and interactive Fitra calculator.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/zakat-al-fitr-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/zakat-al-fitr-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="taraweeh prayer guide /ramadan/taraweeh virtue, 8 vs. 20 rakat scholarly context, prayer method, and common mistakes.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/taraweeh-bn.html">Taraweeh Prayer Guide</a>
+                <span class="route-code">/ramadan/taraweeh</span>
+              </div>
+              <p class="row-desc">Virtue, 8 vs. 20 rakat scholarly context, prayer method, and common mistakes.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/taraweeh-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/taraweeh-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="fasting rulings (what breaks the fast) /ramadan/fasting-rulings clear rulings on what invalidates a fast, what does not, and exemptions.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/fasting-rulings-bn.html">Fasting Rulings (What Breaks the Fast)</a>
+                <span class="route-code">/ramadan/fasting-rulings</span>
+              </div>
+              <p class="row-desc">Clear rulings on what invalidates a fast, what does not, and exemptions.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/fasting-rulings-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/fasting-rulings-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="fidya &amp; kaffarah /ramadan/fidya-kaffarah when missed fasts require qaza, fidya, or kaffarah with calculation notes.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/fidya-kaffarah-bn.html">Fidya &amp; Kaffarah</a>
+                <span class="route-code">/ramadan/fidya-kaffarah</span>
+              </div>
+              <p class="row-desc">When missed fasts require Qaza, Fidya, or Kaffarah with calculation notes.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/fidya-kaffarah-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/fidya-kaffarah-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="i&#x27;tikaf guide /ramadan/itikaf rules, duration, what breaks i&#x27;tikaf, and practical preparation steps.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/itikaf-bn.html">I&#x27;tikaf Guide</a>
+                <span class="route-code">/ramadan/itikaf</span>
+              </div>
+              <p class="row-desc">Rules, duration, what breaks I&#x27;tikaf, and practical preparation steps.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/itikaf-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/itikaf-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="moon sighting (hilal) /ramadan/moon-sighting why ramadan and eid begin on different days across regions and sighting criteria.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/moon-sighting-bn.html">Moon Sighting (Hilal)</a>
+                <span class="route-code">/ramadan/moon-sighting</span>
+              </div>
+              <p class="row-desc">Why Ramadan and Eid begin on different days across regions and sighting criteria.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/moon-sighting-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/moon-sighting-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="six fasts of shawwal /ramadan/shawwal-fasts virtue hadith, madhhab views on qaza ordering, and fasting window.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/shawwal-fasts-bn.html">Six Fasts of Shawwal</a>
+                <span class="route-code">/ramadan/shawwal-fasts</span>
+              </div>
+              <p class="row-desc">Virtue hadith, madhhab views on Qaza ordering, and fasting window.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/shawwal-fasts-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/shawwal-fasts-en.html">EN</a></div>
+          </div>
+          <div class="page-row" data-sec="ramadan-guides" data-up="0" data-q="ramadan hadith collection /ramadan/hadith authentic hadiths on fasting and ramadan with arabic, translation, and grading.  ramadan 2027 evergreen guides bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/guides/ramadan-hadith-bn.html">Ramadan Hadith Collection</a>
+                <span class="route-code">/ramadan/hadith</span>
+              </div>
+              <p class="row-desc">Authentic hadiths on fasting and Ramadan with Arabic, translation, and grading.</p>
+              
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/guides/ramadan-hadith-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/guides/ramadan-hadith-en.html">EN</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="sec-panel" data-section-wrap="ramadan-locations" id="ramadan-locations">
+        <div class="sec-header">
+          <div class="sec-title-wrap">
+            <h2>Country &amp; City Timetable Templates</h2>
+            <span class="sec-badge">22 pages · 12 Countries · 10 Cities</span>
+          </div>
+          <a class="sec-link" href="ramadan/index.html#ramadan-locations">Section page →</a>
+          <p class="sec-sub">Localized Ramadan 2027 country hubs and 30-day city Sehri/Iftar calendar templates across key markets.</p>
+        </div>
+        <div class="row-list">
+          <div class="page-row" data-sec="ramadan-locations" data-up="1" data-q="dhaka — 30-day sehri &amp; iftar timetable /ramadan/bangladesh/ramadan-calendar-dhaka flagship city timetable with 30-day sehri, dhuhr, asr, iftar &amp; isha schedule plus nearby cities. added 3-ashra filter tabs, live imsak (−10m) column toggle &amp; .ics calendar export country &amp; city timetable templates bn en">
+            <div class="row-main">
+              <div class="row-top">
+                <a class="row-title preview-link" href="ramadan/locations/city-bangladesh-dhaka-bn.html">Dhaka — 30-Day Sehri &amp; Iftar Timetable</a>
+                <span class="route-code">/ramadan/bangladesh/ramadan-calendar-dhaka</span>
+              </div>
+              <p class="row-desc">Flagship city timetable with 30-day Sehri, Dhuhr, Asr, Iftar &amp; Isha schedule plus nearby cities.</p>
+              <div class="up-pill"><b>✨ UI Upgraded (ramadan-audit.md):</b> <span>Added 3-Ashra filter tabs, live Imsak (−10m) column toggle &amp; .ics calendar export</span></div>
+            </div>
+            <div class="row-actions"><a class="lang-pill primary preview-link" href="ramadan/locations/city-bangladesh-dhaka-bn.html">BN</a><a class="lang-pill preview-link" href="ramadan/locations/city-bangladesh-dhaka-en.html">EN</a></div>
+          </div>
+          <div class="page-row stacked" data-sec="ramadan-locations" data-up="0" data-q="other major city timetables /ramadan/{country}/ramadan-calendar-{city} representative city timetable pages across 8 countries.  country &amp; city timetable templates chattogram · bn riyadh · en dubai · en london · en new york · en cairo · en istanbul · en islamabad · en">
+            <div class="row-main">
+              <div class="row-top">
+                <span class="row-title" style="cursor:default;text-decoration:none">Other Major City Timetables</span>
+                <span class="route-code">/ramadan/{country}/ramadan-calendar-{city}</span>
+              </div>
+              <p class="row-desc">Representative city timetable pages across 8 countries.</p>
+            </div>
+            <div class="loc-grid"><a class="loc-chip preview-link" href="ramadan/locations/city-bangladesh-chattogram-bn.html"><span>Chattogram</span><span class="lc-lang">BN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-saudi-arabia-riyadh-en.html"><span>Riyadh</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-united-arab-emirates-dubai-en.html"><span>Dubai</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-united-kingdom-london-en.html"><span>London</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-united-states-new-york-en.html"><span>New York</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-egypt-cairo-en.html"><span>Cairo</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-turkey-istanbul-en.html"><span>Istanbul</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/city-pakistan-islamabad-en.html"><span>Islamabad</span><span class="lc-lang">EN</span></a></div>
+          </div>
+          <div class="page-row stacked" data-sec="ramadan-locations" data-up="0" data-q="country ramadan hubs /ramadan/{country} country-level ramadan 2027 hubs across 10 major markets and 6 languages.  country &amp; city timetable templates bangladesh · bn bangladesh · en saudi arabia · ar saudi arabia · en india · bn pakistan · en indonesia · id malaysia · ms egypt · ar turkey · tr united kingdom · en united states · en">
+            <div class="row-main">
+              <div class="row-top">
+                <span class="row-title" style="cursor:default;text-decoration:none">Country Ramadan Hubs</span>
+                <span class="route-code">/ramadan/{country}</span>
+              </div>
+              <p class="row-desc">Country-level Ramadan 2027 hubs across 10 major markets and 6 languages.</p>
+            </div>
+            <div class="loc-grid"><a class="loc-chip preview-link" href="ramadan/locations/country-bangladesh-bn.html"><span>Bangladesh</span><span class="lc-lang">BN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-bangladesh-en.html"><span>Bangladesh</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-saudi-arabia-ar.html"><span>Saudi Arabia</span><span class="lc-lang">AR</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-saudi-arabia-en.html"><span>Saudi Arabia</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-india-bn.html"><span>India</span><span class="lc-lang">BN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-pakistan-en.html"><span>Pakistan</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-indonesia-id.html"><span>Indonesia</span><span class="lc-lang">ID</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-malaysia-ms.html"><span>Malaysia</span><span class="lc-lang">MS</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-egypt-ar.html"><span>Egypt</span><span class="lc-lang">AR</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-turkey-tr.html"><span>Turkey</span><span class="lc-lang">TR</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-united-kingdom-en.html"><span>United Kingdom</span><span class="lc-lang">EN</span></a><a class="loc-chip preview-link" href="ramadan/locations/country-united-states-en.html"><span>United States</span><span class="lc-lang">EN</span></a></div>
+          </div>
+        </div>
+      </section>
 
       <div class="empty-box" id="emptyState" hidden>
         <div>No matching pages found for your search or filter.</div>
@@ -716,7 +1052,7 @@ a { color: inherit; }
       </div>
 
       <footer class="site-footer">
-        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> (Homepage &amp; Ramadan hidden for now)</span>
+        <span>iHadis.com Static UI Preview · Latest <code>hadith-pages-audit/mockups</code> &amp; <code>nav-review</code></span>
         <span>Press <code>/</code> to search · <code>Esc</code> to clear</span>
       </footer>
     </main>
