@@ -31,23 +31,25 @@
       }
       .__kp_lang_tray {
         display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 5px 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3px;
+        padding: 6px;
         margin-bottom: 8px;
         background: rgba(15, 23, 42, 0.92);
         color: #f8fafc;
         border: 1px solid rgba(148, 163, 184, 0.28);
-        border-radius: 999px;
-        font: 500 12px/1 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        border-radius: 16px;
+        font: 500 11.5px/1 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
       }
       .__kp_lang_tray a {
         color: #cbd5e1;
         text-decoration: none;
-        padding: 4px 8px;
+        padding: 5px 10px;
         border-radius: 999px;
         font-weight: 500;
+        text-align: center;
         transition: background 0.14s ease, color 0.14s ease;
       }
       .__kp_lang_tray a:hover {
