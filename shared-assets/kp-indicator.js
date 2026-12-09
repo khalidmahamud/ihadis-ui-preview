@@ -189,37 +189,73 @@
       .__kp_t3 { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
       .__kp_t2 { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
-      /* Inline DOM Highlights */
+      /* Clean Linear/Stripe-Style Inline Keyword Annotations */
       mark.__kp_hl {
-        background: rgba(16, 185, 129, 0.20);
+        background: transparent;
         color: inherit;
-        padding: 1px 4px;
-        border-radius: 5px;
-        border-bottom: 2px solid #059669;
+        padding: 0 1px;
+        border-radius: 2px;
+        text-decoration: underline;
+        text-decoration-color: rgba(16, 185, 129, 0.65);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
         display: inline;
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
+        transition: background 0.14s ease;
+      }
+      mark.__kp_hl:hover {
+        background: rgba(16, 185, 129, 0.08);
       }
       mark.__kp_hl.__kp_hl_t6, mark.__kp_hl.__kp_hl_t7 {
-        background: rgba(6, 95, 70, 0.20);
-        border-bottom-color: #065f46;
+        text-decoration-color: rgba(5, 150, 105, 0.85);
       }
       mark.__kp_hl.__kp_hl_t3, mark.__kp_hl.__kp_hl_t2 {
-        background: rgba(59, 130, 246, 0.14);
-        border-bottom-color: #3b82f6;
+        text-decoration-color: rgba(59, 130, 246, 0.55);
+        text-decoration-style: dotted;
       }
       mark.__kp_hl .__kp_sv_tag {
-        display: inline-block;
-        margin-inline-start: 4px;
-        padding: 1px 5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-inline-start: 5px;
+        padding: 2px 7px 2px 6px;
         border-radius: 999px;
-        font: 700 10px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 600 11px/1.2 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        letter-spacing: -0.01em;
         vertical-align: middle;
-        letter-spacing: 0;
         direction: ltr;
+        text-decoration: none !important;
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        white-space: nowrap;
+        transform: translateY(-0.08em);
       }
+      mark.__kp_hl .__kp_sv_tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: #10b981;
+      }
+      mark.__kp_hl .__kp_sv_tag.__kp_t7::before,
+      mark.__kp_hl .__kp_sv_tag.__kp_t6::before { background: #059669; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t5::before { background: #10b981; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t4::before { background: #22c55e; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t3::before { background: #3b82f6; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t2::before { background: #94a3b8; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t7,
+      mark.__kp_hl .__kp_sv_tag.__kp_t6 { border-color: #a7f3d0; color: #065f46; background: #f0fdf4; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t5 { border-color: #bbf7d0; color: #065f46; background: #ffffff; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t4 { border-color: #d1fae5; color: #0f172a; background: #ffffff; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t3 { border-color: #dbeafe; color: #1e3a8a; background: #ffffff; }
+      mark.__kp_hl .__kp_sv_tag.__kp_t2 { border-color: #e2e8f0; color: #475569; background: #f8fafc; }
       mark.__kp_hl.__kp_flash {
-        outline: 3px solid #f59e0b;
+        background: rgba(254, 243, 199, 0.75);
+        outline: 2px solid #f59e0b;
         outline-offset: 2px;
       }
     `;
@@ -253,6 +289,14 @@
   }
 
   function clearHighlights() {
+    document.querySelectorAll('span[data-kp-wrap="1"]').forEach(w => {
+      const p = w.parentNode;
+      if (p) {
+        while (w.firstChild) p.insertBefore(w.firstChild, w);
+        p.removeChild(w);
+        p.normalize();
+      }
+    });
     const marks = document.querySelectorAll('mark.__kp_hl');
     for (const m of marks) {
       const orig = m.getAttribute('data-kp-orig') || '';
@@ -276,7 +320,7 @@
         if (!node.nodeValue || node.nodeValue.trim().length < 3) return NodeFilter.FILTER_REJECT;
         let p = node.parentElement;
         while (p && p !== document.body) {
-          if (skipTags.has(p.tagName) || p.id === '__ih_kp_root') return NodeFilter.FILTER_REJECT;
+          if (skipTags.has(p.tagName) || p.id === '__ih_kp_root' || p.getAttribute('data-no-kp') === 'true') return NodeFilter.FILTER_REJECT;
           p = p.parentElement;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -331,7 +375,15 @@
         frag.appendChild(document.createTextNode(txt.slice(lastIdx)));
       }
       if (tn.parentNode) {
-        tn.parentNode.replaceChild(frag, tn);
+        const pStyle = tn.parentElement ? getComputedStyle(tn.parentElement) : null;
+        if (pStyle && (pStyle.display === 'flex' || pStyle.display === 'inline-flex')) {
+          const wrap = document.createElement('span');
+          wrap.setAttribute('data-kp-wrap', '1');
+          wrap.appendChild(frag);
+          tn.parentNode.replaceChild(wrap, tn);
+        } else {
+          tn.parentNode.replaceChild(frag, tn);
+        }
       }
     }
   }
@@ -433,14 +485,20 @@
         </div>
         <div class="__kp_p_body" id="__kp_p_body"></div>
       </div>
-      <button type="button" class="__kp_toggle_btn" id="__kp_toggle_btn" aria-pressed="false" title="Toggle inline SEO keyword highlights & monthly Search Volume badges">
-        <span class="__kp_dot"></span>
-        <span id="__kp_btn_txt">SEO Keywords: OFF</span>
-      </button>
+      <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+        <button type="button" class="__kp_toggle_btn" id="__kp_panel_btn" style="display:none;padding:9px 12px;background:#1e293b;" title="Open or collapse Keyword & SV Inspector panel">
+          <span>Inspector</span>
+        </button>
+        <button type="button" class="__kp_toggle_btn" id="__kp_toggle_btn" aria-pressed="false" title="Toggle inline SEO keyword highlights & monthly Search Volume badges">
+          <span class="__kp_dot"></span>
+          <span id="__kp_btn_txt">SEO Keywords: OFF</span>
+        </button>
+      </div>
     `;
     document.body.appendChild(root);
 
     const btn = document.getElementById('__kp_toggle_btn');
+    const panelBtn = document.getElementById('__kp_panel_btn');
     const txt = document.getElementById('__kp_btn_txt');
     const panel = document.getElementById('__kp_panel');
     const closeBtn = document.getElementById('__kp_close_btn');
@@ -452,14 +510,16 @@
       if (enabled) {
         applyHighlights();
         renderPanelBody();
-        panel.classList.add('open');
+        if (panelBtn) panelBtn.style.display = 'inline-flex';
       } else {
         panel.classList.remove('open');
+        if (panelBtn) panelBtn.style.display = 'none';
         clearHighlights();
       }
     }
 
     btn.addEventListener('click', () => setEnabled(!enabled));
+    if (panelBtn) panelBtn.addEventListener('click', () => panel.classList.toggle('open'));
     closeBtn.addEventListener('click', () => panel.classList.remove('open'));
 
     root.querySelectorAll('.__kp_tab_btn').forEach(tb => {
