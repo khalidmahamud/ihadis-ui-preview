@@ -535,25 +535,48 @@
     });
   }
 
-  // 9c. Normalize Bangla Hero Sehri & Iftar card headings (fixes "বাংলাদেশের আজ সেহরি শেষের সময়" & "ঢাকার আজকের সেহরির শেষ সময়")
+  // 9c. Normalize Bangla Hero Sehri & Iftar card headings (replace FULL heading element to avoid split-node duplication!) + table notes
   if (lang === 'bn') {
+    function bnLocJs(name) {
+      if (!name || !/[\u0980-\u09FF]/.test(name)) return '';
+      var last = name.charAt(name.length - 1);
+      if (last === 'া') return name + 'য়';
+      if (last === 'ি' || last === 'ী' || last === 'ু' || last === 'ূ' || last === 'ে' || last === 'ো') return name + 'তে';
+      if (last === 'ই') return name + 'য়ে';
+      return name + 'ে';
+    }
     var bnTarget = mode === 'city' ? cityLabel : countryLabel;
+    var bnLocName = bnLocJs(bnTarget);
+    var sehriCardTxt = bnLocName ? ('আজ ' + bnLocName + ' সেহরির শেষ সময়') : ('আজকের সেহরির শেষ সময় (' + bnTarget + ')');
+    var iftarCardTxt = bnLocName ? ('আজ ' + bnLocName + ' ইফতারের সময়') : ('আজকের ইফতারের সময় (' + bnTarget + ')');
+
     var bnHeroRoot = (h1 && (h1.closest('section') || h1.parentElement.parentElement)) || document.querySelector('main');
     if (bnHeroRoot) {
-      var bnWalker = document.createTreeWalker(bnHeroRoot, NodeFilter.SHOW_TEXT, null, false);
-      var btnNode;
-      while ((btnNode = bnWalker.nextNode())) {
-        var bpe = btnNode.parentElement;
-        if (!bpe || bpe.closest('#ih-tpl-bar') || bpe.closest('nav') || bpe.closest('h1') || bpe.id === 'ih-hero-subtitle') continue;
-        var bval = (btnNode.nodeValue || '').trim();
-        if (!bval || bval.length > 65) continue;
-        if (/সেহরি/.test(bval) && /শেষ/.test(bval) && /সময়/.test(bval)) {
-          btnNode.nodeValue = 'আজকের সেহরির শেষ সময় (' + bnTarget + ')';
-        } else if (/ইফতারের\s*সময়/.test(bval) && (/আজ/.test(bval) || /বাংলাদেশ/.test(bval) || /ঢাকা/.test(bval) || bval.indexOf(bnTarget) !== -1)) {
-          btnNode.nodeValue = 'আজকের ইফতারের সময় (' + bnTarget + ')';
+      // Find leaf-like heading/label elements (<p>, <div>, <span>, <h3>) whose combined text matches the old Sehri/Iftar card header
+      Array.prototype.slice.call(bnHeroRoot.querySelectorAll('p, h3, h4, div')).forEach(function (el) {
+        if (el.closest('#ih-tpl-bar') || el.closest('nav') || el.closest('h1') || el.id === 'ih-hero-subtitle') return;
+        if (el.querySelector('div, p, h1, h2, h3, table')) return; // only card label containers
+        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!t || t.length > 75) return;
+        var svg = el.querySelector('svg');
+        if (/সেহরি/.test(t) && /শেষ/.test(t) && /সময়/.test(t)) {
+          el.textContent = sehriCardTxt;
+          if (svg) el.insertBefore(svg, el.firstChild);
+        } else if (/ইফতার/.test(t) && (/শুরু\s*হবে/.test(t) || /ইফতারের\s*সময়/.test(t)) && t.indexOf('বাকি') === -1) {
+          el.textContent = iftarCardTxt;
+          if (svg) el.insertBefore(svg, el.firstChild);
         }
-      }
+      });
     }
+    // Also polish static Bangla table subheading & footnote
+    Array.prototype.slice.call(document.querySelectorAll('main p')).forEach(function (p) {
+      var t = (p.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('রমজানের প্রথম দিনের সময়') !== -1) {
+        p.textContent = t.replace('রমজানের প্রথম দিনের সময়', 'প্রথম রমজানের সময়সূচি');
+      } else if (t.indexOf('সেহরির শেষ সময় ফজর শুরুর সময়') !== -1) {
+        p.textContent = 'ফজরের ওয়াক্ত শুরু হওয়ার সাথে সাথেই সেহরির সময় শেষ হয়, আর সূর্যাস্তের সময় অর্থাৎ মাগরিবের ওয়াক্তে ইফতার শুরু হয়। শহরভেদে সময়ে কয়েক মিনিটের তারতম্য হতে পারে। তারিখগুলো সম্ভাব্য; স্থানীয়ভাবে চাঁদ দেখার ঘোষণার পর চূড়ান্ত তারিখ নির্ধারিত হবে।';
+      }
+    });
   }
 
   // 10. Subtle template switcher bar placed cleanly ABOVE Breadcrumb (below fixed header, zero overlap!)
