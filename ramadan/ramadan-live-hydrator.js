@@ -53,8 +53,10 @@
     }).join(' ');
   }
 
-  var countryLabel = (mode === 'country' && qLabel) ? qLabel : slugToTitle(countrySlug);
-  var cityLabel = (mode === 'city' && qLabel) ? qLabel : slugToTitle(citySlug);
+  var locCountryName = (D.countryNames && D.countryNames[lang] && D.countryNames[lang][countrySlug]) || '';
+  var locCityName = (D.cityNames && D.cityNames[lang] && D.cityNames[lang][citySlug]) || '';
+  var countryLabel = locCountryName || ((mode === 'country' && qLabel) ? qLabel : slugToTitle(countrySlug));
+  var cityLabel = locCityName || ((mode === 'city' && qLabel) ? qLabel : slugToTitle(citySlug));
 
   // Sync in-page language switcher links (header dropdown) to preserve country & city across languages (exact live ihadis.com behavior!)
   var langLinks = document.querySelectorAll('a[hreflang]');
@@ -295,11 +297,27 @@
     }
   }
 
-  // 8. FAQ section (<details> accordions — preserve exact live Tailwind markup & fix alignment!)
-  var detailsList = Array.prototype.slice.call(document.querySelectorAll('main details'));
-  if (detailsList.length > 0 && tpl.faq) {
-    var faqParent = detailsList[0].parentElement;
-    var sampleDetail = detailsList[0].cloneNode(true);
+  // 8. FAQ section (<details> accordions — find the true FAQ parent container with >=3 <details>!)
+  var allDetails = Array.prototype.slice.call(document.querySelectorAll('details'));
+  var faqParent = null;
+  var faqDetails = [];
+  if (allDetails.length > 0) {
+    var byParent = new Map();
+    allDetails.forEach(function (d) {
+      var p = d.parentElement;
+      if (!p) return;
+      if (!byParent.has(p)) byParent.set(p, []);
+      byParent.get(p).push(d);
+    });
+    byParent.forEach(function (arr, p) {
+      if (arr.length > faqDetails.length) {
+        faqDetails = arr;
+        faqParent = p;
+      }
+    });
+  }
+  if (faqParent && faqDetails.length > 0 && tpl.faq) {
+    var sampleDetail = faqDetails[0].cloneNode(true);
     var faqs = [];
     for (var fi = 1; fi <= 12; fi++) {
       var qv = tpl.faq['q' + fi];
@@ -307,8 +325,8 @@
       if (qv && av) faqs.push([qv, av]);
     }
 
-    if (faqParent && faqs.length > 0) {
-      detailsList.forEach(function (d) { d.remove(); });
+    if (faqs.length > 0) {
+      faqDetails.forEach(function (d) { d.remove(); });
       faqs.forEach(function (pair, idx) {
         var d = sampleDetail.cloneNode(true);
         if (idx === 0) d.setAttribute('open', '');
@@ -326,7 +344,6 @@
           qEl.style.flex = '1 1 auto';
           qEl.style.textAlign = 'start';
         }
-        // Answer container: first element after <summary>
         var ansEl = sum ? sum.nextElementSibling : null;
         if (ansEl) {
           var ansP = ansEl.querySelector('p');
@@ -338,10 +355,9 @@
     }
   }
 
-  // 9. About / Overview section (last live card section inside <main> — multi-paragraph!)
-  var aboutCards = Array.prototype.slice.call(document.querySelectorAll('main div.bg-card-bg.p-5, main div[class*="bg-card-bg"][class*="p-5"]'));
-  if (aboutCards.length > 0 && tpl.overview) {
-    var aboutBox = aboutCards[aboutCards.length - 1];
+  // 9. About / Overview section (ONLY the bottom About card — NEVER Hero Sehri/Iftar cards!)
+  var aboutBox = document.querySelector('div.space-y-4.bg-card-bg.p-5');
+  if (aboutBox && tpl.overview) {
     var aboutSec = aboutBox.closest('section') || aboutBox.parentElement;
     var aboutH2 = aboutSec ? aboutSec.querySelector('h2') : null;
     if (aboutH2 && tpl.overview.heading) {
@@ -366,6 +382,71 @@
       aboutBox.appendChild(h3);
     }
     appendParas(aboutBox, tpl.city_content && tpl.city_content.body);
+  }
+
+  // 9b. Sync Hero & Nearby Cities location names separately (city -> cityLabel, country -> countryLabel!)
+  var FLAGSHIP_PAIRS = {
+    en: { oldCountry: ['Bangladesh', 'BANGLADESH'], oldCity: ['Hyderabad', 'HYDERABAD'], oldCityCountry: ['India', 'INDIA'] },
+    bn: { oldCountry: ['বাংলাদেশ'], oldCity: ['ঢাকা'], oldCityCountry: ['বাংলাদেশ'] },
+    ar: { oldCountry: ['المملكة العربية السعودية', 'السعودية'], oldCity: ['الرياض'], oldCityCountry: ['السعودية'] },
+    ur: { oldCountry: ['پاکستان'], oldCity: ['کراچی'], oldCityCountry: ['پاکستان'] },
+    id: { oldCountry: ['Indonesia', 'INDONESIA'], oldCity: ['Jakarta', 'JAKARTA'], oldCityCountry: ['Indonesia', 'INDONESIA'] }
+  };
+  var isNonFlagship = (mode === 'country' && countrySlug !== FLAGSHIP_COUNTRY[lang]) ||
+                      (mode === 'city' && (countrySlug !== FLAGSHIP_CITY[lang][0] || citySlug !== FLAGSHIP_CITY[lang][1]));
+  if (isNonFlagship) {
+    var fp = FLAGSHIP_PAIRS[lang];
+    var pairs = [];
+    if (mode === 'city') {
+      (fp.oldCity || []).forEach(function (o) {
+        pairs.push([o, (o === o.toUpperCase() && /[A-Z]/.test(o)) ? cityLabel.toUpperCase() : cityLabel]);
+      });
+      (fp.oldCityCountry || []).forEach(function (o) {
+        pairs.push([o, (o === o.toUpperCase() && /[A-Z]/.test(o)) ? countryLabel.toUpperCase() : countryLabel]);
+      });
+    } else {
+      (fp.oldCountry || []).forEach(function (o) {
+        pairs.push([o, (o === o.toUpperCase() && /[A-Z]/.test(o)) ? countryLabel.toUpperCase() : countryLabel]);
+      });
+    }
+    var mainRoot = document.querySelector('main') || document.body;
+    var walker = document.createTreeWalker(mainRoot, NodeFilter.SHOW_TEXT, null, false);
+    var tn;
+    while ((tn = walker.nextNode())) {
+      var pe = tn.parentElement;
+      if (!pe || pe.closest('#ih-tpl-bar') || pe.closest('nav') || pe.closest('script') || pe.closest('style')) continue;
+      if (pe.closest('div.space-y-4.bg-card-bg.p-5') || pe.closest('details')) continue;
+      var val = tn.nodeValue;
+      if (!val || !val.trim()) continue;
+      var updated = val;
+      pairs.forEach(function (pr) {
+        if (updated.indexOf(pr[0]) !== -1) {
+          updated = updated.split(pr[0]).join(pr[1]);
+        }
+      });
+      if (updated !== val) tn.nodeValue = updated;
+    }
+    // Also update #cities links, Prayer Times CTA links & aria-labels
+    document.querySelectorAll('a[href*="#cities"]').forEach(function (a) {
+      a.setAttribute('href', 'ramadan-country-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '#cities');
+    });
+    document.querySelectorAll('a[href*="/countries/"]').forEach(function (a) {
+      a.setAttribute('href', '../../prayer/live-match/prayer-' + mode + '-' + lang + '.html');
+      a.removeAttribute('target');
+    });
+    if (mode === 'city') {
+      document.querySelectorAll('a[href*="city=' + FLAGSHIP_CITY[lang][1] + '"]').forEach(function (a) {
+        a.setAttribute('href', 'ramadan-city-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '&city=' + encodeURIComponent(citySlug));
+      });
+    }
+    document.querySelectorAll('[aria-label]').forEach(function (el) {
+      var al = el.getAttribute('aria-label') || '';
+      var nAl = al;
+      pairs.forEach(function (pr) {
+        if (nAl.indexOf(pr[0]) !== -1) nAl = nAl.split(pr[0]).join(pr[1]);
+      });
+      if (nAl !== al) el.setAttribute('aria-label', nAl);
+    });
   }
 
   // 10. Subtle template switcher bar placed cleanly ABOVE Breadcrumb (below fixed header, zero overlap!)
