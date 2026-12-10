@@ -535,6 +535,27 @@
     });
   }
 
+  // 9c. Normalize Bangla Hero Sehri & Iftar card headings (fixes "বাংলাদেশের আজ সেহরি শেষের সময়" & "ঢাকার আজকের সেহরির শেষ সময়")
+  if (lang === 'bn') {
+    var bnTarget = mode === 'city' ? cityLabel : countryLabel;
+    var bnHeroRoot = (h1 && (h1.closest('section') || h1.parentElement.parentElement)) || document.querySelector('main');
+    if (bnHeroRoot) {
+      var bnWalker = document.createTreeWalker(bnHeroRoot, NodeFilter.SHOW_TEXT, null, false);
+      var btnNode;
+      while ((btnNode = bnWalker.nextNode())) {
+        var bpe = btnNode.parentElement;
+        if (!bpe || bpe.closest('#ih-tpl-bar') || bpe.closest('nav') || bpe.closest('h1') || bpe.id === 'ih-hero-subtitle') continue;
+        var bval = (btnNode.nodeValue || '').trim();
+        if (!bval || bval.length > 65) continue;
+        if (/সেহরি/.test(bval) && /শেষ/.test(bval) && /সময়/.test(bval)) {
+          btnNode.nodeValue = 'আজকের সেহরির শেষ সময় (' + bnTarget + ')';
+        } else if (/ইফতারের\s*সময়/.test(bval) && (/আজ/.test(bval) || /বাংলাদেশ/.test(bval) || /ঢাকা/.test(bval) || bval.indexOf(bnTarget) !== -1)) {
+          btnNode.nodeValue = 'আজকের ইফতারের সময় (' + bnTarget + ')';
+        }
+      }
+    }
+  }
+
   // 10. Subtle template switcher bar placed cleanly ABOVE Breadcrumb (below fixed header, zero overlap!)
   var mainEl = document.querySelector('main');
   if (mainEl && !document.getElementById('ih-tpl-bar')) {
