@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iHadis Ramadan 2027 Template Explorer (20 Countries &amp; 100 Cities × 5 Langs)</title>
+  <meta name="description" content="Interactive preview of all 610 KP-verified Ramadan 2027 Country and City CSV templates for iHadis across EN, BN, AR, UR, and ID." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" />
+  <style>
+    body { margin: 0; background: #f4f7f5; color: #0f172a; font-family: 'Poppins', system-ui, sans-serif; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(15,23,42,.18); }
+    .topbar-in { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, .pill-btn { padding: 7px 12px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font: 600 12.5px/1 'Poppins', sans-serif; cursor: pointer; }
+    .pill-btn.active { background: #1fa45b; border-color: #1fa45b; color: #fff; }
+    .wrap { max-width: 1040px; margin: 28px auto 90px; padding: 0 18px; }
+    .hero { background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%); border: 1px solid #bbf7d0; border-radius: 18px; padding: 28px; margin-bottom: 20px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; color: #064e3b; }
+    .hero p { margin: 0; color: #334155; font-size: 15px; line-height: 1.65; }
+    .meta-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .meta-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
+    .meta-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; margin-bottom: 5px; display: flex; justify-content: space-between; }
+    .ok-pill { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .card h2 { margin: 0 0 8px; font-size: 18px; color: #0f172a; }
+    .card p { margin: 0; font-size: 14.5px; line-height: 1.68; color: #334155; }
+    .faq-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .faq-card h2 { margin: 0 0 12px; font-size: 18px; }
+    details { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+    details summary { cursor: pointer; font-weight: 600; font-size: 15px; color: #0f172a; }
+    details p { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: #475569; }
+    .tag { display: inline-block; background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+    a.back { color: #94a3b8; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+    a.back:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-no-kp="true">
+    <div class="topbar-in">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="back" href="../index.html">&larr; Portal</a>
+        <strong style="font-size:14px;">Ramadan 2027 CSV Template Explorer (610 Rows)</strong>
+      </div>
+      <div class="controls">
+        <button class="pill-btn active" id="btnCity" type="button">City (100 + Default)</button>
+        <button class="pill-btn" id="btnCountry" type="button">Country (20 + Default)</button>
+        <select id="selLang" aria-label="Language">
+          <option value="en">EN (English)</option>
+          <option value="bn">BN (বাংলা)</option>
+          <option value="ar">AR (العربية)</option>
+          <option value="ur">UR (اردو)</option>
+          <option value="id">ID (Indonesia)</option>
+        </select>
+        <select id="selLoc" aria-label="Location"></select>
+      </div>
+    </div>
+  </div>
+  <main class="wrap" id="app"></main>
+  <script src="ramadan-templates-data.js"></script>
+  <script>
+    (function () {
+      const D = window.IH_RAMADAN_TEMPLATES;
+      let mode = 'city';
+      const btnCity = document.getElementById('btnCity');
+      const btnCountry = document.getElementById('btnCountry');
+      const selLang = document.getElementById('selLang');
+      const selLoc = document.getElementById('selLoc');
+      const app = document.getElementById('app');
+
+      function populateLocs() {
+        selLoc.innerHTML = '';
+        const list = mode === 'city' ? D.cityList : D.countryList;
+        for (const item of list) {
+          const opt = document.createElement('option');
+          opt.value = item;
+          opt.textContent = item === 'default' || item === 'default|default'
+            ? 'Generic Fallback (default)'
+            : (mode === 'city' ? item.replace('|', ' / ') : item);
+          selLoc.appendChild(opt);
+        }
+        // Default to bangladesh/dhaka or bangladesh
+        const pref = mode === 'city' ? 'bangladesh|dhaka' : 'bangladesh';
+        if (list.includes(pref)) selLoc.value = pref;
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      function render() {
+        const lang = selLang.value;
+        const loc = selLoc.value;
+        const key = `${lang}|${loc}`;
+        const obj = mode === 'city' ? D.cities[key] : D.countries[key];
+        if (!obj) return;
+        const isRtl = lang === 'ar' || lang === 'ur';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+        document.body.style.fontFamily = lang === 'bn'
+          ? "'Noto Sans Bengali','Poppins',sans-serif"
+          : (isRtl ? "'Noto Naskh Arabic',sans-serif" : "'Poppins',sans-serif");
+        document.title = obj.meta.title;
+        const mEl = document.querySelector('meta[name="description"]');
+        if (mEl) mEl.setAttribute('content', obj.meta.description);
+
+        app.innerHTML = `
+          <div class="meta-bar" data-no-kp="true">
+            <div class="meta-card">
+              <div class="meta-lbl"><span>meta.title</span><span class="ok-pill">${obj.meta.title.length} / 60 ch</span></div>
+              <div style="font-weight:600;font-size:13.5px;">${esc(obj.meta.title)}</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-lbl"><span>meta.description</span><span class="ok-pill">${obj.meta.description.length} / 155 ch</span></div>
+              <div style="font-size:13px;color:#334155;">${esc(obj.meta.description)}</div>
+            </div>
+          </div>
+          <section class="hero">
+            <span class="tag" data-no-kp="true">section_id=2 · site_id=1 · template_id=1 · ${esc(loc)} (${lang.toUpperCase()})</span>
+            <h1>${esc(obj.hero.h1)}</h1>
+            <p>${esc(obj.hero.subtitle)}</p>
+          </section>
+          <div class="grid">
+            <section class="card"><h2>${esc(obj.city_content.heading)}</h2><p>${esc(obj.city_content.body)}</p></section>
+            <section class="card"><h2>${esc(obj.overview.heading)}</h2><p>${esc(obj.overview.body)}</p></section>
+            <section class="card"><h2>${esc(obj.ramadan_calendar.heading)}</h2><p>${esc(obj.ramadan_calendar.intro)}</p></section>
+            <section class="card"><h2>${esc(obj.ramadan_dua.heading)}</h2><p>${esc(obj.ramadan_dua.intro)}</p></section>
+          </div>
+          <section class="faq-card">
+            <h2>FAQ (3 KP-Verified Items)</h2>
+            <details open><summary><span>${esc(obj.faq.q1)}</span></summary><p>${esc(obj.faq.a1)}</p></details>
+            <details><summary><span>${esc(obj.faq.q2)}</span></summary><p>${esc(obj.faq.a2)}</p></details>
+            <details><summary><span>${esc(obj.faq.q3)}</span></summary><p>${esc(obj.faq.a3)}</p></details>
+          </section>
+        `;
+      }
+
+      btnCity.addEventListener('click', () => { mode = 'city'; btnCity.classList.add('active'); btnCountry.classList.remove('active'); populateLocs(); render(); });
+      btnCountry.addEventListener('click', () => { mode = 'country'; btnCountry.classList.add('active'); btnCity.classList.remove('active'); populateLocs(); render(); });
+      selLang.addEventListener('change', render);
+      selLoc.addEventListener('change', render);
+
+      populateLocs();
+      render();
+    })();
+  </script>
+  <script defer src="../shared-assets/kp-indicator.js"></script>
+</body>
+</html>
