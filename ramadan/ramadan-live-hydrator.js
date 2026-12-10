@@ -120,9 +120,10 @@
     var st = document.createElement('style');
     st.id = 'ih-ramadan-layout-fix';
     st.textContent =
-      ':root { --container-width: 1140px; --padding-x: 28px; --padding-y: 56px; }' +
+      ':root { --container-width: 1280px; --padding-x: 24px; --padding-y: 56px; }' +
+      'header a, header button { white-space: nowrap !important; }' +
       'div[data-nosnippet="true"][class*="mt-"] { margin-top: 56px !important; }' +
-      'div[class*="max-w-[--container-width]"], section[class*="max-w-[--container-width]"], div[data-nosnippet="true"] > div[class*="mx-auto"], footer > div[class*="mx-auto"] {' +
+      'main div[data-nosnippet="true"] > div[class*="mx-auto"], main > div > section[class*="grid"], footer > div[class*="mx-auto"] {' +
       '  max-width: 1140px !important; margin-inline: auto !important; padding-inline: 28px !important; box-sizing: border-box !important;' +
       '}' +
       'footer { padding-inline: 24px !important; box-sizing: border-box !important; }' +
