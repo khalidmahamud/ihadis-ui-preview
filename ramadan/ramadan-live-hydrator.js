@@ -115,13 +115,14 @@
   }
   if (!tpl) return;
 
-  // 0. Layout polish: balanced centered horizontal padding for App Download, FAQ+About, and Footer (no edge-to-edge bleed)
+  // 0. Layout polish: define --container-width & --padding-x cleanly and pad App Download, FAQ+About, and Footer
   if (!document.getElementById('ih-ramadan-layout-fix')) {
     var st = document.createElement('style');
     st.id = 'ih-ramadan-layout-fix';
     st.textContent =
-      'main section > div[class*="max-w-"], main > div > section[class*="grid"], footer > div[class*="max-w-"] {' +
-      '  max-width: 1140px !important; margin-inline: auto !important; padding-inline: 24px !important; box-sizing: border-box !important;' +
+      ':root { --container-width: 1140px; --padding-x: 28px; }' +
+      'div[class*="max-w-[--container-width]"], section[class*="max-w-[--container-width]"], div[data-nosnippet="true"] > div[class*="mx-auto"], footer > div[class*="mx-auto"] {' +
+      '  max-width: 1140px !important; margin-inline: auto !important; padding-inline: 28px !important; box-sizing: border-box !important;' +
       '}' +
       'footer { padding-inline: 24px !important; box-sizing: border-box !important; }' +
       'a[href*="prayer-"] { white-space: nowrap !important; max-width: none !important; overflow: visible !important; text-overflow: clip !important; padding-inline: 20px !important; }';
