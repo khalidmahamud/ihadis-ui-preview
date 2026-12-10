@@ -236,7 +236,14 @@
       if (!duaIntro) {
         duaIntro = document.createElement('p');
         duaIntro.id = 'ih-dua-intro';
-        duaIntro.className = 'text-body text-subtitle-color mt-2';
+        duaIntro.className = 'text-body text-subtitle-color';
+        duaIntro.style.cssText = 'margin:6px 0 14px;display:block;width:100%;';
+        var duaParent = duaH2.parentElement;
+        if (duaParent && duaParent.tagName === 'DIV') {
+          duaParent.style.flexDirection = 'column';
+          duaParent.style.alignItems = 'flex-start';
+          duaParent.style.gap = '6px';
+        }
         duaH2.insertAdjacentElement('afterend', duaIntro);
       }
       duaIntro.textContent = tpl.ramadan_dua.intro;
@@ -276,16 +283,17 @@
     }
   }
 
-  // 8. FAQ section (<details> accordions — preserve exact live Tailwind markup!)
+  // 8. FAQ section (<details> accordions — preserve exact live Tailwind markup & fix alignment!)
   var detailsList = Array.prototype.slice.call(document.querySelectorAll('main details'));
   if (detailsList.length > 0 && tpl.faq) {
     var faqParent = detailsList[0].parentElement;
     var sampleDetail = detailsList[0].cloneNode(true);
-    var faqs = [
-      [tpl.faq.q1, tpl.faq.a1],
-      [tpl.faq.q2, tpl.faq.a2],
-      [tpl.faq.q3, tpl.faq.a3]
-    ].filter(function (pair) { return pair[0] && pair[1]; });
+    var faqs = [];
+    for (var fi = 1; fi <= 12; fi++) {
+      var qv = tpl.faq['q' + fi];
+      var av = tpl.faq['a' + fi];
+      if (qv && av) faqs.push([qv, av]);
+    }
 
     if (faqParent && faqs.length > 0) {
       detailsList.forEach(function (d) { d.remove(); });
@@ -293,10 +301,20 @@
         var d = sampleDetail.cloneNode(true);
         if (idx === 0) d.setAttribute('open', '');
         else d.removeAttribute('open');
-        var qEl = d.querySelector('summary h3, summary span, summary');
-        if (qEl) qEl.textContent = pair[0];
-        // Answer container: first element after <summary>
         var sum = d.querySelector('summary');
+        if (sum) {
+          sum.classList.remove('justify-end');
+          sum.classList.add('justify-between');
+          sum.style.justifyContent = 'space-between';
+          sum.style.textAlign = 'start';
+        }
+        var qEl = d.querySelector('summary h3, summary span, summary');
+        if (qEl) {
+          qEl.textContent = pair[0];
+          qEl.style.flex = '1 1 auto';
+          qEl.style.textAlign = 'start';
+        }
+        // Answer container: first element after <summary>
         var ansEl = sum ? sum.nextElementSibling : null;
         if (ansEl) {
           var ansP = ansEl.querySelector('p');
@@ -308,7 +326,7 @@
     }
   }
 
-  // 9. About / Overview section (last live card section inside <main>)
+  // 9. About / Overview section (last live card section inside <main> — multi-paragraph!)
   var aboutCards = Array.prototype.slice.call(document.querySelectorAll('main div.bg-card-bg.p-5, main div[class*="bg-card-bg"][class*="p-5"]'));
   if (aboutCards.length > 0 && tpl.overview) {
     var aboutBox = aboutCards[aboutCards.length - 1];
@@ -318,31 +336,33 @@
       aboutH2.textContent = tpl.overview.heading;
     }
     aboutBox.innerHTML = '';
-    if (tpl.overview.body) {
-      var p1 = document.createElement('p');
-      p1.textContent = tpl.overview.body;
-      aboutBox.appendChild(p1);
+    function appendParas(container, text) {
+      if (!text) return;
+      String(text).split(/\n\n+/).forEach(function (chunk) {
+        var c = chunk.trim();
+        if (!c) return;
+        var p = document.createElement('p');
+        p.textContent = c;
+        container.appendChild(p);
+      });
     }
+    appendParas(aboutBox, tpl.overview.body);
     if (tpl.city_content && tpl.city_content.heading) {
       var h3 = document.createElement('h3');
       h3.className = 'text-heading-6 font-bold text-pure-color pt-2';
       h3.textContent = tpl.city_content.heading;
       aboutBox.appendChild(h3);
     }
-    if (tpl.city_content && tpl.city_content.body) {
-      var p2 = document.createElement('p');
-      p2.textContent = tpl.city_content.body;
-      aboutBox.appendChild(p2);
-    }
+    appendParas(aboutBox, tpl.city_content && tpl.city_content.body);
   }
 
-  // 10. Subtle top-of-main template switcher bar (data-no-kp="true")
+  // 10. Subtle template switcher bar placed cleanly ABOVE Breadcrumb (below fixed header, zero overlap!)
   var mainEl = document.querySelector('main');
   if (mainEl && !document.getElementById('ih-tpl-bar')) {
     var bar = document.createElement('div');
     bar.id = 'ih-tpl-bar';
     bar.setAttribute('data-no-kp', 'true');
-    bar.style.cssText = 'max-width:1120px;margin:10px auto 0;padding:8px 14px;border-radius:12px;background:#0f172a;color:#f8fafc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:500 12.5px/1.3 Poppins,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.12);';
+    bar.style.cssText = 'width:100%;max-width:1040px;margin:0 auto 14px;padding:8px 14px;border-radius:12px;background:#0f172a;color:#f8fafc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:500 12.5px/1.3 Poppins,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.12);position:relative;z-index:5;';
 
     var badgeBg = isCustom ? '#15803d' : '#b45309';
     var badgeTxt = isCustom
@@ -402,6 +422,13 @@
     right.appendChild(expLink);
     bar.appendChild(left);
     bar.appendChild(right);
-    mainEl.insertAdjacentElement('afterbegin', bar);
+    if (bcNav) {
+      bcNav.insertAdjacentElement('beforebegin', bar);
+    } else if (h1) {
+      h1.insertAdjacentElement('beforebegin', bar);
+    } else {
+      bar.style.marginTop = '88px';
+      mainEl.insertAdjacentElement('afterbegin', bar);
+    }
   }
 })();

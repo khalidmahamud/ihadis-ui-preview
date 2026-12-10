@@ -131,6 +131,16 @@
           }
         }
 
+        function fmtParas(txt) {
+          return String(txt || '').split(/\n\n+/).map(p => `<p style="margin:0 0 10px;">${esc(p.trim())}</p>`).join('');
+        }
+        const faqItems = [];
+        for (let i = 1; i <= 12; i++) {
+          if (obj.faq['q' + i] && obj.faq['a' + i]) {
+            faqItems.push(`<details ${i === 1 ? 'open' : ''}><summary><span>${esc(obj.faq['q' + i])}</span></summary><p>${esc(obj.faq['a' + i])}</p></details>`);
+          }
+        }
+
         app.innerHTML = `
           <div class="meta-bar" data-no-kp="true">
             <div class="meta-card">
@@ -148,16 +158,14 @@
             <p>${esc(obj.hero.subtitle)}</p>
           </section>
           <div class="grid">
-            <section class="card"><h2>${esc(obj.city_content.heading)}</h2><p>${esc(obj.city_content.body)}</p></section>
-            <section class="card"><h2>${esc(obj.overview.heading)}</h2><p>${esc(obj.overview.body)}</p></section>
+            <section class="card"><h2>${esc(obj.city_content.heading)}</h2>${fmtParas(obj.city_content.body)}</section>
+            <section class="card"><h2>${esc(obj.overview.heading)}</h2>${fmtParas(obj.overview.body)}</section>
             <section class="card"><h2>${esc(obj.ramadan_calendar.heading)}</h2><p>${esc(obj.ramadan_calendar.intro)}</p></section>
             <section class="card"><h2>${esc(obj.ramadan_dua.heading)}</h2><p>${esc(obj.ramadan_dua.intro)}</p></section>
           </div>
           <section class="faq-card">
-            <h2>FAQ (3 KP-Verified Items)</h2>
-            <details open><summary><span>${esc(obj.faq.q1)}</span></summary><p>${esc(obj.faq.a1)}</p></details>
-            <details><summary><span>${esc(obj.faq.q2)}</span></summary><p>${esc(obj.faq.a2)}</p></details>
-            <details><summary><span>${esc(obj.faq.q3)}</span></summary><p>${esc(obj.faq.a3)}</p></details>
+            <h2>FAQ (${faqItems.length} KP-Verified Items)</h2>
+            ${faqItems.join('')}
           </section>
         `;
       }
