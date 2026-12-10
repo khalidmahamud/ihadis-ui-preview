@@ -290,6 +290,16 @@
         outline: 2px solid #f59e0b;
         outline-offset: 2px;
       }
+      /* Fix static preview sticky/fixed header transparency so scrolled content never bleeds through */
+      header.sticky, header.fixed, header[class*="sticky"], header[class*="fixed"] {
+        background-color: rgba(255, 255, 255, 0.97) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+      }
+      /* Collapsible vertical language tray (hidden by default to prevent overlapping page content) */
+      .__kp_lang_wrap { display: none; justify-content: flex-end; }
+      .__kp_lang_wrap.open { display: flex; }
     `;
     document.head.appendChild(style);
   }
@@ -529,7 +539,7 @@
       const cls = fn === curFn ? ' class="active"' : '';
       links += `<a href="${fn}${qs}"${cls}>${lc.toUpperCase()}</a>`;
     }
-    return `<div style="display:flex;justify-content:${IS_RTL ? 'flex-start' : 'flex-end'};" data-no-kp="true"><div class="__kp_lang_tray" data-no-kp="true">${links}</div></div>`;
+    return `<div class="__kp_lang_wrap" id="__kp_lang_wrap" style="justify-content:${IS_RTL ? 'flex-start' : 'flex-end'};" data-no-kp="true"><div class="__kp_lang_tray" data-no-kp="true">${links}</div></div>`;
   }
   /* __IH_LANG_TRAY_END__ */
 
@@ -537,6 +547,7 @@
     injectStyles();
     if (document.getElementById('__ih_kp_root')) return;
 
+    const langTrayHtml = buildLangTrayHtml();
     const root = document.createElement('div');
     root.id = '__ih_kp_root';
     root.className = '__kp_ui_root';
@@ -555,8 +566,9 @@
         </div>
         <div class="__kp_p_body" id="__kp_p_body"></div>
       </div>
-      ${buildLangTrayHtml()}
+      ${langTrayHtml}
       <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+        ${langTrayHtml ? `<button type="button" class="__kp_toggle_btn" id="__kp_lang_btn" aria-expanded="false" style="padding:8px 11px;background:#1e293b;" title="Switch preview language or return to Portal"><span>${LANG.toUpperCase()} &#9652;</span></button>` : ''}
         <button type="button" class="__kp_toggle_btn" id="__kp_panel_btn" style="display:none;padding:9px 12px;background:#1e293b;" title="Open or collapse Keyword & SV Inspector panel">
           <span>Inspector</span>
         </button>
@@ -570,9 +582,25 @@
 
     const btn = document.getElementById('__kp_toggle_btn');
     const panelBtn = document.getElementById('__kp_panel_btn');
+    const langBtn = document.getElementById('__kp_lang_btn');
+    const langWrap = document.getElementById('__kp_lang_wrap');
     const txt = document.getElementById('__kp_btn_txt');
     const panel = document.getElementById('__kp_panel');
     const closeBtn = document.getElementById('__kp_close_btn');
+
+    if (langBtn && langWrap) {
+      langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = langWrap.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!langWrap.contains(e.target) && e.target !== langBtn) {
+          langWrap.classList.remove('open');
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
 
     function setEnabled(state) {
       enabled = state;
