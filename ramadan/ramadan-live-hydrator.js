@@ -1,0 +1,407 @@
+/**
+ * iHadis Ramadan Live-Replica Template Hydrator
+ * Dynamically hydrates exact live-replica ramadan-country-{lang}.html and
+ * ramadan-city-{lang}.html pages with any of the 610 KP-verified CSV templates
+ * (Top 20 Countries, Top 100 Cities, or Generic Fallback auto-filled for any
+ * clicked country/city on the Ramadan Hub).
+ *
+ * Runs synchronously before kp-indicator.js (defer) so SEO keyword badges
+ * automatically scan the hydrated DOM.
+ */
+(function () {
+  var D = window.IH_RAMADAN_TEMPLATES;
+  if (!D) return;
+
+  var path = (window.location.pathname || '').toLowerCase();
+  var m = path.match(/ramadan-(country|city)-(bn|en|ar|ur|id)\.html$/);
+  if (!m) return;
+
+  var mode = m[1]; // 'country' | 'city'
+  var lang = m[2]; // 'bn' | 'en' | 'ar' | 'ur' | 'id'
+
+  var FLAGSHIP_COUNTRY = {
+    bn: 'bangladesh',
+    en: 'bangladesh',
+    ar: 'saudi-arabia',
+    ur: 'pakistan',
+    id: 'indonesia'
+  };
+  var FLAGSHIP_CITY = {
+    bn: ['bangladesh', 'dhaka'],
+    en: ['india', 'hyderabad'],
+    ar: ['saudi-arabia', 'riyadh'],
+    ur: ['pakistan', 'karachi'],
+    id: ['indonesia', 'jakarta']
+  };
+
+  var params = new URLSearchParams(window.location.search || '');
+  var qCountry = (params.get('country') || '').trim().toLowerCase();
+  var qCity = (params.get('city') || '').trim().toLowerCase();
+  var qLabel = (params.get('label') || '').trim();
+
+  var countrySlug = qCountry || (mode === 'city' ? FLAGSHIP_CITY[lang][0] : FLAGSHIP_COUNTRY[lang]);
+  var citySlug = qCity || (mode === 'city' ? FLAGSHIP_CITY[lang][1] : '');
+
+  function slugToTitle(slug) {
+    if (!slug) return '';
+    return slug.split('-').map(function (w) {
+      if (!w) return '';
+      if (w === 'uae') return 'UAE';
+      if (w === 'uk') return 'UK';
+      if (w === 'usa') return 'USA';
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
+  var countryLabel = (mode === 'country' && qLabel) ? qLabel : slugToTitle(countrySlug);
+  var cityLabel = (mode === 'city' && qLabel) ? qLabel : slugToTitle(citySlug);
+
+  function fillPlaceholders(str) {
+    if (typeof str !== 'string') return str;
+    return str
+      .replace(/\{country\}/g, countryLabel)
+      .replace(/\{city\}/g, cityLabel || countryLabel)
+      .replace(/\{timezone\}/g, 'Local Time');
+  }
+
+  function cloneAndFill(obj) {
+    var out = {};
+    for (var k in obj) {
+      if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+      var v = obj[k];
+      if (v && typeof v === 'object') {
+        out[k] = cloneAndFill(v);
+      } else {
+        out[k] = fillPlaceholders(v);
+      }
+    }
+    return out;
+  }
+
+  var tpl = null;
+  var isCustom = false;
+  if (mode === 'country') {
+    var cKey = lang + '|' + countrySlug;
+    if (D.countries && D.countries[cKey]) {
+      tpl = D.countries[cKey];
+      isCustom = true;
+    } else if (D.countries && D.countries[lang + '|default']) {
+      tpl = cloneAndFill(D.countries[lang + '|default']);
+      isCustom = false;
+    }
+  } else {
+    var ciKey = lang + '|' + countrySlug + '|' + citySlug;
+    if (D.cities && D.cities[ciKey]) {
+      tpl = D.cities[ciKey];
+      isCustom = true;
+    } else if (D.cities && D.cities[lang + '|default|default']) {
+      tpl = cloneAndFill(D.cities[lang + '|default|default']);
+      isCustom = false;
+    }
+  }
+  if (!tpl) return;
+
+  // 1. Meta title & description
+  if (tpl.meta && tpl.meta.title) document.title = tpl.meta.title;
+  if (tpl.meta && tpl.meta.description) {
+    var mDesc = document.querySelector('meta[name="description"]');
+    if (mDesc) mDesc.setAttribute('content', tpl.meta.description);
+  }
+
+  // 2. Hero H1 & subtitle
+  var h1 = document.querySelector('h1');
+  if (h1 && tpl.hero) {
+    if (tpl.hero.h1) h1.textContent = tpl.hero.h1;
+    if (tpl.hero.subtitle) {
+      var sub = document.getElementById('ih-hero-subtitle');
+      if (!sub) {
+        sub = document.createElement('p');
+        sub.id = 'ih-hero-subtitle';
+        sub.className = 'max-w-[740px] text-center text-body text-subtitle-color mt-2';
+        h1.insertAdjacentElement('afterend', sub);
+      }
+      sub.textContent = tpl.hero.subtitle;
+    }
+  }
+
+  // 3. Breadcrumb update
+  var bcNav = document.querySelector('nav[aria-label="Breadcrumb"], nav[aria-label*="bread" i]');
+  if (bcNav) {
+    var items = bcNav.querySelectorAll('ol > li');
+    var links = bcNav.querySelectorAll('a');
+    if (links.length >= 1) {
+      links[0].setAttribute('href', '../../homepage/live-match/homepage-live-' + lang + '.html');
+    }
+    if (links.length >= 2) {
+      links[1].setAttribute('href', 'ramadan-hub-' + lang + '.html');
+    }
+    if (mode === 'country') {
+      if (items.length > 0) {
+        var lastLi = items[items.length - 1];
+        if (!lastLi.querySelector('a')) lastLi.textContent = countryLabel;
+      }
+    } else {
+      if (links.length >= 3) {
+        links[2].textContent = countryLabel;
+        links[2].setAttribute('href', 'ramadan-country-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '&label=' + encodeURIComponent(countryLabel));
+      }
+      if (items.length > 0) {
+        var lastCityLi = items[items.length - 1];
+        if (!lastCityLi.querySelector('a')) lastCityLi.textContent = cityLabel;
+      }
+    }
+  }
+
+  // 4. Calendar section (H2 right above/before the main <table>)
+  var mainTable = document.querySelector('main table, table');
+  if (mainTable && tpl.ramadan_calendar) {
+    var calContainer = mainTable.closest('section') || mainTable.parentElement;
+    var calH2 = calContainer ? calContainer.querySelector('h2') : null;
+    if (!calH2) {
+      // fallback: find second H2 in main
+      var allH2 = document.querySelectorAll('main h2');
+      if (allH2.length >= 2) calH2 = allH2[1];
+    }
+    if (calH2) {
+      if (tpl.ramadan_calendar.heading) calH2.textContent = tpl.ramadan_calendar.heading;
+      if (tpl.ramadan_calendar.intro) {
+        var nextP = calH2.nextElementSibling;
+        if (nextP && nextP.tagName === 'P') {
+          nextP.textContent = tpl.ramadan_calendar.intro;
+        } else {
+          var p = document.createElement('p');
+          p.className = 'text-base text-subtitle-color tablet:text-lg';
+          p.textContent = tpl.ramadan_calendar.intro;
+          calH2.insertAdjacentElement('afterend', p);
+        }
+      }
+    }
+  }
+
+  // 5. Country page: dynamically hydrate city table rows when viewing a non-flagship country
+  if (mode === 'country' && mainTable && countrySlug !== FLAGSHIP_COUNTRY[lang]) {
+    var tbody = mainTable.querySelector('tbody');
+    if (tbody) {
+      var sampleTr = tbody.querySelector('tr');
+      var matchingCities = (D.cityList || []).filter(function (c) {
+        return c.indexOf(countrySlug + '|') === 0;
+      });
+      if (sampleTr) {
+        var trTemplate = sampleTr.cloneNode(true);
+        tbody.innerHTML = '';
+        if (matchingCities.length > 0) {
+          matchingCities.forEach(function (pair) {
+            var cSlug = pair.split('|')[1];
+            var cName = slugToTitle(cSlug);
+            var tr = trTemplate.cloneNode(true);
+            var a = tr.querySelector('a');
+            if (a) {
+              a.textContent = cName;
+              a.setAttribute('href', 'ramadan-city-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '&city=' + encodeURIComponent(cSlug) + '&label=' + encodeURIComponent(cName));
+              a.setAttribute('title', cName + ' Ramadan Calendar 2027');
+              a.setAttribute('aria-label', cName + ' Ramadan Calendar 2027');
+              a.removeAttribute('target');
+            }
+            tbody.appendChild(tr);
+          });
+        } else {
+          // Generic fallback country: show 1 representative row linking to generic city template
+          var tr = trTemplate.cloneNode(true);
+          var a = tr.querySelector('a');
+          if (a) {
+            a.textContent = countryLabel + ' (Capital / Main City)';
+            a.setAttribute('href', 'ramadan-city-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '&city=main-city&label=' + encodeURIComponent(countryLabel));
+            a.removeAttribute('target');
+          }
+          tbody.appendChild(tr);
+        }
+      }
+    }
+  }
+
+  // 6. Dua section (H2 right above the 4-card grid of Duas)
+  var allMainH2s = Array.prototype.slice.call(document.querySelectorAll('main h2'));
+  var duaH2 = null;
+  for (var i = 0; i < allMainH2s.length; i++) {
+    var t = (allMainH2s[i].textContent || '').toLowerCase();
+    if (t.indexOf('dua') !== -1 || t.indexOf('doa') !== -1 || t.indexOf('দোয়া') !== -1 || t.indexOf('دعاء') !== -1 || t.indexOf('دعائیں') !== -1 || t.indexOf('أدعية') !== -1 || t.indexOf('الأدعية') !== -1 || t.indexOf('دعا') !== -1) {
+      duaH2 = allMainH2s[i];
+      break;
+    }
+  }
+  if (duaH2 && tpl.ramadan_dua) {
+    if (tpl.ramadan_dua.heading) duaH2.textContent = tpl.ramadan_dua.heading;
+    if (tpl.ramadan_dua.intro) {
+      var duaIntro = document.getElementById('ih-dua-intro');
+      if (!duaIntro) {
+        duaIntro = document.createElement('p');
+        duaIntro.id = 'ih-dua-intro';
+        duaIntro.className = 'text-body text-subtitle-color mt-2';
+        duaH2.insertAdjacentElement('afterend', duaIntro);
+      }
+      duaIntro.textContent = tpl.ramadan_dua.intro;
+    }
+  }
+
+  // 7. City page: dynamically hydrate Nearby Cities cards when viewing a non-flagship city
+  if (mode === 'city' && (countrySlug !== FLAGSHIP_CITY[lang][0] || citySlug !== FLAGSHIP_CITY[lang][1])) {
+    var siblingCities = (D.cityList || []).filter(function (c) {
+      return c.indexOf(countrySlug + '|') === 0 && c !== (countrySlug + '|' + citySlug);
+    });
+    // Find links pointing to ramadan-city- inside main
+    var nearbyLinks = Array.prototype.slice.call(document.querySelectorAll('main a[href*="ramadan-city-"]'));
+    if (nearbyLinks.length > 0 && siblingCities.length > 0) {
+      var parentGrid = nearbyLinks[0].parentElement;
+      if (parentGrid) {
+        var sampleCard = nearbyLinks[0].cloneNode(true);
+        // Replace existing sibling links in that container
+        nearbyLinks.forEach(function (el) {
+          if (el.parentElement === parentGrid) el.remove();
+        });
+        siblingCities.slice(0, 12).forEach(function (pair) {
+          var sSlug = pair.split('|')[1];
+          var sName = slugToTitle(sSlug);
+          var card = sampleCard.cloneNode(true);
+          card.setAttribute('href', 'ramadan-city-' + lang + '.html?country=' + encodeURIComponent(countrySlug) + '&city=' + encodeURIComponent(sSlug) + '&label=' + encodeURIComponent(sName));
+          card.removeAttribute('target');
+          var titleEl = card.querySelector('h3, h4, span, p, div');
+          if (titleEl) {
+            titleEl.textContent = sName;
+          } else {
+            card.textContent = sName;
+          }
+          parentGrid.appendChild(card);
+        });
+      }
+    }
+  }
+
+  // 8. FAQ section (<details> accordions — preserve exact live Tailwind markup!)
+  var detailsList = Array.prototype.slice.call(document.querySelectorAll('main details'));
+  if (detailsList.length > 0 && tpl.faq) {
+    var faqParent = detailsList[0].parentElement;
+    var sampleDetail = detailsList[0].cloneNode(true);
+    var faqs = [
+      [tpl.faq.q1, tpl.faq.a1],
+      [tpl.faq.q2, tpl.faq.a2],
+      [tpl.faq.q3, tpl.faq.a3]
+    ].filter(function (pair) { return pair[0] && pair[1]; });
+
+    if (faqParent && faqs.length > 0) {
+      detailsList.forEach(function (d) { d.remove(); });
+      faqs.forEach(function (pair, idx) {
+        var d = sampleDetail.cloneNode(true);
+        if (idx === 0) d.setAttribute('open', '');
+        else d.removeAttribute('open');
+        var qEl = d.querySelector('summary h3, summary span, summary');
+        if (qEl) qEl.textContent = pair[0];
+        // Answer container: first element after <summary>
+        var sum = d.querySelector('summary');
+        var ansEl = sum ? sum.nextElementSibling : null;
+        if (ansEl) {
+          var ansP = ansEl.querySelector('p');
+          if (ansP) ansP.textContent = pair[1];
+          else ansEl.textContent = pair[1];
+        }
+        faqParent.appendChild(d);
+      });
+    }
+  }
+
+  // 9. About / Overview section (last live card section inside <main>)
+  var aboutCards = Array.prototype.slice.call(document.querySelectorAll('main div.bg-card-bg.p-5, main div[class*="bg-card-bg"][class*="p-5"]'));
+  if (aboutCards.length > 0 && tpl.overview) {
+    var aboutBox = aboutCards[aboutCards.length - 1];
+    var aboutSec = aboutBox.closest('section') || aboutBox.parentElement;
+    var aboutH2 = aboutSec ? aboutSec.querySelector('h2') : null;
+    if (aboutH2 && tpl.overview.heading) {
+      aboutH2.textContent = tpl.overview.heading;
+    }
+    aboutBox.innerHTML = '';
+    if (tpl.overview.body) {
+      var p1 = document.createElement('p');
+      p1.textContent = tpl.overview.body;
+      aboutBox.appendChild(p1);
+    }
+    if (tpl.city_content && tpl.city_content.heading) {
+      var h3 = document.createElement('h3');
+      h3.className = 'text-heading-6 font-bold text-pure-color pt-2';
+      h3.textContent = tpl.city_content.heading;
+      aboutBox.appendChild(h3);
+    }
+    if (tpl.city_content && tpl.city_content.body) {
+      var p2 = document.createElement('p');
+      p2.textContent = tpl.city_content.body;
+      aboutBox.appendChild(p2);
+    }
+  }
+
+  // 10. Subtle top-of-main template switcher bar (data-no-kp="true")
+  var mainEl = document.querySelector('main');
+  if (mainEl && !document.getElementById('ih-tpl-bar')) {
+    var bar = document.createElement('div');
+    bar.id = 'ih-tpl-bar';
+    bar.setAttribute('data-no-kp', 'true');
+    bar.style.cssText = 'max-width:1120px;margin:10px auto 0;padding:8px 14px;border-radius:12px;background:#0f172a;color:#f8fafc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:500 12.5px/1.3 Poppins,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.12);';
+
+    var badgeBg = isCustom ? '#15803d' : '#b45309';
+    var badgeTxt = isCustom
+      ? (mode === 'country' ? 'Custom Top-20 Country Template' : 'Custom Top-100 City Template')
+      : ('Generic Fallback Template (auto-filled for ' + (mode === 'city' ? cityLabel : countryLabel) + ')');
+
+    var left = document.createElement('div');
+    left.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;';
+    left.innerHTML =
+      '<a href="ramadan-hub-' + lang + '.html" style="color:#94a3b8;text-decoration:none;font-weight:600;">&larr; Ramadan Hub</a>' +
+      '<span style="color:#475569;">|</span>' +
+      '<span style="background:' + badgeBg + ';color:#fff;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;">' + badgeTxt + '</span>' +
+      '<span style="color:#cbd5e1;font-size:11.5px;">section_id=2 · site_id=1 · template_id=1</span>';
+
+    var right = document.createElement('div');
+    right.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;';
+
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Switch Template Location');
+    sel.style.cssText = 'background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:999px;padding:4px 10px;font:600 12px/1.2 Poppins,sans-serif;cursor:pointer;';
+
+    var list = mode === 'country' ? (D.countryList || []) : (D.cityList || []);
+    var currentVal = mode === 'country' ? countrySlug : (countrySlug + '|' + citySlug);
+    if (!isCustom) {
+      var curOpt = document.createElement('option');
+      curOpt.value = currentVal;
+      curOpt.textContent = (mode === 'city' ? (countryLabel + ' / ' + cityLabel) : countryLabel) + ' (Generic)';
+      curOpt.selected = true;
+      sel.appendChild(curOpt);
+    }
+    list.forEach(function (item) {
+      if (item === 'default' || item === 'default|default') return;
+      var opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = mode === 'city'
+        ? item.split('|').map(slugToTitle).join(' / ')
+        : slugToTitle(item);
+      if (item === currentVal) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', function () {
+      var v = sel.value;
+      if (mode === 'country') {
+        window.location.href = 'ramadan-country-' + lang + '.html?country=' + encodeURIComponent(v) + '&label=' + encodeURIComponent(slugToTitle(v));
+      } else {
+        var parts = v.split('|');
+        window.location.href = 'ramadan-city-' + lang + '.html?country=' + encodeURIComponent(parts[0]) + '&city=' + encodeURIComponent(parts[1]) + '&label=' + encodeURIComponent(slugToTitle(parts[1]));
+      }
+    });
+
+    var expLink = document.createElement('a');
+    expLink.href = '../template-explorer.html?mode=' + mode + '&lang=' + lang + '&loc=' + encodeURIComponent(isCustom ? currentVal : (mode === 'city' ? 'default|default' : 'default'));
+    expLink.style.cssText = 'color:#86efac;text-decoration:none;font-weight:600;font-size:12px;';
+    expLink.textContent = 'CSV Explorer ↗';
+
+    right.appendChild(sel);
+    right.appendChild(expLink);
+    bar.appendChild(left);
+    bar.appendChild(right);
+    mainEl.insertAdjacentElement('afterbegin', bar);
+  }
+})();

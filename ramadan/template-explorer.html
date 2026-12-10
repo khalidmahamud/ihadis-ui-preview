@@ -55,6 +55,7 @@
           <option value="id">ID (Indonesia)</option>
         </select>
         <select id="selLoc" aria-label="Location"></select>
+        <a id="openLiveBtn" class="pill-btn active" href="live-match/ramadan-city-en.html" style="text-decoration:none;">Open Live-Replica Page &#8599;</a>
       </div>
     </div>
   </div>
@@ -68,9 +69,22 @@
       const btnCountry = document.getElementById('btnCountry');
       const selLang = document.getElementById('selLang');
       const selLoc = document.getElementById('selLoc');
+      const openLiveBtn = document.getElementById('openLiveBtn');
       const app = document.getElementById('app');
 
-      function populateLocs() {
+      const initParams = new URLSearchParams(window.location.search || '');
+      if (initParams.get('mode') === 'country') {
+        mode = 'country';
+        btnCountry.classList.add('active');
+        btnCity.classList.remove('active');
+      }
+      const initLang = initParams.get('lang');
+      if (initLang && ['en','bn','ar','ur','id'].includes(initLang)) {
+        selLang.value = initLang;
+      }
+      const initLoc = initParams.get('loc') || '';
+
+      function populateLocs(preferredLoc) {
         selLoc.innerHTML = '';
         const list = mode === 'city' ? D.cityList : D.countryList;
         for (const item of list) {
@@ -81,8 +95,9 @@
             : (mode === 'city' ? item.replace('|', ' / ') : item);
           selLoc.appendChild(opt);
         }
-        // Default to bangladesh/dhaka or bangladesh
-        const pref = mode === 'city' ? 'bangladesh|dhaka' : 'bangladesh';
+        const pref = (preferredLoc && list.includes(preferredLoc))
+          ? preferredLoc
+          : (mode === 'city' ? 'bangladesh|dhaka' : 'bangladesh');
         if (list.includes(pref)) selLoc.value = pref;
       }
 
@@ -105,6 +120,16 @@
         document.title = obj.meta.title;
         const mEl = document.querySelector('meta[name="description"]');
         if (mEl) mEl.setAttribute('content', obj.meta.description);
+
+        if (openLiveBtn) {
+          if (mode === 'country') {
+            const cSlug = loc === 'default' ? 'nepal' : loc;
+            openLiveBtn.href = `live-match/ramadan-country-${lang}.html?country=${encodeURIComponent(cSlug)}`;
+          } else {
+            const parts = loc === 'default|default' ? ['nepal', 'kathmandu'] : loc.split('|');
+            openLiveBtn.href = `live-match/ramadan-city-${lang}.html?country=${encodeURIComponent(parts[0])}&city=${encodeURIComponent(parts[1])}`;
+          }
+        }
 
         app.innerHTML = `
           <div class="meta-bar" data-no-kp="true">
@@ -142,7 +167,7 @@
       selLang.addEventListener('change', render);
       selLoc.addEventListener('change', render);
 
-      populateLocs();
+      populateLocs(initLoc);
       render();
     })();
   </script>
