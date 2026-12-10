@@ -56,6 +56,18 @@
   var countryLabel = (mode === 'country' && qLabel) ? qLabel : slugToTitle(countrySlug);
   var cityLabel = (mode === 'city' && qLabel) ? qLabel : slugToTitle(citySlug);
 
+  // Sync in-page language switcher links (header dropdown) to preserve country & city across languages (exact live ihadis.com behavior!)
+  var langLinks = document.querySelectorAll('a[hreflang]');
+  if (langLinks.length > 0) {
+    var keepQs = '?country=' + encodeURIComponent(countrySlug) + (mode === 'city' ? '&city=' + encodeURIComponent(citySlug) : '');
+    langLinks.forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (/^ramadan-(country|city)-[a-z]{2}\.html$/i.test(h)) {
+        a.setAttribute('href', h + keepQs);
+      }
+    });
+  }
+
   function fillPlaceholders(str) {
     if (typeof str !== 'string') return str;
     return str

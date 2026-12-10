@@ -508,10 +508,26 @@
     }
     if (!entry) return '';
     const curFn = p.split('/').pop();
+    const sp = new URLSearchParams(location.search || '');
+    const keep = new URLSearchParams();
+    const rmMatch = curFn.match(/^ramadan-(country|city)-(bn|en|ar|ur|id)\.html$/);
+    if (rmMatch) {
+      const rmMode = rmMatch[1];
+      const rmLang = rmMatch[2];
+      const defCountry = { bn: 'bangladesh', en: 'bangladesh', ar: 'saudi-arabia', ur: 'pakistan', id: 'indonesia' }[rmLang];
+      const defCity = { bn: ['bangladesh', 'dhaka'], en: ['india', 'hyderabad'], ar: ['saudi-arabia', 'riyadh'], ur: ['pakistan', 'karachi'], id: ['indonesia', 'jakarta'] }[rmLang];
+      const cVal = sp.get('country') || (rmMode === 'city' ? defCity[0] : defCountry);
+      if (cVal) keep.set('country', cVal);
+      if (rmMode === 'city') {
+        const ciVal = sp.get('city') || defCity[1];
+        if (ciVal) keep.set('city', ciVal);
+      }
+    }
+    const qs = keep.toString() ? ('?' + keep.toString()) : '';
     let links = `<a href="${entry.p}">Portal</a>`;
     for (const [lc, fn] of entry.l) {
       const cls = fn === curFn ? ' class="active"' : '';
-      links += `<a href="${fn}"${cls}>${lc.toUpperCase()}</a>`;
+      links += `<a href="${fn}${qs}"${cls}>${lc.toUpperCase()}</a>`;
     }
     return `<div style="display:flex;justify-content:${IS_RTL ? 'flex-start' : 'flex-end'};" data-no-kp="true"><div class="__kp_lang_tray" data-no-kp="true">${links}</div></div>`;
   }
