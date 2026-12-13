@@ -690,36 +690,27 @@
 <next-route-announcer style="position: absolute;"></next-route-announcer>
 <script data-kp-lang="bn" data-kp-page="homepage" defer="" src="../../shared-assets/kp-indicator.js"></script>
 
+<style id="ih-video-seo-style">
+#ih-featured-card .ih-slide[hidden],
+#ih-featured-card .ih-feat-panel[hidden] { display: none !important; }
+#ih-featured-card .ih-slide { animation: ihFadeIn 0.22s ease; }
+@keyframes ihFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
 <script id="ih-video-seo-interactive">
 (function(){
-  // 1. Featured Hadith / Ayah / Dua 3-Tab + Slider
   var card = document.getElementById('ih-featured-card');
   if (card) {
     var tabs = card.querySelectorAll('.ih-feat-tab');
     var panels = card.querySelectorAll('.ih-feat-panel');
-    tabs.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var idx = btn.getAttribute('data-tab-idx');
-        tabs.forEach(function(b) {
-          var isSel = b.getAttribute('data-tab-idx') === idx;
-          b.setAttribute('aria-selected', isSel ? 'true' : 'false');
-          b.setAttribute('tabindex', isSel ? '0' : '-1');
-          b.className = 'ih-feat-tab cursor-pointer rounded-full px-3 py-2 text-sm tablet:text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' + (isSel ? 'bg-card-bg font-semibold text-primary shadow-sm' : 'text-subtitle-color-secondary hover:text-primary');
-        });
-        panels.forEach(function(p) {
-          if (p.getAttribute('data-panel-idx') === idx) { p.removeAttribute('hidden'); }
-          else { p.setAttribute('hidden', ''); }
-        });
-      });
-    });
 
     function showSlide(panel, nextIdx) {
       var total = parseInt(panel.getAttribute('data-total-slides') || '1', 10);
       var idx = ((nextIdx % total) + total) % total;
       panel.setAttribute('data-current-slide', String(idx));
       panel.querySelectorAll('.ih-slide').forEach(function(s) {
-        if (parseInt(s.getAttribute('data-slide-idx'), 10) === idx) { s.removeAttribute('hidden'); }
-        else { s.setAttribute('hidden', ''); }
+        var active = parseInt(s.getAttribute('data-slide-idx'), 10) === idx;
+        if (active) { s.removeAttribute('hidden'); s.style.display = 'flex'; }
+        else { s.setAttribute('hidden', ''); s.style.display = 'none'; }
       });
       panel.querySelectorAll('.ih-slide-dot').forEach(function(d) {
         var active = parseInt(d.getAttribute('data-dot-idx'), 10) === idx;
@@ -727,7 +718,28 @@
       });
     }
 
+    function showTab(idx) {
+      tabs.forEach(function(b) {
+        var isSel = b.getAttribute('data-tab-idx') === String(idx);
+        b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        b.setAttribute('tabindex', isSel ? '0' : '-1');
+        b.className = 'ih-feat-tab cursor-pointer rounded-full px-3 py-2 text-sm tablet:text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' + (isSel ? 'bg-card-bg font-semibold text-primary shadow-sm' : 'text-subtitle-color-secondary hover:text-primary');
+      });
+      panels.forEach(function(p) {
+        var isSel = p.getAttribute('data-panel-idx') === String(idx);
+        if (isSel) { p.removeAttribute('hidden'); p.style.display = 'flex'; }
+        else { p.setAttribute('hidden', ''); p.style.display = 'none'; }
+      });
+    }
+
+    tabs.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        showTab(btn.getAttribute('data-tab-idx'));
+      });
+    });
+
     panels.forEach(function(panel) {
+      showSlide(panel, 0);
       var prev = panel.querySelector('.ih-slide-prev');
       var next = panel.querySelector('.ih-slide-next');
       if (prev) prev.addEventListener('click', function() {
@@ -742,9 +754,9 @@
         });
       });
     });
+    showTab(0);
   }
 
-  // 2. Header Other / Ecosystem Dropdown
   document.querySelectorAll('.ih-dropdown-wrap').forEach(function(wrap) {
     var btn = wrap.querySelector('.ih-other-btn');
     var menu = wrap.querySelector('.ih-other-menu');
