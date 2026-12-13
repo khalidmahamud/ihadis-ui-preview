@@ -569,6 +569,7 @@
       ${langTrayHtml}
       <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
         ${langTrayHtml ? `<button type="button" class="__kp_toggle_btn" id="__kp_lang_btn" aria-expanded="false" style="padding:8px 11px;background:#1e293b;" title="Switch preview language or return to Portal"><span>${LANG.toUpperCase()} &#9652;</span></button>` : ''}
+        ${(LANG !== 'en' && LANG !== 'bn') ? `<button type="button" class="__kp_toggle_btn" id="__kp_gloss_btn" aria-pressed="false" style="padding:8px 11px;background:#334155;" title="Show English translation gloss under headings, nav &amp; FAQs for QA review"><span id="__kp_gloss_txt">EN Gloss: OFF</span></button>` : ''}
         <button type="button" class="__kp_toggle_btn" id="__kp_panel_btn" style="display:none;padding:9px 12px;background:#1e293b;" title="Open or collapse Keyword & SV Inspector panel">
           <span>Inspector</span>
         </button>
@@ -584,9 +585,88 @@
     const panelBtn = document.getElementById('__kp_panel_btn');
     const langBtn = document.getElementById('__kp_lang_btn');
     const langWrap = document.getElementById('__kp_lang_wrap');
+    const glossBtn = document.getElementById('__kp_gloss_btn');
+    const glossTxt = document.getElementById('__kp_gloss_txt');
     const txt = document.getElementById('__kp_btn_txt');
     const panel = document.getElementById('__kp_panel');
     const closeBtn = document.getElementById('__kp_close_btn');
+
+    /* EN Translation Gloss Toggle for non-EN/BN QA */
+    let glossOn = false;
+    let enDocCache = null;
+
+    function getEnSiblingUrl() {
+      const p = (location.pathname || '').replace(/\\/g, '/');
+      for (const k of Object.keys(IH_LANG_MAP)) {
+        if (p.endsWith('/' + k) || p === k) {
+          const hit = (IH_LANG_MAP[k].l || []).find(pair => pair[0] === 'en');
+          if (hit) return hit[1] + (location.search || '');
+        }
+      }
+      return null;
+    }
+
+    function clearGloss() {
+      document.querySelectorAll('[data-ih-gloss="1"]').forEach(el => el.remove());
+    }
+
+    function addGlossTag(targetEl, enText, inlineMode) {
+      if (!targetEl || !enText) return;
+      const clean = enText.replace(/\s+/g, ' ').trim();
+      if (!clean || clean.length < 2) return;
+      const tag = document.createElement(inlineMode ? 'span' : 'div');
+      tag.setAttribute('data-ih-gloss', '1');
+      tag.setAttribute('data-no-kp', 'true');
+      tag.setAttribute('dir', 'ltr');
+      tag.style.cssText = inlineMode
+        ? 'display:block;font-size:10px;line-height:1.25;font-weight:500;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:4px;padding:1px 5px;margin-top:2px;text-align:center;max-width:180px;white-space:normal;'
+        : 'display:inline-block;font-size:12px;line-height:1.35;font-weight:500;color:#3730a3;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;padding:2px 8px;margin:4px auto 0;font-family:system-ui,-apple-system,sans-serif;text-align:left;';
+      tag.textContent = 'EN: ' + clean;
+      if (targetEl.nextSibling) targetEl.parentNode.insertBefore(tag, targetEl.nextSibling);
+      else targetEl.parentNode.appendChild(tag);
+    }
+
+    async function applyGloss() {
+      clearGloss();
+      const enUrl = getEnSiblingUrl();
+      if (!enUrl) return;
+      try {
+        if (!enDocCache) {
+          const resp = await fetch(enUrl);
+          if (!resp.ok) return;
+          const html = await resp.text();
+          enDocCache = new DOMParser().parseFromString(html, 'text/html');
+        }
+        const pairs = [
+          ['header ul li', true],
+          ['h1', false],
+          ['h2', false],
+          ['h3', false],
+          ['section h2 + p', false],
+        ];
+        pairs.forEach(([sel, isInline]) => {
+          const curEls = Array.from(document.querySelectorAll(sel)).filter(el => !el.closest('#__ih_kp_root') && el.textContent.trim());
+          const enEls = Array.from(enDocCache.querySelectorAll(sel)).filter(el => el.textContent.trim());
+          const n = Math.min(curEls.length, enEls.length);
+          for (let i = 0; i < n; i++) {
+            addGlossTag(curEls[i], enEls[i].textContent, isInline);
+          }
+        });
+      } catch (err) {
+        console.warn('[kp-indicator] EN Gloss fetch skipped:', err);
+      }
+    }
+
+    if (glossBtn) {
+      glossBtn.addEventListener('click', async () => {
+        glossOn = !glossOn;
+        glossBtn.setAttribute('aria-pressed', glossOn ? 'true' : 'false');
+        glossBtn.style.background = glossOn ? '#4338ca' : '#334155';
+        if (glossTxt) glossTxt.textContent = glossOn ? 'EN Gloss: ON' : 'EN Gloss: OFF';
+        if (glossOn) await applyGloss();
+        else clearGloss();
+      });
+    }
 
     if (langBtn && langWrap) {
       langBtn.addEventListener('click', (e) => {
