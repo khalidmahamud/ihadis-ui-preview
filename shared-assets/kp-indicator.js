@@ -682,6 +682,75 @@
       });
     }
 
+    /* Wire top navbar flag language button to switch preview languages */
+    (function wireHeaderLangButton() {
+      const p = (location.pathname || '').replace(/\\/g, '/');
+      let entry = null;
+      for (const k of Object.keys(IH_LANG_MAP)) {
+        if (p.endsWith('/' + k) || p === k) { entry = IH_LANG_MAP[k]; break; }
+      }
+      if (!entry || !entry.l || !entry.l.length) return;
+      const flagBtn = Array.from(document.querySelectorAll('header button[aria-haspopup="menu"]'))
+        .find(b => b.querySelector('img'));
+      if (!flagBtn) return;
+
+      const curFn = p.split('/').pop();
+      const sp = new URLSearchParams(location.search || '');
+      const keep = new URLSearchParams();
+      const rmMatch = curFn.match(/^ramadan-(country|city)-(bn|en|ar|ur|id)\.html$/);
+      if (rmMatch) {
+        const rmMode = rmMatch[1], rmLang = rmMatch[2];
+        const defCountry = { bn: 'bangladesh', en: 'bangladesh', ar: 'saudi-arabia', ur: 'pakistan', id: 'indonesia' }[rmLang];
+        const defCity = { bn: ['bangladesh', 'dhaka'], en: ['india', 'hyderabad'], ar: ['saudi-arabia', 'riyadh'], ur: ['pakistan', 'karachi'], id: ['indonesia', 'jakarta'] }[rmLang];
+        const cVal = sp.get('country') || (rmMode === 'city' ? defCity[0] : defCountry);
+        if (cVal) keep.set('country', cVal);
+        if (rmMode === 'city') {
+          const ciVal = sp.get('city') || defCity[1];
+          if (ciVal) keep.set('city', ciVal);
+        }
+      }
+      const qs = keep.toString() ? ('?' + keep.toString()) : '';
+      const LANG_LABELS = {
+        en: 'English (EN)', bn: 'বাংলা (BN)', ar: 'العربية (AR)', ur: 'اردو (UR)',
+        id: 'Indonesia (ID)', hi: 'हिन्दी (HI)', ms: 'Melayu (MS)',
+        tr: 'Türkçe (TR)', fr: 'Français (FR)', ru: 'Русский (RU)'
+      };
+
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;display:inline-flex;align-items:center;';
+      flagBtn.parentNode.insertBefore(wrap, flagBtn);
+      wrap.appendChild(flagBtn);
+
+      const menu = document.createElement('div');
+      menu.setAttribute('data-no-kp', 'true');
+      menu.setAttribute('role', 'menu');
+      menu.style.cssText = 'display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:170px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.14);padding:6px;z-index:9999;font-family:system-ui,-apple-system,sans-serif;';
+      entry.l.forEach(([lc, fn]) => {
+        const a = document.createElement('a');
+        a.href = fn + qs;
+        const active = (fn === curFn);
+        a.textContent = LANG_LABELS[lc] || lc.toUpperCase();
+        a.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;font-size:13px;text-decoration:none;font-weight:' + (active ? '700' : '500') + ';color:' + (active ? '#15803d' : '#1e293b') + ';background:' + (active ? '#f0fdf4' : 'transparent') + ';';
+        a.addEventListener('mouseenter', () => { if (!active) a.style.background = '#f8fafc'; });
+        a.addEventListener('mouseleave', () => { if (!active) a.style.background = 'transparent'; });
+        menu.appendChild(a);
+      });
+      wrap.appendChild(menu);
+
+      flagBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu.style.display !== 'block';
+        menu.style.display = open ? 'block' : 'none';
+        flagBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          menu.style.display = 'none';
+          flagBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+
     function setEnabled(state) {
       enabled = state;
       btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
