@@ -29,6 +29,11 @@
         direction: ltr;
         text-align: left;
       }
+      /* __kp_mobile_fix: sit above the bottom tab bar on phones */
+      @media (max-width: 768px) {
+        .__kp_ui_root { bottom: 76px; ${IS_RTL ? 'left: 8px;' : 'right: 8px;'} max-width: calc(100vw - 16px); }
+        .__kp_toggle_btn { font-size: 11.5px; }
+      }
       .__kp_lang_tray {
         display: inline-flex;
         flex-direction: column;

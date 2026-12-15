@@ -287,6 +287,6 @@
 }
 .ih-float-nav .ih-sep { opacity: 0.35; }
 @media print { .ih-float-nav, .ih-toast { display: none !important; } }
-@media (max-width: 640px) {
-  .ih-float-nav { bottom: 68px; right: 10px; font-size: 11.5px; padding: 5px 9px; }
+@media (max-width: 768px) {
+  .ih-float-nav { bottom: 124px; right: 8px; font-size: 11.5px; padding: 5px 9px; }
 }
